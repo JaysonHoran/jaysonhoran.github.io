@@ -8,6 +8,8 @@ I’m Jayson Horan. This portfolio brings together six studies of company report
 
 A useful first example is [Oracle and Meta](https://jaysonhoran.github.io/buybacks/). Oracle already had a cash shortfall after asset purchases. At Meta, buying back shares turned a positive balance into a shortfall.
 
+[What happened to the shares?](https://jaysonhoran.github.io/shares/) follows the share counts at Broadcom and Salesforce. [Check the calculations](shares/README.md) or run `python -B shares/verify.py` to compare 353 dates across filings.
+
 ## Ten forecasts recorded in advance
 
 [The original predictions](forecasts/q4-forecasts.csv) compare company revenue guidance with an adjustment based on the last four quarters. The [scoring rule](forecasts/score_next.py) gives each of nine companies equal weight. NVIDIA is separate. The result stays open until all nine report.
