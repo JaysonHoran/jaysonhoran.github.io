@@ -1,0 +1,37 @@
+Prior annual PP&E below prior nine months for 12 Intuit windows. Excluded before scoring.
+Unscreened sensitivity
+Scored, issuers, reversals, unscored: 746 90 75 67
+carry vs annualized wins, ties, losses: 452 0 294
+carry vs flat wins, ties, losses: 606 0 140
+Filing-year coverage: [('2015', 40), ('2016', 42), ('2017', 44), ('2018', 50), ('2019', 62), ('2020', 75), ('2021', 79), ('2022', 83), ('2023', 82), ('2024', 83), ('2025', 85), ('2026', 21)]
+Independent SQL join agrees on all cases, filing IDs and derived dollar amounts.
+All 801 Q3 cutoffs reproduced every input and excluded the target filing.
+Scored, issuers, reversals, unscored: 734 89 73 67
+carry vs annualized wins, ties, losses: 442 0 292
+carry vs flat wins, ties, losses: 597 0 137
+Filing-year coverage: [('2015', 39), ('2016', 41), ('2017', 43), ('2018', 49), ('2019', 61), ('2020', 74), ('2021', 78), ('2022', 82), ('2023', 81), ('2024', 82), ('2025', 84), ('2026', 20)]
+opposite 128 cases 32 reversals 102 carry wins
+same 606 cases 41 reversals 340 carry wins
+2015–2020
+opposite 55 cases 11 reversals 44 carry wins
+same 252 cases 21 reversals 146 carry wins
+2021–2026
+opposite 73 cases 21 reversals 58 carry wins
+same 354 cases 20 reversals 194 carry wins
+Condition on absolute YTD gap divided by absolute prior annual operating cash
+0 to 5 percent, upper bound excluded
+opposite 53 cases 22 reversals 36 carry wins
+same 74 cases 17 reversals 46 carry wins
+5 to 10 percent, upper bound excluded
+opposite 27 cases 6 reversals 23 carry wins
+same 103 cases 9 reversals 63 carry wins
+10 to 25 percent, upper bound excluded
+opposite 31 cases 2 reversals 28 carry wins
+same 186 cases 12 reversals 110 carry wins
+25 to inf percent, upper bound excluded
+opposite 17 cases 2 reversals 15 carry wins
+same 243 cases 3 reversals 121 carry wins
+Reversal frequency ratio 3.6951 leaving one issuer out range 3.4611 3.9154
+carry median absolute error as % of |prior FY CFO| 8.417
+linear median absolute error as % of |prior FY CFO| 11.138
+flat median absolute error as % of |prior FY CFO| 19.294

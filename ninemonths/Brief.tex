@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.78in,top=.61in,bottom=.54in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,array,xcolor,hyperref}
+\definecolor{ink}{HTML}{152F42}\definecolor{sea}{HTML}{006757}\definecolor{red}{HTML}{983C22}
+\hypersetup{colorlinks=true,urlcolor=sea,pdftitle={Which cash forecasts deserve a second look?},pdfauthor={Jayson M.S. Horan}}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{10pt}\linespread{1.08}\renewcommand{\arraystretch}{1.25}
+\newcommand{\sub}[1]{\par\smallskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\kicker}[1]{{\small\bfseries\sffamily\color{sea}#1}}
+\begin{document}
+\color{ink}
+\kicker{JAYSON M.S. HORAN \hfill FINANCIAL ANALYSIS \quad / \quad DEC 2026}\par
+{\color{sea}\hrule height 1.1pt}
+\vspace{8pt}
+{\fontsize{25}{28}\selectfont\bfseries The quarter Starbucks couldn't repeat}\par
+{\large After nine months, cash was up \$562 million. By year-end, it was down \$6.72 billion.}\par
+Starbucks had generated \$2.66 billion in operating cash after property and equipment purchases in the first nine months of fiscal 2019. To match the previous year's \$9.96 billion, it needed another \$7.30 billion. The previous fourth quarter alone contributed \$7.86 billion. Was a repeat plausible?\par
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textbf{Starbucks, USD billions} & \textbf{Full-year forecast} & \textbf{Miss vs.\ \$3.24 actual}\\
+\midrule
+Repeat the previous fourth quarter & \$10.52 & \$7.28\\
+Extend the first nine months' pace & \$3.54 & \$0.30\\
+Repeat without the \$7 billion receipt & \textbf{\$3.52} & \textbf{\$0.28}\\
+\bottomrule
+\end{tabular*}
+
+The key was already in the \href{https://www.sec.gov/Archives/edgar/data/829224/000082922418000052/R9.htm}{2018 filing}. Nestl\'e had paid Starbucks about \$7 billion up front, mostly for future royalties. Repeating that quarter counted the payment again. Removing it brings the forecast within \$282.5 million of the \href{https://www.sec.gov/Archives/edgar/data/829224/000082922419000051/sbux-9292019x10xk.htm}{2019 result}, even with no separate tax adjustment.
+
+\sub{Which reports would you read first?}
+I compared 734 company-years. In 73, the year-over-year change in cash switched direction between the nine-month and annual figures. I tried two ways of finding those reversals with the same reading budget.\par
+\begin{minipage}[t]{.48\linewidth}
+\kicker{SMALLEST RELATIVE CHANGES}\par\smallskip
+{\fontsize{23}{24}\selectfont\bfseries\color{sea}39}\quad turns found in 128 reports\par
+{\color{sea}\rule{.53425\linewidth}{5pt}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}
+\kicker{FORECASTS DISAGREE}\par\smallskip
+{\fontsize{23}{24}\selectfont\bfseries\color{red}32}\quad turns found in 128 reports\par
+{\color{red}\rule{.43836\linewidth}{5pt}}
+\end{minipage}
+
+In 128 cases, repeating the previous fourth quarter and extending the current pace gave opposite answers about whether cash would grow. A simpler alternative caught seven more turns. I ranked the nine-month changes by size, ignoring the sign and dividing each by the magnitude of last year's operating cash flow. I took the smallest 128. The two lists shared 54 reports, including 22 reversals.
+
+The lead shrinks when each year gets its own list. Matching the number of disagreements in each filing year yields 36 turns against 32. Pooling only 2021 to 2026 gives a tie at 21 apiece in 73 reviews. And 96 of the 128 disagreements in the full sample never reversed.
+
+\textbf{Where I'd start.} If a small move could change a decision, check the amount needed in the last quarter. Then read the notes for the quarter you are about to repeat.
+
+\medskip{\color{sea}\hrule}
+\small
+\textbf{Scope.} \href{https://www.sec.gov/search-filings/edgar-application-programming-interfaces}{SEC Company Facts} through December 19, 2026. Selected original filings for 89 issuers, with Q3 filings from 2015 onward. Annual amounts less nine-month figures can include revisions. Twelve inconsistent prior-period comparisons were excluded and 67 years had no qualifying match. These are retrospective comparisons using overlapping samples. The companion study links to the original filings and includes the code for both tests.
+\end{document}

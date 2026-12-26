@@ -1,0 +1,5 @@
+file,url,checks,sha256
+ham2022.pdf,https://www.hamilton.ca/sites/default/files/2023-07/2022-COH-financial-report.pdf,"16:299,455",752e5f4e0837457011d2dee9d73b729a02e4fd8070e41b8aece0493bea3c6cde
+ham2023.pdf,https://www.hamilton.ca/sites/default/files/2026-10/2023-City-of-Hamilton-Financial-Statements.pdf,"16:93,328 41,622|20:51,706 93,328 41,622|33:3280|34:299,455 (257,833) 41,622",e30d79d35dc23670cac434accd975857e8b03291f15b3d64b3c92ae1a55907d1
+kit22.pdf,https://www.kitchener.ca/media/szgc1dia/fin_fp_2022_financial_report.pdf,"26:412,147,843 2,298,465 767,833,018 355,685,175 75,530,531 132,650,726 27,908,681",ff5b8604b5340c3103418f3a1083db5f0fb06619efa1a435e940fbbf144d40a3
+kit.pdf,https://www.kitchener.ca/media/g3whoj0o/fin_fp_2023_financial_report.pdf,"32:308,486,130 351,330,743 3,044,465 102,915,713 767,639,456 459,153,326 75,336,969 132,186,313 28,925,532|35:42,688,949 155,664|42:102,915,713|43:155,664|57:reclassified",1f0700ca4ddb0c4df0f9ac0db6dba1ed71fbe658984b29ebb057c5a1cd9adc9e

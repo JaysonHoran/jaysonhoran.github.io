@@ -1,0 +1,19 @@
+Revenue forecasts for ten companies
+Independent timestamp issued 24 December 2026, 22:30:35 UTC
+
+The four files listed in freeze.sha256 match a manifest timestamped by FreeTSA. They contain the predictions, the comparison thresholds, the scoring program and its research notes. Results appear in a separate file outside the manifest. The timestamp establishes the existence of the digest by the time shown, subject to trust in the issuing authority. It cannot establish authorship, an earlier date, independent registration or freedom from selection bias.
+
+Use the original files from the ZIP. Opening and saving a CSV in Excel may change the bytes. Keep a fresh copy for verification.
+
+In the directory above this one, run
+    python confirm.py
+
+This uses Python 3.10+ and OpenSSL with the ts command. No network connection is required. The script checks all four files, the reply against the manifest and the reply against the original request and nonce. The included public certificate is used only for these checks. It is never installed.
+
+For independent verification, obtain the FreeTSA CA certificate from https://www.freetsa.org/index_en.php and compare its SHA-256 fingerprint with the public certificate in this directory. Use an independently trusted copy for the OpenSSL command if preferred.
+
+    openssl x509 -in freetsa-ca.crt -noout -fingerprint -sha256
+    openssl ts -verify -in forecast.tsr -data freeze.sha256 -CAfile freetsa-ca.crt
+    openssl ts -reply -in forecast.tsr -text
+
+Those OpenSSL commands apply to the manifest. Also compare the four file hashes in the parent directory with the four entries in freeze.sha256. A check of the receipt alone does not verify the contents of a CSV.

@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /ninemonths/template.html
+Sitemap: https://jaysonhoran.github.io/sitemap.xml

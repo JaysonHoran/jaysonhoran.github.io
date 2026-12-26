@@ -1,0 +1,63 @@
+CASH AT NINE MONTHS
+Jayson M.S. Horan   /   December 2026   /   Independent financial analysis
+
+Open index.html offline or read Brief.pdf. Try Starbucks or Alphabet, choose Random case or open Search all 801 cases. In the green panel, change operations, purchases or a signed adjustment. Each amount is in millions of US dollars. Reveal compares dollar errors. The page hides the result for practice. The source, CSV and saved downloads contain the outcomes.
+
+Which files do what
+
+cases.csv contains the 801 eligible observations in dollars. The fields prev9, prev12, now9 and now12 identify the prior and current nine-month and annual periods. Suffixes a and b give the start and end. Filed is the filing date, id the accession, op operating cash, cap purchases and net the difference. The linear3 field is three times the annualized estimate, keeping fractions of dollars exact for comparisons. Carry repeats the previous closing residual, flat repeats the prior full-year figure and error is actual less carry. Q4 is the annual less nine-month residual. The threshold q4_required ties the previous annual net. Flip compares the signs of ytd_delta and annual_delta. Empty outcomes are unknown.
+
+facts.json.gz holds the two relevant tag extracts for every one of the 116 issuers in the local archive. Each issuer includes the digest of its original Company Facts JSON for identification. This is a selected archive, with surviving filers, no claim of random sampling, and a cutoff of 19 December 2026. Names and tickers are labels for the snapshot. They may have changed over time.
+
+Use Python 3.11 or newer without third-party packages. Run from the extracted folder.
+
+    python -X utf8 validate.py
+    python -X utf8 review.py
+    python -X utf8 build.py
+
+Validation reproduces the case table through an independent SQL join, tests the identities and reconstructs all inputs as of each Q3 filing. It tests the reported values in the supplied archive. It cannot recover contemporaneous versions absent from today's archive. Build regenerates index.html, cases.csv, Fixed inputs.csv and Checks.txt. For the source of the one-page note use Tectonic on Brief.tex. Running engine.py without arguments only summarizes the sample. To rebuild the compact facts from the original December source, use a working copy and supply engine.py with a ZIP of the original ticker-named JSONs. New snapshots could change the sample. The fixed narrative and verification counts apply to this version only.
+
+Selection
+
+SEC Company Facts, USD units under us-gaap
+NetCashProvidedByUsedInOperatingActivities
+PaymentsToAcquirePropertyPlantAndEquipment
+
+Use Q3 10-Q or FY 10-K, period end in 2013 or later, filed by the cutoff, accession year matching filing year. Exclude amendments, late comparative columns and fact pairs with conflicting amounts or different accession numbers, dates or periods. The amount gate accepts integer dollars up to 2^50 in magnitude and nonnegative gross purchases. Duration including endpoints is 260–285 days for nine months or 351–376 days for the year. Require filing 1–90 or 1–123 days later respectively. For each form and start take the earliest qualifying filing, breaking ties by accession then end. A full-year pair must share the nine-month start, have 77–105 days left after Q3, and be filed later.
+
+Anchor on Q3 filing dates from 2015. The prior annual period must end immediately before this year's start and be filed earlier than the current Q3. A usable prior pair is mandatory. Exclude prior annual purchases below prior nine-month purchases. Similarly, a current annual total below the current nine months is ineligible for scoring. The latter rule changes no other outcome in this archive. Annual minus nine-month values can include timing, classification and measurement changes. A nonnegative residual alone does not establish comparability.
+
+An example worth checking is Intuit. Nine-month 2024 purchases were $208 million, against $191 million in the year. The annual presentation also shows $59 million of capitalized internal-use software separately. The face of the interim statement has no equivalent separate line there. That warrants exclusion under this rule. It does not establish a precise reconciliation. See the statements of cash flows in these filings.
+
+https://www.sec.gov/Archives/edgar/data/896878/000089687824000026/intu-20240430.htm
+https://www.sec.gov/Archives/edgar/data/896878/000089687824000039/intu-20240731.htm
+
+The 12 screened observations belong to this issuer. The unscreened results are provided first in Checks.txt. Among the remaining 801, 67 lack qualifying annual matches. Four of the 67 are older windows and 63 have nine-month periods ending in August 2026 or later. The older cases are ABNB, DELL, KHC and MAR. An unmatched year is not evidence of an absent filing.
+
+Which 128 reports would you read?
+
+The two forecast rules disagreed on whether cash rose or fell in 128 of 734 scored reports. In that group, the annual change reversed direction from the nine-month change 32 times. As a comparison, review the same number of reports by sorting the absolute nine-month change from smallest to largest after dividing by the absolute prior annual operating cash flow. All 734 denominators are nonzero. No ties occur at the selection boundaries. No current annual value enters either sorting rule. The eligible sample is known only retrospectively.
+
+In the pooled review, the small-change rule finds 39 reversals versus 32 on disagreement. Of the 54 cases on both lists, 22 reverse. The additional 74 cases unique to each list yield 17 versus 10. Rebuild the lists within each Q3 filing year using the same review count as that year's disagreements and the small-change rule finds 36 overall. Rebuild them separately within 2015–20 and 2021–26 instead, and the comparison is 20 versus 11 for 55 reviews and 21 versus 21 for 73 reviews. These groups are different rankings of overlapping data. Neither annual rates nor the pooled result establish future performance.
+
+Run review.py to reproduce each comparison directly from the raw amounts in cases.csv. The interactive review-list filters always use the pooled ranking. Further filters narrow those fixed lists without reranking.
+
+Sensitivity and limitations
+
+The disagreement rule and bands were examined after seeing the data. The filing-year split tests stability retrospectively. It is not an untouched holdout. Each observation counts once. Multiple years from the same issuer and shared economic shocks can induce dependence. The one-issuer exclusions are a sensitivity check, not a confidence interval. In the 10% to under 25% band, the two reversal frequencies were nearly identical. The overall ratio should not be treated as a fixed multiplier for individual cases. Small base amounts can inflate scaled errors. A lower absolute error more often does not imply smaller errors for every company or a better investment.
+
+Fixed inputs.csv preserves all 67 unmatched estimates separately. For a later check, provide local, newer SEC Company Facts JSON files for the same CIKs. No downloads or external calls are made by the script.
+
+    python grade.py issuer1.json issuer2.json --out later.csv
+
+Grade only evaluates qualifying annual figures against stored inputs and creates a separate, new file when matched. It does not revise the original projections. Review new filings for comparability. The stored input file is a local record with no independently certified creation time.
+
+Sources
+
+https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+https://www.sec.gov/Archives/edgar/data/829224/000082922418000052/R9.htm
+https://www.sec.gov/Archives/edgar/data/829224/000082922419000051/sbux-9292019x10xk.htm
+https://www.sec.gov/Archives/edgar/data/1652044/000165204424000118/goog-20240930.htm
+https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm
+
+Every displayed ledger date links to its own SEC filing index. The exercise uses public financial statements only.
