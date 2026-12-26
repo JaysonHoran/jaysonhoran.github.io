@@ -2,7 +2,11 @@
 
 **Jayson M.S. Horan** · [Read the studies](https://jaysonhoran.github.io/) · [Forecast record](https://jaysonhoran.github.io/record/) · [Download the original ZIP](forecasts/Forecast-record.zip)
 
-Oracle had the largest shortfall in 537 comparable annual filings. Remove every dollar it spent on buybacks and 99.6% of the gap remains. [Change the ranking](https://jaysonhoran.github.io/buybacks/) to see why Oracle falls from first to 100th.
+I’m Jayson Horan. This portfolio brings together six studies of company reports and Ontario municipal accounts, plus two fictional exercises in trade reconciliation and cash management.
+
+[Start with the portfolio](https://jaysonhoran.github.io/) for the findings and interactive examples. [About this work](https://jaysonhoran.github.io/about/) explains the sources and the forecast test. This repository contains the data and code behind the pages.
+
+A useful first example is [Oracle and Meta](https://jaysonhoran.github.io/buybacks/). Oracle already had a cash shortfall after asset purchases. At Meta, buying back shares turned a positive balance into a shortfall.
 
 ## Ten forecasts recorded in advance
 
@@ -14,8 +18,8 @@ FreeTSA timestamped the [four-file manifest](forecasts/timestamp/freeze.sha256) 
 
 | Study | Starting point | Reproduce or inspect |
 | --- | --- | --- |
-| [Corporate cash flow](https://jaysonhoran.github.io/buybacks/) | [Why Oracle fell from first to 100th](buybacks/Buybacks.pdf) | [Rankings](buybacks/ranks.csv) · [Audit](buybacks/audit.py) |
-| [Revenue guidance](https://jaysonhoran.github.io/forecasts/) | [When should a forecast exceed the range?](forecasts/Analysis.pdf) | [Releases](forecasts/releases.csv) · [Calendar tests](forecasts/calendar_check.py) |
+| [Corporate cash flow](https://jaysonhoran.github.io/buybacks/) | [Share buybacks and cash shortfalls](buybacks/Buybacks.pdf) | [Rankings](buybacks/ranks.csv) · [Audit](buybacks/audit.py) |
+| [Revenue guidance](https://jaysonhoran.github.io/forecasts/) | [Testing company sales forecasts](forecasts/Analysis.pdf) | [Releases](forecasts/releases.csv) · [Calendar tests](forecasts/calendar_check.py) |
 | [Hamilton](https://jaysonhoran.github.io/balances/) | [When closing balances give the wrong direction](balances/Balances.pdf) | [Excel](balances/Bridge.xlsx) · [Reconstruction](balances/build.py) |
 | [Vaughan](https://jaysonhoran.github.io/ontario/) | [Surplus and net financial assets](ontario/Surplus.pdf) | [3,009 returns](ontario/returns.csv) · [Checks](ontario/verify.py) |
 | [Starbucks](https://jaysonhoran.github.io/ninemonths/) | [Cash at nine months](ninemonths/Brief.pdf) | [Cases](ninemonths/cases.csv) · [Replay](ninemonths/validate.py) |
