@@ -10,6 +10,10 @@ A useful first example is [Oracle and Meta](https://jaysonhoran.github.io/buybac
 
 [What happened to the shares?](https://jaysonhoran.github.io/shares/) follows the share counts at Broadcom and Salesforce. [Check the calculations](shares/README.md) or run `python -B shares/verify.py` to compare 353 dates across filings.
 
+[When the column moved](https://jaysonhoran.github.io/remeasurement/) follows a change in the Ontario reporting form through 3,009 filings. [Reproduce the calculations](remeasurement/README.md) to see what double counting would do.
+
+[Compare two ledgers](https://jaysonhoran.github.io/controls/compare/) shows how two fictional trade records can agree on the amount and differ on the terms. The download includes the offline comparison tool, worked examples and tests.
+
 ## Ten forecasts recorded in advance
 
 [The original predictions](forecasts/q4-forecasts.csv) compare company revenue guidance with an adjustment based on the last four quarters. The [scoring rule](forecasts/score_next.py) gives each of nine companies equal weight. NVIDIA is separate. The result stays open until all nine report.

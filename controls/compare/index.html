@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Inspect a fictional CAD 60,000 trade reconciliation. See which differences appear when counterparty and delivery date join the amount check.">
+<link rel="canonical" href="https://jaysonhoran.github.io/controls/compare/">
+<title>Compare two ledgers · Fictional trade exercise · Jayson M.S. Horan</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:28px 0 42px;background:#fbfaf6;color:#18373a;font:17px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;max-width:1000px;width:92%}
+h1,h2{font:normal clamp(36px,4.6vw,56px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:15px 0 12px}h2{font-size:29px}p{margin:8px 0;max-width:73ch}header,footer,section{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+header{font:600 13px Consolas,monospace;color:#226255;text-transform:uppercase;letter-spacing:.075em;padding-bottom:16px;border-bottom:1px solid #829891}
+fieldset{border:none;margin:23px 0 13px;padding:0;min-width:0}legend{padding:0;margin-bottom:7px;font-size:15px;font-weight:600}
+.choices{display:flex;flex-wrap:wrap;gap:9px}label,a{border:1px solid #839b96;border-radius:4px;color:inherit;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:9px 13px;background:#fff;font-size:15px;font-weight:550}
+a,label:has(:checked){color:white;background:#15574e;border-color:#15574e}a:hover,label:hover{box-shadow:0 0 0 2px #8ba59a}input{margin:0;accent-color:#15574e;height:17px;width:17px}label:has(:focus-visible),a:focus-visible,summary:focus-visible{outline:3px solid #d49434;outline-offset:3px}
+section{background:#e3eeea;padding:12px 15px;justify-content:flex-start;gap:10px 20px}section strong{font:24px Georgia,serif}section span{font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:13px 0}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #d1dcd6}thead{background:#163e3c;color:#fff}td:last-child{width:44%}td:nth-child(4){font-weight:600;color:#8a3e1e}
+tr.extra{background:#fcf2e4}td:nth-child(n+2):nth-child(-n+4),th:nth-child(n+2):nth-child(-n+4){text-align:right}
+main:has(#amount:checked) .extra,main:has(#full:checked) .basic{display:none}
+small,footer p{font-size:15px;color:#435d56}details{margin-top:14px}summary{font-size:16px;font-weight:600;cursor:pointer;color:#115f53}details p{font-size:16px}
+footer{border-top:1px solid #829891;margin-top:20px;padding-top:17px}footer p{max-width:68ch}footer h2{margin:0 0 6px}
+@media(max-width:700px){body{font-size:16px;padding-top:19px}header{font-size:12px;gap:5px}section{gap:2px 14px}section strong{font-size:21px}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:4px 12px;border-top:1px solid #b1c5bb}td,th{padding:0;border:0;font-size:15px;text-align:left!important}td:nth-child(2),td:nth-child(3),td:nth-child(4){display:flex;flex-direction:column}td::before{content:attr(data-label);font-size:13px;font-weight:400;color:#48605a}tr th,td:last-child{grid-column:1/-1;width:auto}tr th::before{content:'Trade '}tr th{font-size:16px}td:last-child{margin-top:3px}.choices{gap:6px}.choices label{width:100%}footer a{width:100%;justify-content:center}}
+@supports not selector(main:has(input:checked)){main fieldset,main .basic{display:none}}
+@media print{body{width:100%;padding:0}header{color:inherit}footer,.choices label:has(input:not(:checked)){display:none}thead,section,label:has(:checked){background:white;color:black}tr{break-inside:avoid}}
+nav{display:flex;gap:8px 18px;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px;font:600 14px system-ui}
+nav a{border:none;color:#135a4b;padding:2px 0;background:none}
+nav a:hover{box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+</style>
+</head>
+<body>
+<nav aria-label="Portfolio"><a href="../../index.html">Jayson M.S. Horan</a><a href="../index.html">← Reconcile trades in SQL</a></nav>
+<header><span>Practice exercise &nbsp; / &nbsp; Fictional trades</span><span>16:00 UTC &nbsp; · &nbsp; CAD</span></header>
+<main>
+<h1>Compare two ledgers</h1>
+<p>The accounting ledger and the trading desk each report $60,000. Match the trades by reference and compare the amounts. Which differences appear when you check the terms too?</p>
+<fieldset><legend>Fields to compare</legend>
+<div class="choices">
+<label><input type="radio" name="criteria" id="amount" checked>Amount only</label>
+<label><input type="radio" name="criteria" id="full">Amount, party and delivery date</label>
+</div></fieldset>
+<section aria-live="polite"><strong class="basic">4 of 9 need review</strong><strong class="extra">6 of 9 need review</strong><span>$0 net difference</span><span>$12,000 in absolute differences</span></section>
+<table aria-label="Trades requiring review. Differences equal the ledger amount less the desk amount.">
+<thead><tr><th>Trade</th><th>Ledger</th><th>Desk</th><th>Ledger − desk</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><th scope="row">101</th><td data-label="Ledger">$11,000</td><td data-label="Desk">$10,000</td><td data-label="Difference">+$1,000</td><td>Ledger has 20 more units.</td></tr>
+<tr><th scope="row">102</th><td data-label="Ledger">$10,000</td><td data-label="Desk">$11,000</td><td data-label="Difference">−$1,000</td><td>Ledger has 20 fewer units.</td></tr>
+<tr class="extra"><th scope="row">103</th><td data-label="Ledger">$7,500</td><td data-label="Desk">$7,500</td><td data-label="Difference">$0</td><td>Ledger names North. Desk names Bay.</td></tr>
+<tr><th scope="row">104</th><td data-label="Ledger">$5,000</td><td data-label="Desk">$0</td><td data-label="Difference">+$5,000</td><td>Desk voided the trade. Ledger kept it live.</td></tr>
+<tr><th scope="row">105</th><td data-label="Ledger">—</td><td data-label="Desk">$5,000</td><td data-label="Difference">−$5,000</td><td>The trade is missing from the ledger.</td></tr>
+<tr class="extra"><th scope="row">109</th><td data-label="Ledger">$5,500</td><td data-label="Desk">$5,500</td><td data-label="Difference">$0</td><td>Delivery is Jan 9 in the ledger and Jan 8 at the desk.</td></tr>
+</tbody>
+</table>
+<small class="basic">The amounts on 103 and 109 agree. Switch to the second check to examine their terms.</small>
+<small class="extra">Trades 103 and 109 add $0 to the difference. The desk and ledger agree on all selected fields for 106, 107 and 108.</small>
+<details><summary>How the amounts reconcile</summary>
+<p>The ledger exceeds the desk by $6,000 across trades 101 and 104. The desk exceeds the ledger by $6,000 across 102 and 105. Adding the magnitudes gives $12,000. It measures how much the records differ. Establishing a loss would require further evidence.</p>
+<p>The SQL query keeps each book’s highest version received by 16:00 UTC. A void trade contributes zero. A dash marks a missing record. A correction to 109 arrives at 16:01 UTC, after this snapshot.</p></details>
+</main>
+<footer><div><h2>Repeat the check offline</h2>
+<p>Extract the ZIP and open <b>Compare two ledgers.html</b> in a desktop browser. The folder includes two fictional CSVs, the SQL query and tests. The tool compares prepared snapshots. Use the SQL query to resolve trade versions and voids first. Use synthetic or de-identified examples only. This page accepts no files.</p></div>
+<a href="ledger-exercise.zip" download>Download ZIP · 37 KB ↓</a></footer>
+</body></html>
