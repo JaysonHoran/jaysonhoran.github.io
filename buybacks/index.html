@@ -69,14 +69,14 @@ h1{max-width:9.5em;line-height:1.02}
 @media(max-width:390px){.feature{padding:15px}.rk{font-size:14px}.hero h1{font-size:38px}}
 </style></head>
 <body>
-<nav><b><span class="mark">JH</span><a href="../index.html" style="color:inherit;font:inherit;text-decoration:none" aria-label="Back to portfolio">← Portfolio · Jayson M.S. Horan</a></b><div><a href="#cases">Examples</a><a href="#company">Companies</a><a href="#screen">Data</a><a href="#methods">Methods</a></div></nav>
+<nav><b><span class="mark">JH</span><a href="../" style="color:inherit;font:inherit;text-decoration:none" aria-label="Back to portfolio">← Portfolio · Jayson M.S. Horan</a></b><div><a href="#cases">Examples</a><a href="#company">Companies</a><a href="#screen">Data</a><a href="#methods">Methods</a></div></nav>
 <main>
 <section class="hero">
 <div><span class="tag">Cash flow &nbsp; / &nbsp; December 2026</span>
 <h1>Share buybacks and cash shortfalls</h1>
 <p class="intro">A buyback is a company buying its own shares. I compared the cash companies earned from operations with the money they spent on assets and buybacks.</p><p class="intro">Oracle spent $23.781 billion more on assets and share buybacks than it generated from operations in fiscal 2026. That was the biggest gap in the sample.</p>
 <p class="intro">Without buybacks, the gap would still have been <b>$23.686 billion.</b> Only $95 million came from buying back shares. Among the 115 reports with shortfalls, Oracle ranks first by the total gap and 100th by the amount buybacks added.</p>
-<div class="buttons"><a class="button primary" href="#cases">Compare Oracle and Meta ↓</a><a class="button" href="Buybacks.pdf">One-page brief</a><a class="button" href="../shares/index.html">What happened to the shares? →</a></div>
+<div class="buttons"><a class="button primary" href="#cases">Compare Oracle and Meta ↓</a><a class="button" href="Buybacks.pdf">One-page brief</a><a class="button" href="../shares/">What happened to the shares? →</a></div>
 </div>
 <aside class="feature"><span class="tag">115 shortfalls · largest first</span>
 <h2>Two rankings of the same reports</h2>
@@ -114,7 +114,7 @@ h1{max-width:9.5em;line-height:1.02}
 <details><summary>Annual reports and accounting definitions</summary><p>The annual sample uses <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC Company Facts</a> for original US GAAP 10-Ks filed by 19 December 2026. Fiscal years span 351–376 days. Fiscal end dates differ. We retain up to six fiscal years per issuer, ending between November 2020 and November 2026. We match metrics on filing accession, period, unit and filing date. Filing links open each SEC filing index. The replication package includes the selected tagged observations.</p>
 <p>The primary concepts are net operating cash, purchases of property, plant and equipment and payments for repurchases of common stock. The expanded sample allows operating cash from continuing operations or purchases of productive assets. Those alternatives change scope. The CSV contains the exact tags selected for operating cash and purchases. The repurchase tag is PaymentsForRepurchaseOfCommonStock. Blanks indicate missing data. A company may disclose activity under other tags.</p><p>Using the two primary cash and asset concepts alone gives 93 of 431 (21.6%). Using only the latest report per company with all allowed concepts gives 17 of 93 (18.3%). For companies with six eligible filings, the figure is 68 of 384 (17.7%). With filters active, this last test requires six reports to meet the chosen accounting and balance criteria. Periods end on different dates.</p></details><details><summary>Differences in the way companies report asset purchases</summary><p>Using a third category, PaymentsToAcquireOtherProductiveAssets, fills ten blanks. Only two of those filings also report a matching positive buyback amount. Both are Workday filings and both have cash left. The shortfall rate moves from 115 of 537 (21.42%) to 115 of 539 (21.34%). The tables keep the original two categories because the broader category may include different assets.</p><p><a href="other-purchases.csv">Ten amounts and filings</a> &nbsp; <a href="coverage.py">Reproduce the test</a></p></details>
 <div class="buttons" style="margin-top:20px"><button id="annualCSV">All 688 filings ↓</button><a href="README.md">Method and sources</a> &nbsp; <a href="rank.py">Rebuild the ranks</a></div>
-</section></main><div class="jh-nav" role="navigation" aria-label="Explore the portfolio"><a href="../index.html#cash">← Company studies</a><a href="../about/index.html">About Jayson’s work</a><a href="../forecasts/index.html">Next · Testing company sales forecasts →</a></div>
+</section></main><div class="jh-nav" role="navigation" aria-label="Explore the portfolio"><a href="../#cash">← Company studies</a><a href="../about/">About Jayson’s work</a><a href="../forecasts/">Next · Testing company sales forecasts →</a></div>
 <footer>Independent research by Jayson M.S. Horan.<a href="#">Back to top ↑</a></footer>
 <script>
 'use strict';
@@ -230,4 +230,4 @@ function orderBy(k){
 $('totalgap').onclick=()=>orderBy('gap_after');$('addedgap').onclick=()=>orderBy('gap_added');
 $('allCases').onclick=()=>{reset();$('sort').value=order==='gap_after'?'diff':'added';screenRows()};
 orderBy('gap_after');choose('ORCL',false);reset();cases();
-</script></body></html>
+</script><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>
