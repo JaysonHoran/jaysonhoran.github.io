@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Orillia’s $7 million adjustment · Jayson M.S. Horan</title>
+<meta name="author" content="Jayson M.S. Horan">
+<meta name="description" content="A landfill liability explains two different balances for 2023. Test the effect of counting it twice and compare two SQL checks on 2,565 pairs of Ontario municipal returns.">
+<link rel="canonical" href="https://jaysonhoran.github.io/offsets/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Jayson M.S. Horan">
+<meta property="og:title" content="Orillia’s $7 million adjustment · Jayson M.S. Horan">
+<meta property="og:description" content="A landfill liability explains two different balances for 2023. Test the effect of counting it twice and compare two SQL checks on 2,565 pairs of Ontario municipal returns.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jaysonhoran.github.io/offsets/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Orillia’s $7 million adjustment", "description": "A landfill liability explains two different balances for 2023. Test the effect of counting it twice and compare two SQL checks on 2,565 pairs of Ontario municipal returns.", "url": "https://jaysonhoran.github.io/offsets/", "inLanguage": "en-CA", "author": {"@type": "Person", "name": "Jayson M.S. Horan", "url": "https://jaysonhoran.github.io/about/", "sameAs": ["https://github.com/JaysonHoran"]}, "headline": "Orillia’s $7 million adjustment"}</script>
+<link rel="stylesheet" href="../portfolio.css">
+<style>
+.story{padding:44px 0 38px}
+.story h1{font-size:clamp(39px,5vw,62px);margin:11px 0 19px}
+.lead{max-width:78ch;font-size:20px;line-height:1.53}
+.pair{display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:5%;margin-top:30px}
+.pair h2,.check h3{font-size:28px;margin-bottom:14px}
+.story .pair>div:first-child{padding-top:8px}
+.sheet{background:var(--light);padding:23px 26px;border-radius:5px}
+.sheet .eyebrow{margin-bottom:10px}
+table{font:inherit;border-collapse:collapse;width:100%}
+th,td{font-weight:400;text-align:left;border-bottom:1px solid #bacfc3;padding:8px 0}
+th{padding-right:10px}td{text-align:right;white-space:nowrap}
+.total>*{border-top:1.5px solid var(--ink);font-weight:650;border-bottom:none}
+.strong td{color:var(--green);font-weight:650}
+.output{font-weight:650}
+.sheet button{margin:15px 0 6px;background:var(--paper)}
+.sheet button[aria-pressed=true]{background:#823d22;border-color:#823d22}
+.small,.links,.status{font-size:15px}
+.small{color:var(--muted)}
+.sheet .small{margin-top:8px;min-height:3.2em}
+.links{margin-top:20px}
+.check{border-top:2px solid var(--ink);padding:30px 0}
+.check h2{margin-bottom:14px}
+.check .pair{margin:22px 0;grid-template-columns:.94fr 1.06fr}
+.check p{max-width:78ch}
+.check .sheet p{font-size:16px}
+label{display:block;font-weight:650;margin-bottom:10px}
+#limits{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+#limits button{font-weight:600;min-width:61px}
+#screen .eyebrow{margin-top:12px}
+.counts td{padding:5px 0 5px 10px;font-weight:600}
+.counts th{padding:5px 0}.counts+p{margin:16px 0}
+#case{width:100%;max-width:100%;margin-bottom:12px;font-size:16px}
+#decision{font-size:21px;font-weight:600;color:var(--green);line-height:1.3;margin:6px 0}
+#lines{font-size:16px;margin-top:12px}
+#lines .sum td{font-weight:650}#lines .sum>*{border-top:1.5px solid var(--ink)}
+#lines .total>*{padding-bottom:0}
+#lines .strong td{color:#913d1a}
+.check details{margin-top:16px;border-top:1px solid var(--rule)}
+.check details p{margin-bottom:12px}
+#sources{padding:22px 0 32px;border-top:1px solid var(--rule)}
+#sources h2{font-size:28px;margin-bottom:13px}
+#sources p{max-width:95ch;font-size:15px}
+.paper{display:none}
+[hidden]{display:none!important}
+@media(max-width:900px){.pair,.check .pair{grid-template-columns:1fr;gap:24px}.sheet .small{min-height:0}.lead{font-size:18px}.story{padding:28px 0}.sheet{padding:20px}.check .pair{margin:18px 0}}
+@media(max-width:560px){.story h1{font-size:38px}.pair h2,.check h3{font-size:26px}.pair{margin-top:18px}.sheet{padding:17px}.sheet th,.sheet td,.counts th,.counts td,#lines{font-size:15px}.sheet button{font-size:15px}#limits button{font-size:15px;padding:6px;min-width:48px;flex:1}.small,.sheet .small,.check .sheet p{font-size:15px}}
+@page{size:letter;margin:.42in .62in}
+@media print{
+  .no-print,.check,#sources,.sheet button,.sheet .small,.links{display:none!important}
+  .paper{display:block}header{padding:0 0 10pt}header .brand{font-size:13pt}header .brand img{width:26px;height:26px}
+  header:after{content:'Municipal accounting    /    December 2026';font-size:10pt;color:var(--green)}
+  body{font:11pt/1.34 var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main p,.story .lead{max-width:none}.story{padding:13pt 0 11pt}.eyebrow{font-size:8.5pt}.story h1{font-size:30pt;margin:5pt 0 8pt}
+  .lead{font-size:12pt;line-height:1.38}.pair{display:block;margin-top:8pt}
+  .pair h2,.paper h2{font-size:18pt;margin-bottom:6pt}
+  .story p+p{margin-top:6pt}
+  .sheet{margin:12pt 0 0;padding:10pt 16pt}.sheet th,.sheet td{padding:3pt 0;font-size:11pt}
+  .sheet .eyebrow{margin-bottom:3pt}.sheet .paper{margin-top:5pt}
+  .paper p+p{margin-top:6pt}
+  .refs{border-top:1px solid var(--rule);margin-top:10pt;padding-top:6pt;font-size:9.5pt;color:var(--muted)}
+  .refs a{color:var(--green)}.paper h2{margin-top:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+<a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
+<nav aria-label="Portfolio">
+<a href="../#exercises">Controls</a><a href="../#work">Companies</a><a href="../#cities">Cities</a><a href="../record/">Forecasts</a><a href="../about/">About</a>
+</nav></header>
+<main id="main">
+<section class="story">
+<div class="eyebrow">Ontario municipal accounts &nbsp; / &nbsp; Canadian dollars</div>
+<h1>Orillia’s $7 million adjustment</h1>
+<p class="lead">Orillia reported $150,335,583 in net financial assets for 2023. Ontario’s file shows $143,327,348. Both figures appear in the city’s 2024 financial statements.</p>
+<div class="pair">
+<div><h2>Which opening balance should I use?</h2>
+<p>Orillia’s liability covered care of the landfill after closure. It left out the cost of closing it. In <a href="https://www.orillia.ca/media/cidf1pol/final-2024-audited-financial-statements-city-of-orillia.pdf#page=32">note 24 of the 2024 statements</a>, Orillia added $7,008,235 to its 2023 liabilities.</p>
+<p>That reduced net financial assets by the full amount. The city also added $6,560,933 to the value of its tangible capital assets. Those assets count toward accumulated surplus, so it fell by just <b>$447,302</b>.</p>
+<p>The Ontario file already includes the reduction. I used its $143,327,348 balance as the starting point and checked the increase against <a href="https://www.orillia.ca/media/cidf1pol/final-2024-audited-financial-statements-city-of-orillia.pdf#page=8">the city’s statement of changes</a>.</p>
+<div class="links"><a class="btn" href="#review">Compare the SQL checks ↓</a><a href="Orillia.pdf">One-page PDF</a></div></div>
+<div class="sheet">
+<div class="eyebrow">Net financial assets &nbsp; / &nbsp; Orillia</div>
+<table aria-label="Orillia opening balance and annual increase"><tbody>
+<tr><th scope="row">Original 2023 closing balance</th><td>$150,335,583</td></tr>
+<tr><th scope="row">Landfill closure obligation</th><td>−$7,008,235</td></tr>
+<tr class="strong"><th scope="row">Restated 2023 balance</th><td>$143,327,348</td></tr>
+<tr id="again" class="no-print" hidden><th scope="row">Second deduction</th><td>−$7,008,235</td></tr>
+<tr><th scope="row">2024 closing balance</th><td>$156,562,694</td></tr>
+<tr><th scope="row">Less opening balance used</th><td id="start">−$143,327,348</td></tr>
+<tr class="total"><th scope="row" id="result">2024 increase</th><td id="increase">$13,235,346</td></tr>
+</tbody></table>
+<button id="duplicate" hidden type="button" aria-pressed="false">Deduct the liability a second time</button>
+<p class="small" role="status" id="effect">The increase agrees with the amount Orillia reported on page 8.</p>
+<p class="paper">Deducting the obligation a second time would reduce the opening balance to $136,319,113 and inflate the increase to $20,243,581.</p>
+</div></div></section>
+<div class="paper">
+<h2>Why I check the total and the individual amounts</h2>
+<p>I compared 2,565 pairs of Ontario returns in SQL. At a $1 million cutoff, the net difference flagged 183 pairs. Checking each amount caught three more, including Orillia. Its opening balance exceeded the prior close by $7,008,235. The adjustment cancelled the difference.</p>
+<p>London shows the opposite problem. Its two 2023 reductions of $57,535,903 and $33,462,590 each fell below $60 million. Together they came to $90,998,493. I’d review the notes whenever either check flags a pair.</p>
+<div class="refs"><p><b>Sources</b> &nbsp; <a href="https://www.orillia.ca/media/o3xpzidp/final-audited-financial-statements-city-of-orillia-2023.pdf#page=6">Orillia 2023, p. 5</a> · <a href="https://www.orillia.ca/media/cidf1pol/final-2024-audited-financial-statements-city-of-orillia.pdf#page=8">2024, p. 8</a> · <a href="https://www.orillia.ca/media/cidf1pol/final-2024-audited-financial-statements-city-of-orillia.pdf#page=32">Note 24, p. 32</a> · <a href="https://jaysonhoran.github.io/balances/sources.csv">Ontario returns, schedules 53 and 70</a></p>
+<p>December 23, 2026 extract. 2025 coverage is incomplete. Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>. &nbsp; <a href="https://jaysonhoran.github.io/offsets/">jaysonhoran.github.io/offsets/</a></p></div>
+</div>
+<section class="check" id="review">
+<h2>What a check of the totals misses</h2>
+<p>I compared the change in each municipality’s year-end balances with the annual change it reported. For Orillia, both calculations give $13,235,346. The difference is zero. The opening balance on the form is $7,008,235 above the prior close in the file, and the next adjustment cancels it exactly.</p>
+<p>I tested both ways of deciding what to review across <b>2,565 pairs of consecutive returns</b>. One check flags a net difference above the cutoff. The other flags any individual amount above it. Both use absolute values. Try $1 million for Orillia and $60 million for London.</p>
+<div id="screen" class="pair" hidden>
+<div>
+<h3 id="pick">Review cutoff</h3>
+<div id="limits" role="group" aria-labelledby="pick"></div>
+<table class="counts" aria-label="Number of pairs flagged"><tbody>
+<tr><th scope="row">Both checks</th><td id="both"></td></tr>
+<tr><th scope="row">Individual amounts only</th><td id="lineOnly"></td></tr>
+<tr><th scope="row">Net difference only</th><td id="netOnly"></td></tr>
+<tr><th scope="row">Neither check</th><td id="neither"></td></tr>
+</tbody></table>
+<p id="finding" role="status"></p>
+<p class="small">The five cutoffs illustrate how the checks work. A flag tells me which notes to read. The amounts alone can’t establish an error.</p>
+<div class="links"><a href="screen.sql" download>SQL query ↓</a><a href="results.json" download>Results in cents ↓</a></div>
+</div>
+<div class="sheet">
+<label for="case">Where the checks disagree</label>
+<select id="case"></select>
+<div aria-live="polite" aria-atomic="true">
+<div class="eyebrow" id="id"></div>
+<div id="decision"></div>
+<table id="lines" aria-label="Annual changes and nonzero reconciling amounts"><tbody id="bridge"></tbody></table>
+<p class="small" id="why"></p>
+</div>
+</div></div>
+<noscript><p>At $1 million, the individual amounts flag all 183 pairs with a large net difference and three more. At $60 million, the net check flags London as well as the seven flagged by individual amounts.</p></noscript>
+<details><summary>How the five amounts reconcile the difference</summary>
+<p>I start with the change between two closing balances on Schedule 70, line 9945, then subtract the current year’s reported change on Schedule 53, line 1410. The result is the sum of five amounts.</p>
+<ol><li>The opening balance on line 1420 less the prior close on line 9910 of Schedule 53.</li>
+<li>The signed opening adjustment on line 1422.</li><li>Any amount reported separately on line 1421.</li>
+<li>The prior year’s Schedule 53 close less its Schedule 70 close.</li>
+<li>The current year’s Schedule 70 close less its Schedule 53 close.</li></ol>
+<p>The table shows only nonzero components. I joined consecutive years by municipal ID, using integer cents throughout. Each cutoff applies to the same set of pairs. A municipality can appear in more than one year.</p>
+<p>To reproduce the checks, download the <a href="https://github.com/JaysonHoran/jaysonhoran.github.io/archive/refs/heads/main.zip">repository ZIP</a>, extract it and run <code>python -B offsets/verify.py</code> from the root folder with Python 3.11 or later. The <a href="https://github.com/JaysonHoran/jaysonhoran.github.io/tree/main/offsets">source and tests</a> include a missing year and amounts exactly at the cutoff.</p>
+</details></section>
+<section id="sources"><h2>Source documents</h2>
+<p>Orillia’s <a href="https://www.orillia.ca/media/o3xpzidp/final-audited-financial-statements-city-of-orillia-2023.pdf#page=6">original statement of financial position</a> gives the 2023 closing figure. The <a href="https://www.orillia.ca/media/cidf1pol/final-2024-audited-financial-statements-city-of-orillia.pdf#page=32">2024 adjustment in note 24</a> reconciles it to the revised amount. The 2024 return starts with the original figure on line 1420 and adjusts it on line 1422.</p>
+<p>Ontario’s <a href="../balances/sources.csv">Financial Information Returns</a> cover 444 municipalities from 2019 through 2025, as downloaded on December 23, 2026. The final year includes 368 returns. For Orillia, look up ID 43052 in the <a href="https://efis.fma.csc.gov.on.ca/fir/wp-content/uploads/fir-files/open-data/by-schedule-and-year/2019-on/VIEWFIR2023-70.zip">2023 balance sheet</a> and the <a href="https://efis.fma.csc.gov.on.ca/fir/wp-content/uploads/fir-files/open-data/by-schedule-and-year/2019-on/VIEWFIR2024-53.zip">2024 statement of changes</a> (Excel files in ZIPs).</p>
+<p>Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>. The Province does not endorse this analysis.</p>
+<div class="links"><a href="../balances/">Compare all 2,565 pairs →</a><a href="../balances/Bridge.xlsx" download>Excel model</a><a href="../controls/">Reconcile two trade ledgers →</a></div></section>
+</main>
+<footer><span>Jayson M.S. Horan · Independent work</span><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<script type="application/json" id="screen-data">{"filings":3009,"pairs":2565,"screens":[{"threshold":100000000,"both":183,"neither":2379,"lineOnly":3,"netOnly":0,"cases":[{"id":43052,"year":2024,"name":"Orillia C","prior":14332734800,"current":15656269400,"reported":1323534600,"lines":[700823500,-700823500,0,0,0],"net":0,"decision":"lineOnly"},{"id":42059,"year":2022,"name":"Owen Sound C","prior":-2690709900,"current":-2426708200,"reported":264002000,"lines":[-307900200,307899900,0,0,0],"net":-300,"decision":"lineOnly"},{"id":14015,"year":2024,"name":"Alnwick-Haldimand Tp","prior":-755133900,"current":-662748100,"reported":-1583100,"lines":[104114200,-10145300,0,0,0],"net":93968900,"decision":"lineOnly"}]},{"threshold":200000000,"both":119,"neither":2443,"lineOnly":3,"netOnly":0,"cases":[{"id":43052,"year":2024,"name":"Orillia C","prior":14332734800,"current":15656269400,"reported":1323534600,"lines":[700823500,-700823500,0,0,0],"net":0,"decision":"lineOnly"},{"id":42059,"year":2022,"name":"Owen Sound C","prior":-2690709900,"current":-2426708200,"reported":264002000,"lines":[-307900200,307899900,0,0,0],"net":-300,"decision":"lineOnly"},{"id":28030,"year":2020,"name":"Norfolk County","prior":-1843905600,"current":773532200,"reported":2509678700,"lines":[-98299400,0,206058500,0,0],"net":107759100,"decision":"lineOnly"}]},{"threshold":500000000,"both":56,"neither":2508,"lineOnly":1,"netOnly":0,"cases":[{"id":43052,"year":2024,"name":"Orillia C","prior":14332734800,"current":15656269400,"reported":1323534600,"lines":[700823500,-700823500,0,0,0],"net":0,"decision":"lineOnly"}]},{"threshold":1500000000,"both":24,"neither":2540,"lineOnly":0,"netOnly":1,"cases":[{"id":44000,"year":2023,"name":"Muskoka D","prior":14323266700,"current":13908847800,"reported":1394309700,"lines":[-418632200,-1390096400,0,0,0],"net":-1808728600,"decision":"netOnly"}]},{"threshold":6000000000,"both":7,"neither":2557,"lineOnly":0,"netOnly":1,"cases":[{"id":39036,"year":2023,"name":"London C","prior":103430703300,"current":105604635600,"reported":11273781600,"lines":[-5753590300,-3346259000,0,0,0],"net":-9099849300,"decision":"netOnly"}]}]}</script>
+<script>
+const byId=id=>document.getElementById(id);
+const {screens,pairs}=JSON.parse(byId("screen-data").textContent);
+const fmt=n=>n.toLocaleString("en-CA");
+const money=cents=>(cents<0?"−":"")+"$"+fmt(Math.abs(cents)/100);
+const million=cents=>"$"+cents/1e8+" million";
+const original=screens[0].cases.find(c=>c.id===43052);
+const toggle=byId("duplicate");
+function deduct(twice){
+ const opening=original.prior+(twice?original.lines[1]:0);
+ toggle.setAttribute("aria-pressed",String(twice));
+ toggle.textContent=twice?"Undo the second deduction":"Deduct the liability a second time";
+ byId("again").hidden=!twice;
+ byId("start").textContent=money(-opening);
+ byId("increase").textContent=money(original.current-opening);
+ byId("result").textContent=twice?"Apparent increase":"2024 increase";
+ byId("effect").textContent=twice?"The lower starting figure overstates the increase by "+money(-original.lines[1])+". The closing balance hasn’t changed.":"The increase agrees with the amount Orillia reported on page 8.";
+}
+toggle.hidden=false;
+toggle.onclick=()=>deduct(toggle.getAttribute("aria-pressed")!=="true");
+let beforePrint=false;
+addEventListener("beforeprint",()=>{beforePrint=toggle.getAttribute("aria-pressed")==="true";deduct(false)});
+addEventListener("afterprint",()=>deduct(beforePrint));
+const list=byId("case"), limits=byId("limits");
+const labels=["Opening less prior close","Opening adjustment","Separate movement","Prior schedule difference","Current schedule difference"];
+const clean=s=>s.replace(/ (C|D|Tp)$/,"");
+function drill(s){
+ const c=s.cases[list.selectedIndex], detail=byId("bridge");
+ const lineOnly=c.decision==="lineOnly";
+ byId("id").textContent=clean(c.name)+" · "+c.year+" · ID "+c.id;
+ byId("decision").textContent=lineOnly?"Only the individual amounts trigger a review":"Only the net difference triggers a review";
+ detail.replaceChildren();
+ function row(label,n,kind="",signed=false){
+   const r=detail.insertRow(), th=document.createElement("th");
+   th.scope="row";th.textContent=label;r.append(th);r.className=kind;
+   r.insertCell().textContent=(signed&&n>0?"+":"")+money(n);
+ }
+ row((c.year-1)+" closing balance",c.prior);
+ row(c.year+" closing balance",c.current);
+ row("Change between closes",c.current-c.prior,"sum");
+ row("Reported annual change",c.reported);
+ row("Net difference",c.net,"sum"+(lineOnly?"":" strong"));
+ c.lines.forEach((n,i)=>{if(n)row(labels[i],n,Math.abs(n)>s.threshold?"strong":"",true)});
+ row("Sum of the amounts",c.net,"total",true);
+ byId("why").textContent=lineOnly?"The amounts offset each other. The largest is "+money(Math.max(...c.lines.map(Math.abs)))+" in absolute value.":"Each amount is below "+million(s.threshold)+". Together they reduce the change by "+money(-c.net)+".";
+}
+function compare(i){
+ const s=screens[i];
+ [...limits.children].forEach((button,k)=>button.setAttribute("aria-pressed",String(i===k)));
+ for(const key of ["both","lineOnly","netOnly","neither"])byId(key).textContent=fmt(s[key]);
+ const count=s.cases.length;
+ byId("finding").textContent="At "+million(s.threshold)+", the checks disagree on "+count+(count===1?" pair":" pairs")+" out of "+fmt(pairs)+". Together they flag "+(pairs-s.neither)+" pairs for review.";
+ list.replaceChildren(...s.cases.map(c=>new Option(clean(c.name)+" · "+c.year,c.id)));
+ list.onchange=()=>drill(s);drill(s);
+}
+screens.forEach((s,i)=>{
+ const b=document.createElement("button");b.type="button";b.textContent="$"+s.threshold/1e8+"m";
+ b.setAttribute("aria-label",million(s.threshold));b.onclick=()=>compare(i);limits.append(b);
+});
+compare(0);
+byId("screen").hidden=false;
+</script><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>

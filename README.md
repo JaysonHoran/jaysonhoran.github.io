@@ -1,20 +1,18 @@
-# Financial and accounting analysis
+# Accounting and information systems
 
-**Jayson M.S. Horan** · [Read the studies](https://jaysonhoran.github.io/) · [Forecast record](https://jaysonhoran.github.io/record/) · [Download the original ZIP](forecasts/Forecast-record.zip)
+**Jayson M.S. Horan** · [Portfolio](https://jaysonhoran.github.io/) · [One-page overview](Jayson-Horan-Selected-Work.pdf) · [About me](https://jaysonhoran.github.io/about/)
 
-I’m Jayson Horan. This portfolio brings together six studies of company reports and Ontario municipal accounts, plus two fictional exercises in trade reconciliation and cash management.
+I graduated from UBC Sauder with a double major in Accounting and Business Technology Management. This repository contains the data, calculations and tests behind my financial reporting, accounting controls and forecasting work.
 
-[Start with the portfolio](https://jaysonhoran.github.io/) for the findings and interactive examples. [About this work](https://jaysonhoran.github.io/about/) explains the sources and the forecast test. This repository contains the data and code behind the pages.
+## Three places to start
 
-A useful first example is [Oracle and Meta](https://jaysonhoran.github.io/buybacks/). Oracle already had a cash shortfall after asset purchases. At Meta, buying back shares turned a positive balance into a shortfall.
-
-[What happened to the shares?](https://jaysonhoran.github.io/shares/) follows the share counts at Broadcom and Salesforce. [Check the calculations](shares/README.md) or run `python -B shares/verify.py` to compare 353 dates across filings.
-
-[When the column moved](https://jaysonhoran.github.io/remeasurement/) follows a change in the Ontario reporting form through 3,009 filings. [Reproduce the calculations](remeasurement/README.md) to see what double counting would do.
-
-[Compare two ledgers](https://jaysonhoran.github.io/controls/compare/) shows how two fictional trade records can agree on the amount and differ on the terms. The download includes the offline comparison tool, worked examples and tests.
+- **[Orillia’s $7 million adjustment](https://jaysonhoran.github.io/offsets/)**. A landfill liability explains why the city and the province show different amounts for the same year. The [SQL query](offsets/screen.sql) compares two checks on 2,565 pairs of municipal returns. [Reproduce the results](offsets/README.md) or read the [one-page reconciliation](offsets/Orillia.pdf).
+- **[Two ledgers agree on $60,000](https://jaysonhoran.github.io/controls/)**. Follow a late message on trade 106, then compare the [query](controls/Reconcile.sql) with its [test cases](controls/check.py). The [offline comparison tool](https://jaysonhoran.github.io/controls/compare/) includes two editable files of fictional trades.
+- **[Quarterly revenue forecasts](https://jaysonhoran.github.io/forecasts/)**. Adjusting for the last four quarters beat the company midpoint in 104 of 135 historical comparisons. The [forecast record](https://jaysonhoran.github.io/record/) preserves the next ten predictions and the rules for scoring them.
 
 ## Ten forecasts recorded in advance
+
+[Download the original ZIP](forecasts/Forecast-record.zip) or [view the release](https://github.com/JaysonHoran/jaysonhoran.github.io/releases/tag/forecasts-2026-12-24).
 
 [The original predictions](forecasts/q4-forecasts.csv) compare company revenue guidance with an adjustment based on the last four quarters. The [scoring rule](forecasts/score_next.py) gives each of nine companies equal weight. NVIDIA is separate. The result stays open until all nine report.
 
@@ -30,8 +28,9 @@ FreeTSA timestamped the [four-file manifest](forecasts/timestamp/freeze.sha256) 
 | [Vaughan](https://jaysonhoran.github.io/ontario/) | [Surplus and net financial assets](ontario/Surplus.pdf) | [3,009 returns](ontario/returns.csv) · [Checks](ontario/verify.py) |
 | [Starbucks](https://jaysonhoran.github.io/ninemonths/) | [Cash at nine months](ninemonths/Brief.pdf) | [Cases](ninemonths/cases.csv) · [Replay](ninemonths/validate.py) |
 | [Loblaw](https://jaysonhoran.github.io/loblaw/) | [The extra week](loblaw/Loblaw-Q4.pdf) | [Excel sensitivity model](loblaw/Loblaw.xlsx) |
-
-Two **fictional exercises** cover [trade reconciliation](https://jaysonhoran.github.io/controls/) with [SQLite](controls/Reconcile.sql) and [payment timing](https://jaysonhoran.github.io/treasury/) with [an exhaustive check](treasury/verify.py).
+| [Share counts](https://jaysonhoran.github.io/shares/) | [Broadcom and Salesforce](shares/README.md) | [Check 353 reporting dates](shares/verify.py) |
+| [Ontario remeasurements](https://jaysonhoran.github.io/remeasurement/) | [Changes in Schedule 53](remeasurement/README.md) | [Check 3,009 returns](remeasurement/verify.py) |
+| [Cash management](https://jaysonhoran.github.io/treasury/) | [Fictional payment schedule](treasury/README.md) | [Compare all 4,096 schedules](treasury/verify.py) |
 
 ## Check a local copy
 
@@ -41,7 +40,7 @@ Download the repository and open `index.html` in a browser. To check the archive
 python -B verify.py
 ```
 
-The checks compare the ZIP with the bundled files, recompute the thresholds and run twelve scripts in temporary copies. They do not fetch fresh filings. Source documents, assumptions and exclusions are linked from the studies. Keep the original line endings when verifying the record.
+The checks compare the original forecast ZIP with the bundled files, recompute the thresholds and run fifteen scripts in temporary copies. They do not fetch fresh filings. Source documents, assumptions and exclusions are linked from the studies. Keep the original line endings when verifying the record.
 
 Independent work by Jayson M.S. Horan. Third-party data and documents retain their original terms.
 

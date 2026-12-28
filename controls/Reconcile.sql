@@ -1,6 +1,6 @@
 -- Two books, one control total. Jayson M.S. Horan
 -- Standalone SQLite 3.35+ demonstration. All records are synthetic.
--- Each trade has one delivery date and one price, in CAD cents per unit.
+-- Units and CAD cents per unit are integers. Each trade has one delivery date.
 -- The snapshot includes only messages available at 16:00 UTC on the same day.
 -- Higher version wins even if an earlier version arrived later.
 -- A duplicate latest version blocks comparison. No arbitrary tiebreak.
@@ -35,15 +35,25 @@ visible AS (
  SELECT *, MAX(ver) OVER (PARTITION BY book,id) AS latest
  FROM events,cutoff WHERE received<=t
 ),
+heads AS (
+ SELECT book,id,ver,COUNT(*) AS copies
+ FROM visible WHERE ver=latest GROUP BY book,id,ver
+),
 snapshot AS (
- SELECT book,id,COUNT(*) AS copies,MAX(ver) AS ver,MAX(state) AS state,
-        MAX(party) AS party,MAX(delivery) AS delivery,
-        MAX(units) AS units,MAX(cents) AS cents
- FROM visible WHERE ver=latest GROUP BY book,id
+ -- Keep the version and copy count on a tie, but never combine terms from different rows.
+ SELECT h.*,v.state,v.party,v.delivery,v.units,v.cents,
+        CASE WHEN v.state='Void' THEN 0
+             WHEN v.state='Live' AND typeof(v.units)='integer' AND typeof(v.cents)='integer'
+               AND typeof(v.units*v.cents)='integer' THEN v.units*v.cents
+        END AS amount
+ FROM heads h
+ LEFT JOIN visible v ON h.copies=1 AND v.book=h.book AND v.id=h.id AND v.ver=h.ver
 ),
 keys AS (SELECT DISTINCT id FROM snapshot),
 pairs AS (
  SELECT k.id,d.copies AS dc,l.copies AS lc,
+        CASE WHEN d.copies IS NULL THEN 0 ELSE d.amount END AS desk_cents,
+        CASE WHEN l.copies IS NULL THEN 0 ELSE l.amount END AS ledger_cents,
         d.ver AS desk_version,l.ver AS ledger_version,
         d.state AS desk_state,l.state AS ledger_state,
         d.party AS desk_party,l.party AS ledger_party,
@@ -63,8 +73,10 @@ review AS (
     OR ledger_state NOT IN ('Live','Void') THEN 'Invalid state'
   WHEN desk_state<>ledger_state THEN 'State'
   WHEN desk_state='Void' THEN 'Both void'
-  WHEN desk_party IS NULL OR ledger_party IS NULL OR desk_day IS NULL OR ledger_day IS NULL
+  WHEN NULLIF(TRIM(desk_party),'') IS NULL OR NULLIF(TRIM(ledger_party),'') IS NULL
+    OR NULLIF(TRIM(desk_day),'') IS NULL OR NULLIF(TRIM(ledger_day),'') IS NULL
     OR desk_units IS NULL OR ledger_units IS NULL OR desk_price IS NULL OR ledger_price IS NULL THEN 'Incomplete'
+  WHEN desk_cents IS NULL OR ledger_cents IS NULL THEN 'Invalid amount'
   ELSE COALESCE(NULLIF(RTRIM(
    CASE WHEN desk_party<>ledger_party THEN 'Party ' ELSE '' END ||
    CASE WHEN desk_day<>ledger_day THEN 'Delivery ' ELSE '' END ||
@@ -74,14 +86,10 @@ review AS (
  END AS result
  FROM pairs
 )
-SELECT id,result,
- CASE WHEN dc>1 OR desk_state NOT IN ('Live','Void') OR (dc IS NOT NULL AND desk_state IS NULL) THEN NULL
-      WHEN desk_state='Live' THEN desk_units*desk_price ELSE 0 END AS desk_cents,
- CASE WHEN lc>1 OR ledger_state NOT IN ('Live','Void') OR (lc IS NOT NULL AND ledger_state IS NULL) THEN NULL
-      WHEN ledger_state='Live' THEN ledger_units*ledger_price ELSE 0 END AS ledger_cents,
+SELECT id,result,desk_cents,ledger_cents,
  desk_version,ledger_version,desk_state,ledger_state,desk_party,ledger_party,
  desk_day,ledger_day,desk_units,ledger_units,desk_price,ledger_price,dc AS desk_copies,lc AS ledger_copies
 FROM review ORDER BY id;
--- Fields from a non-unique latest version are diagnostic only. Resolve duplicates at source.
+-- Resolve duplicate latest versions at source. A tie leaves that book's terms and value NULL.
 -- Versions belong to their own book. Compare economics and state, not version identifiers.
 -- Treat a NULL amount as unresolved. A missing side contributes zero to that book only.

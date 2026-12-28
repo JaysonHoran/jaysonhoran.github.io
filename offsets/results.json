@@ -1,0 +1,204 @@
+{
+  "filings": 3009,
+  "pairs": 2565,
+  "screens": [
+    {
+      "threshold": 100000000,
+      "both": 183,
+      "neither": 2379,
+      "lineOnly": 3,
+      "netOnly": 0,
+      "cases": [
+        {
+          "id": 43052,
+          "year": 2024,
+          "name": "Orillia C",
+          "prior": 14332734800,
+          "current": 15656269400,
+          "reported": 1323534600,
+          "lines": [
+            700823500,
+            -700823500,
+            0,
+            0,
+            0
+          ],
+          "net": 0,
+          "decision": "lineOnly"
+        },
+        {
+          "id": 42059,
+          "year": 2022,
+          "name": "Owen Sound C",
+          "prior": -2690709900,
+          "current": -2426708200,
+          "reported": 264002000,
+          "lines": [
+            -307900200,
+            307899900,
+            0,
+            0,
+            0
+          ],
+          "net": -300,
+          "decision": "lineOnly"
+        },
+        {
+          "id": 14015,
+          "year": 2024,
+          "name": "Alnwick-Haldimand Tp",
+          "prior": -755133900,
+          "current": -662748100,
+          "reported": -1583100,
+          "lines": [
+            104114200,
+            -10145300,
+            0,
+            0,
+            0
+          ],
+          "net": 93968900,
+          "decision": "lineOnly"
+        }
+      ]
+    },
+    {
+      "threshold": 200000000,
+      "both": 119,
+      "neither": 2443,
+      "lineOnly": 3,
+      "netOnly": 0,
+      "cases": [
+        {
+          "id": 43052,
+          "year": 2024,
+          "name": "Orillia C",
+          "prior": 14332734800,
+          "current": 15656269400,
+          "reported": 1323534600,
+          "lines": [
+            700823500,
+            -700823500,
+            0,
+            0,
+            0
+          ],
+          "net": 0,
+          "decision": "lineOnly"
+        },
+        {
+          "id": 42059,
+          "year": 2022,
+          "name": "Owen Sound C",
+          "prior": -2690709900,
+          "current": -2426708200,
+          "reported": 264002000,
+          "lines": [
+            -307900200,
+            307899900,
+            0,
+            0,
+            0
+          ],
+          "net": -300,
+          "decision": "lineOnly"
+        },
+        {
+          "id": 28030,
+          "year": 2020,
+          "name": "Norfolk County",
+          "prior": -1843905600,
+          "current": 773532200,
+          "reported": 2509678700,
+          "lines": [
+            -98299400,
+            0,
+            206058500,
+            0,
+            0
+          ],
+          "net": 107759100,
+          "decision": "lineOnly"
+        }
+      ]
+    },
+    {
+      "threshold": 500000000,
+      "both": 56,
+      "neither": 2508,
+      "lineOnly": 1,
+      "netOnly": 0,
+      "cases": [
+        {
+          "id": 43052,
+          "year": 2024,
+          "name": "Orillia C",
+          "prior": 14332734800,
+          "current": 15656269400,
+          "reported": 1323534600,
+          "lines": [
+            700823500,
+            -700823500,
+            0,
+            0,
+            0
+          ],
+          "net": 0,
+          "decision": "lineOnly"
+        }
+      ]
+    },
+    {
+      "threshold": 1500000000,
+      "both": 24,
+      "neither": 2540,
+      "lineOnly": 0,
+      "netOnly": 1,
+      "cases": [
+        {
+          "id": 44000,
+          "year": 2023,
+          "name": "Muskoka D",
+          "prior": 14323266700,
+          "current": 13908847800,
+          "reported": 1394309700,
+          "lines": [
+            -418632200,
+            -1390096400,
+            0,
+            0,
+            0
+          ],
+          "net": -1808728600,
+          "decision": "netOnly"
+        }
+      ]
+    },
+    {
+      "threshold": 6000000000,
+      "both": 7,
+      "neither": 2557,
+      "lineOnly": 0,
+      "netOnly": 1,
+      "cases": [
+        {
+          "id": 39036,
+          "year": 2023,
+          "name": "London C",
+          "prior": 103430703300,
+          "current": 105604635600,
+          "reported": 11273781600,
+          "lines": [
+            -5753590300,
+            -3346259000,
+            0,
+            0,
+            0
+          ],
+          "net": -9099849300,
+          "decision": "netOnly"
+        }
+      ]
+    }
+  ]
+}

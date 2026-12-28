@@ -19,6 +19,9 @@ CHECKS = {
     "ninemonths": ["review.py", "validate.py"],
     "treasury": ["verify.py"],
     "controls": ["check.py"],
+    "shares": ["verify.py"],
+    "remeasurement": ["verify.py"],
+    "offsets": ["verify.py"],
 }
 
 def require(condition, label):
@@ -71,6 +74,10 @@ def run():
     require(__debug__, "run without -O")
     check_record()
     check_nine_month_files()
+    with zipfile.ZipFile(ROOT / "controls/compare/ledger-exercise.zip") as package:
+        require(package.testzip() is None, "ledger ZIP")
+        require(package.read("src/Reconcile.sql") == (ROOT / "controls/Reconcile.sql").read_bytes(),
+                "offline SQL query")
     with TemporaryDirectory() as tmp:
         for folder, scripts in CHECKS.items():
             dest = Path(tmp) / folder
@@ -78,7 +85,7 @@ def run():
             for script in scripts:
                 print(f"\n{folder}/{script}", flush=True)
                 subprocess.run([sys.executable, "-B", "-X", "utf8", script], cwd=dest, check=True)
-    print("\nArchive, forecast table and 12 offline checks passed.")
+    print("\nArchive, forecast table and 15 offline checks passed.")
 
 if __name__ == "__main__":
     run()
