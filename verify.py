@@ -51,9 +51,26 @@ def check_record():
             require(f">{amount:,.2f}<" in line, f"{label} {amount}")
     require(above == {"FIVE", "INTC", "NET"}, "thresholds beyond guidance")
 
+def check_nine_month_files():
+    folder = ROOT / "ninemonths"
+    expected = {
+        "Brief.pdf", "Brief.tex", "Checks.txt", "Fixed inputs.csv", "Method.txt",
+        "build.py", "cases.csv", "engine.py", "facts.json.gz", "grade.py",
+        "index.html", "review.py", "template.html", "validate.py",
+    }
+    for row in (folder / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines():
+        digest, _, name = row.partition("  ")
+        require(name in expected, f"unexpected or repeated nine-month entry {name}")
+        expected.remove(name)
+        require(hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest,
+                f"ninemonths/{name}")
+    require(not expected, f"missing nine-month entries {sorted(expected)}")
+    print("Nine-month manifest matches all 14 files.")
+
 def run():
     require(__debug__, "run without -O")
     check_record()
+    check_nine_month_files()
     with TemporaryDirectory() as tmp:
         for folder, scripts in CHECKS.items():
             dest = Path(tmp) / folder
