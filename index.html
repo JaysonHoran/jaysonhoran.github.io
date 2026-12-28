@@ -37,7 +37,7 @@
 <h1>Accounting and information systems</h1>
 <p>I’m Jayson Horan. I graduated from UBC Sauder with a double major in Accounting and Business Technology Management.</p>
 <p>I use SQL, Python and Excel to reconcile financial statements, <a href="toronto/">explain budget variances</a> and test forecasts. I’m especially interested in what you can miss when <a href="controls/">the totals agree</a>.</p>
-<div class="links"><a class="btn" href="#exercises">View work ↓</a><a href="Jayson-Horan-Selected-Work.pdf">One-page portfolio (PDF)</a></div>
+<div class="links"><a class="btn" id="browse" href="#exercises">View work ↓</a><a href="Jayson-Horan-Selected-Work.pdf">One-page portfolio (PDF)</a></div>
 </div>
 <aside class="feature" aria-labelledby="feature">
 <div class="eyebrow">City of Orillia &nbsp; / &nbsp; Net financial assets</div>
@@ -50,6 +50,38 @@
 <p>Ontario’s file already shows the lower balance. A second deduction would overstate the 2024 increase by $7 million.</p>
 <a href="offsets/">See the calculation and SQL checks →</a>
 </aside></div>
+<dialog id="skills" aria-labelledby="by-skill">
+<div class="row"><h2 id="by-skill">Work by skill</h2><form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form></div>
+<ul>
+<li><span>Excel</span><a href="loblaw/">Loblaw’s retail margin</a><a href="loblaw/Loblaw.xlsx" download aria-label="Model (.xlsx) · Loblaw’s retail margin">Model (.xlsx)</a></li>
+<li><span>Excel</span><a href="balances/">Ontario opening balances</a><a href="balances/Bridge.xlsx" download aria-label="Model (.xlsx) · Ontario opening balances">Model (.xlsx)</a></li>
+<li><span>SQL</span><a href="controls/">Reconcile two trade ledgers</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql" aria-label="SQL query · Reconcile two trade ledgers">SQL query</a></li>
+<li><span>Power Query</span><a href="toronto/">Toronto’s capital budget</a><a href="toronto/PowerQuery.txt" aria-label="M query · Toronto’s capital budget">M query</a></li>
+<li><span>DAX</span><a href="freight/">CN’s freight revenue</a><a href="freight/Freight.dax.txt" aria-label="DAX query · CN’s freight revenue">DAX query</a></li>
+<li><span>Python</span><a href="treasury/">Schedule invoice payments</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py" aria-label="Python code · Schedule invoice payments">Python code</a></li>
+<li><span>SQL · Python</span><a href="forecasts/">Test sales forecasts</a><a href="record/" aria-label="Forecast record · Test sales forecasts">Forecast record</a></li>
+</ul>
+</dialog>
+<script>
+{
+  const box = document.getElementById('skills');
+  if(typeof box.showModal === 'function'){
+    const link = document.getElementById('browse');
+    const btn = document.createElement('button');
+    btn.className = 'btn skills-btn';
+    btn.setAttribute('aria-haspopup','dialog');
+    btn.setAttribute('aria-controls','skills');
+    btn.textContent = 'Browse by skill';
+    link.replaceWith(btn);
+    btn.addEventListener('click',()=>box.showModal());
+    box.addEventListener('click',e=>{
+      const rect = box.getBoundingClientRect();
+      if(e.target === box && (e.clientX < rect.left || e.clientX > rect.right ||
+          e.clientY < rect.top || e.clientY > rect.bottom)) box.close();
+    });
+  }
+}
+</script>
 <section id="exercises"><div class="part"><h2>Controls and cash management</h2><p>Two interactive cases with fictional transactions in Canadian dollars.</p></div>
 <div class="entries">
 <article id="controls">
@@ -65,7 +97,20 @@
 <div class="links"><a href="treasury/" aria-label="Try a payment schedule · Which invoices should be paid early?">Try a payment schedule →</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py" aria-label="Python check · Which invoices should be paid early?">Python check</a></div>
 </article>
 </div></section>
-<section id="work"><div class="part"><h2>Company reports</h2><p>Cash flow, sales forecasts and profit margins.</p></div>
+<section id="work"><div class="part"><h2>Company reports</h2><p>Revenue, cash flow, sales forecasts and profit margins.</p></div>
+<article id="freight">
+<div><div class="cat">Revenue analysis · DAX</div>
+<h3><a href="freight/">CN earned $55 more per carload</a></h3>
+<p>Revenue per ton-mile fell. I split the $159 million increase in freight revenue into four parts and tested how much of it depended on moving heavier loads or carrying them farther.</p>
+<div class="links"><a href="freight/">Explore the figures →</a><a href="freight/CN.pdf" aria-label="One-page PDF · CN’s freight revenue">One-page PDF</a><a href="freight/#model">DAX query</a></div></div>
+<figure><figcaption>CN’s 2024 freight revenue change <span>CAD millions</span></figcaption>
+<div class="step down"><span>Carloads</span><div class="track" aria-hidden="true"><i style="left:0.000%;width:34.562%"></i><b style="left:0.000%"></b></div><strong>−137.4</strong></div>
+<div class="step"><span>Commodity mix</span><div class="track" aria-hidden="true"><i style="left:0.000%;width:11.608%"></i><b style="left:11.608%"></b></div><strong>+46.1</strong></div>
+<div class="step"><span>Ton-miles per carload</span><div class="track" aria-hidden="true"><i style="left:11.608%;width:88.392%"></i><b style="left:100.000%"></b></div><strong>+351.4</strong></div>
+<div class="step down"><span>Revenue per ton-mile</span><div class="track" aria-hidden="true"><i style="left:74.560%;width:25.440%"></i><b style="left:74.560%"></b></div><strong>−101.1</strong></div>
+<div class="step"><span>Freight revenue</span><div class="track" aria-hidden="true"><i style="left:34.562%;width:39.998%"></i><b style="left:74.560%"></b></div><strong>+159.0</strong></div>
+</figure>
+</article>
 <div class="entries">
 <article id="cash">
 <div class="cat">Cash flow · SEC filings</div>
@@ -133,8 +178,8 @@
 </div></section>
 <div class="links" style="margin:0 0 30px"><a href="offsets/">Orillia’s landfill liability →</a><a href="remeasurement/">Norfolk County’s investment gains and losses →</a></div>
 <details id="methods"><summary>Sources and scope</summary>
-<p>Company figures come from annual SEC filings and issuer earnings releases. The buyback study uses 537 comparable reports with positive share repurchases from 688 annual filings across 116 selected companies (107 eligible). The historical sales comparison covers 135 quarters. FreeTSA timestamped the manifest for the ten new forecasts on December 24, 2026.</p>
-<p>The Toronto analysis uses the city’s 2025 capital variance reports. The other municipal studies use Ontario’s Financial Information Returns (23 December 2026 extract, 3,009 returns) and the cited audited financial statements. Company studies use US dollars unless stated otherwise. Municipal and Loblaw amounts are CAD. The trade and treasury exercises use fictional Canadian-dollar transactions.</p>
+<p>Company figures come from SEC filings, issuer earnings releases and CN’s annual report and investor fact book. The buyback study uses 537 comparable reports with positive share repurchases from 688 annual filings across 116 selected companies (107 eligible). The historical sales comparison covers 135 quarters. FreeTSA timestamped the manifest for the ten new forecasts on December 24, 2026.</p>
+<p>The Toronto analysis uses the city’s 2025 capital variance reports. The other municipal studies use Ontario’s Financial Information Returns (23 December 2026 extract, 3,009 returns) and the cited audited financial statements. Company studies use US dollars unless stated otherwise. CN, Loblaw and municipal amounts are CAD. The trade and treasury exercises use fictional Canadian-dollar transactions.</p>
 <p>Each study links to its underlying data, scripts or source documents. Download the <a href="buybacks/ranks.csv">115 buyback rankings</a>, <a href="forecasts/above-range.csv">75 above-range revenue cases</a>, <a href="forecasts/timestamp/verification.txt">timestamp verification instructions</a> or <a href="controls/Reconcile.sql" download>trade-reconciliation SQL</a>.</p>
 <p>AI tools assisted with the research, analysis, programming and preparation of these studies.</p>
 </details></main>

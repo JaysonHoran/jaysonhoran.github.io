@@ -1,0 +1,96 @@
+EVALUATE
+// Jayson M.S. Horan | CN 2026 Investor Fact Book, printed page 9.
+// Dollar figures in CAD millions. Carloads in thousands. Revenue ton miles in millions.
+// Each source row also carries that year's network carload count. It is not additive.
+VAR Freight =
+    DATATABLE (
+        "FY", INTEGER, "Commodity", STRING, "RevenueM", INTEGER,
+        "LoadsK", INTEGER, "RTMM", INTEGER, "NetworkK", INTEGER,
+        {
+            { 2021, "Petroleum and chemicals", 2816, 596, 42436, 5701 },
+            { 2021, "Metals and minerals", 1548, 969, 26743, 5701 },
+            { 2021, "Forest products", 1740, 339, 25948, 5701 },
+            { 2021, "Coal", 618, 379, 18471, 5701 },
+            { 2021, "Grain and fertilizers", 2475, 628, 58733, 5701 },
+            { 2021, "Intermodal", 4115, 2611, 58412, 5701 },
+            { 2021, "Automotive", 576, 179, 2395, 5701 },
+            { 2022, "Petroleum and chemicals", 3229, 636, 46273, 5697 },
+            { 2022, "Metals and minerals", 1911, 956, 27606, 5697 },
+            { 2022, "Forest products", 2006, 330, 25020, 5697 },
+            { 2022, "Coal", 937, 503, 22679, 5697 },
+            { 2022, "Grain and fertilizers", 2783, 614, 55359, 5697 },
+            { 2022, "Intermodal", 4906, 2450, 56029, 5697 },
+            { 2022, "Automotive", 797, 208, 2822, 5697 },
+            { 2023, "Petroleum and chemicals", 3195, 634, 43846, 5436 },
+            { 2023, "Metals and minerals", 2048, 1002, 28444, 5436 },
+            { 2023, "Forest products", 1943, 309, 23141, 5436 },
+            { 2023, "Coal", 1017, 511, 22682, 5436 },
+            { 2023, "Grain and fertilizers", 3265, 670, 63479, 5436 },
+            { 2023, "Intermodal", 3823, 2078, 47886, 5436 },
+            { 2023, "Automotive", 945, 232, 3136, 5436 },
+            { 2024, "Petroleum and chemicals", 3414, 648, 46530, 5390 },
+            { 2024, "Metals and minerals", 2048, 974, 28829, 5390 },
+            { 2024, "Forest products", 1931, 299, 22111, 5390 },
+            { 2024, "Coal", 929, 456, 20165, 5390 },
+            { 2024, "Grain and fertilizers", 3422, 690, 64594, 5390 },
+            { 2024, "Intermodal", 3757, 2115, 50190, 5390 },
+            { 2024, "Automotive", 894, 208, 3119, 5390 },
+            { 2025, "Petroleum and chemicals", 3478, 646, 46626, 5458 },
+            { 2025, "Metals and minerals", 1962, 900, 27073, 5458 },
+            { 2025, "Forest products", 1839, 278, 20472, 5458 },
+            { 2025, "Coal", 960, 472, 20777, 5458 },
+            { 2025, "Grain and fertilizers", 3658, 720, 67773, 5458 },
+            { 2025, "Intermodal", 3892, 2234, 52249, 5458 },
+            { 2025, "Automotive", 892, 208, 3189, 5458 }
+        }
+    )
+// Shift the year on the left so the natural join pairs only consecutive periods.
+// Both keys are expressions with matching data types and no model dependencies.
+VAR PreviousPeriod =
+    SELECTCOLUMNS (
+        Freight, "FY", [FY] + 1, "Commodity", [Commodity] & "",
+        "R0", [RevenueM], "Q0", [LoadsK], "M0", [RTMM], "N0", [NetworkK]
+    )
+VAR CurrentPeriod =
+    SELECTCOLUMNS (
+        Freight, "FY", [FY] + 0, "Commodity", [Commodity] & "",
+        "R1", [RevenueM], "Q1", [LoadsK], "M1", [RTMM], "N1", [NetworkK]
+    )
+VAR Pairs = NATURALINNERJOIN ( PreviousPeriod, CurrentPeriod )
+VAR Steps =
+    ADDCOLUMNS (
+        Pairs,
+        "AfterCount", [R0] * DIVIDE ( [N1], [N0] ),
+        "AfterMix",   [R0] * DIVIDE ( [Q1], [Q0] ),
+        "AfterMiles", [R0] * DIVIDE ( [M1], [M0] )
+    )
+VAR Detail =
+    SELECTCOLUMNS (
+        Steps,
+        "Year", [FY], "Group", [Commodity], "Start", [R0],
+        "Carloads", [AfterCount] - [R0],
+        "Mix", [AfterMix] - [AfterCount],
+        "RTM per carload", [AfterMiles] - [AfterMix],
+        "Revenue per RTM", [R1] - [AfterMiles],
+        "End", [R1], "Change", [R1] - [R0]
+    )
+// Sum the contributions across the seven groups before rounding.
+VAR RollupTable =
+    GROUPBY (
+        Detail, [Year],
+        "BaseM", SUMX ( CURRENTGROUP (), [Start] ),
+        "CountM", SUMX ( CURRENTGROUP (), [Carloads] ),
+        "MixM", SUMX ( CURRENTGROUP (), [Mix] ),
+        "TrafficM", SUMX ( CURRENTGROUP (), [RTM per carload] ),
+        "YieldM", SUMX ( CURRENTGROUP (), [Revenue per RTM] ),
+        "FinalM", SUMX ( CURRENTGROUP (), [End] )
+    )
+VAR Network =
+    SELECTCOLUMNS (
+        RollupTable, "Year", [Year], "Group", "All freight", "Start", [BaseM],
+        "Carloads", [CountM], "Mix", [MixM], "RTM per carload", [TrafficM],
+        "Revenue per RTM", [YieldM], "End", [FinalM], "Change", [FinalM] - [BaseM]
+    )
+RETURN
+    UNION ( Detail, Network )
+ORDER BY [Year] DESC, [Group] ASC

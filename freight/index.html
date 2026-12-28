@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>What changed CN’s freight revenue? · Jayson M.S. Horan</title>
+<meta name="author" content="Jayson M.S. Horan">
+<meta name="description" content="Canadian National Railway earned $55 more per carload in 2024. Reconcile its freight revenue by commodity, test a planning assumption and reproduce the figures in DAX.">
+<link rel="canonical" href="https://jaysonhoran.github.io/freight/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Jayson M.S. Horan">
+<meta property="og:title" content="What changed CN’s freight revenue? · Jayson M.S. Horan">
+<meta property="og:description" content="Canadian National Railway earned $55 more per carload in 2024. Reconcile its freight revenue by commodity, test a planning assumption and reproduce the figures in DAX.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jaysonhoran.github.io/freight/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "What changed CN’s freight revenue?", "name": "What changed CN’s freight revenue?", "description": "Canadian National Railway earned $55 more per carload in 2024. Reconcile its freight revenue by commodity, test a planning assumption and reproduce the figures in DAX.", "url": "https://jaysonhoran.github.io/freight/", "inLanguage": "en-CA", "author": {"@type": "Person", "name": "Jayson M.S. Horan", "url": "https://jaysonhoran.github.io/about/", "sameAs": ["https://github.com/JaysonHoran"]}}</script>
+<link rel="stylesheet" href="../portfolio.css">
+<meta property="og:image" content="https://jaysonhoran.github.io/previews/freight.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jayson M.S. Horan · CN’s 2024 freight revenue rose $159 million despite 46,000 fewer carloads.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="freight.css">
+<noscript><style>.choose,.assume{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+<a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
+<nav aria-label="Portfolio">
+<a href="../#exercises">Controls</a><a href="../#work">Companies</a><a href="../#cities">Cities</a><a href="../record/">Forecasts</a><a href="../about/">About</a>
+</nav></header>
+<main id="main">
+<div class="story">
+<div><div class="eyebrow">Canadian National Railway &nbsp; / &nbsp; 2024</div>
+<h1>CN earned more per carload and less per ton-mile</h1></div>
+<div><p>CN handled 46,000 fewer carloads in 2024 and earned $159 million more in freight revenue. Average revenue per carload rose from $2,987 to $3,042. How much came from moving more freight or carrying it farther?</p>
+<div class="links"><a class="btn" href="CN.pdf">One-page brief (PDF)</a><a href="#plan">Test an assumption ↓</a><a href="#model">DAX and data</a></div></div>
+</div>
+<section id="compare">
+<div class="choose">
+<div class="years" role="group" aria-label="Year compared with previous year">
+<button type="button" data-year="2022" aria-pressed="false">2022</button><button type="button" data-year="2023" aria-pressed="false">2023</button><button type="button" data-year="2024" aria-pressed="true">2024</button><button type="button" data-year="2025" aria-pressed="false">2025</button></div>
+<div class="groups"><label for="group">Commodity</label>
+<select id="group" aria-label="Commodity"><option value="0">All freight</option><option value="1">Petroleum and chemicals</option><option value="2">Metals and minerals</option><option value="3">Forest products</option><option value="4">Coal</option><option value="5">Grain and fertilizers</option><option value="6">Intermodal</option><option value="7">Automotive</option></select></div>
+</div>
+<h2 id="period" aria-live="polite">All freight · 2024 vs. 2023</h2>
+<div class="twocol">
+<figure class="waterfall">
+<figcaption>Change in freight revenue <span>CAD millions</span></figcaption>
+<div id="steps" style="--zero:34.562%">
+<div class="step down"><span>Carloads</span><div class="track" aria-hidden="true"><i style="left:0.000%;width:34.562%"></i><b style="left:0.000%"></b></div><strong>−137.4</strong></div>
+<div class="step"><span>Commodity mix</span><div class="track" aria-hidden="true"><i style="left:0.000%;width:11.608%"></i><b style="left:11.608%"></b></div><strong>+46.1</strong></div>
+<div class="step"><span>Ton-miles per carload</span><div class="track" aria-hidden="true"><i style="left:11.608%;width:88.392%"></i><b style="left:100.000%"></b></div><strong>+351.4</strong></div>
+<div class="step down"><span>Revenue per ton-mile</span><div class="track" aria-hidden="true"><i style="left:74.560%;width:25.440%"></i><b style="left:74.560%"></b></div><strong>−101.1</strong></div>
+<div class="step"><span>Freight revenue</span><div class="track" aria-hidden="true"><i style="left:34.562%;width:39.998%"></i><b style="left:74.560%"></b></div><strong>+159.0</strong></div>
+</div>
+<p id="caption">The change in ton-miles per carload added $351.4 million. Lower revenue per ton-mile offset $101.1 million of that increase.</p>
+</figure>
+<div class="stats">
+<table aria-labelledby="period"><thead><tr><th scope="col">Operating figures</th><th scope="col" id="prior">2023</th><th scope="col" id="latest">2024</th></tr></thead>
+<tbody id="stats">
+<tr><th scope="row">Carloads (thousands)</th><td>5,436</td><td>5,390</td></tr>
+<tr><th scope="row">Ton-miles (millions)</th><td>232,614</td><td>235,538</td></tr>
+<tr><th scope="row">Ton-miles per carload</th><td>42,791</td><td>43,699</td></tr>
+<tr><th scope="row">Revenue per carload</th><td>$2,987</td><td>$3,042</td></tr>
+<tr><th scope="row">Revenue per ton-mile</th><td>6.980¢</td><td>6.961¢</td></tr>
+<tr><th scope="row">Freight revenue ($M)</th><td>16,236</td><td>16,395</td></tr>
+</tbody></table>
+<p class="legend">One revenue ton-mile means moving one ton of paying freight one mile. Ton-miles per carload can rise because loads are heavier, travel farther or both.</p>
+<p class="reconcile" id="consolidated">Other revenue rose $59 million, bringing the company’s total increase to $218 million.</p>
+</div>
+</div>
+<details id="matrix">
+<summary>Compare all seven commodity groups <span id="pair">· 2024 vs. 2023</span></summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Contributions by commodity, in millions of Canadian dollars">
+<table><thead><tr><th scope="col">CAD millions</th><th scope="col">Carloads</th><th scope="col">Mix</th><th scope="col">Ton-miles<br>per carload</th><th scope="col">Revenue<br>per ton-mile</th><th scope="col">Net change</th></tr></thead>
+<tbody id="lines">
+<tr><th scope="row">Petroleum and chemicals</th><td>−27.0</td><td>+97.6</td><td>+125.0</td><td>+23.4</td><td>+219.0</td></tr>
+<tr><th scope="row">Metals and minerals</th><td>−17.3</td><td>−39.9</td><td>+84.9</td><td>−27.7</td><td>0.0</td></tr>
+<tr><th scope="row">Forest products</th><td>−16.4</td><td>−46.4</td><td>−23.6</td><td>+74.5</td><td>−12.0</td></tr>
+<tr><th scope="row">Coal</th><td>−8.6</td><td>−100.9</td><td>−3.4</td><td>+24.9</td><td>−88.0</td></tr>
+<tr><th scope="row">Grain and fertilizers</th><td>−27.6</td><td>+125.1</td><td>−40.1</td><td>+99.7</td><td>+157.0</td></tr>
+<tr><th scope="row">Intermodal</th><td>−32.4</td><td>+100.4</td><td>+115.9</td><td>−249.9</td><td>−66.0</td></tr>
+<tr><th scope="row">Automotive</th><td>−8.0</td><td>−89.8</td><td>+92.6</td><td>−45.9</td><td>−51.0</td></tr>
+<tr><th scope="row">All freight</th><td>−137.4</td><td>+46.1</td><td>+351.4</td><td>−101.1</td><td>+159.0</td></tr>
+</tbody></table></div>
+<p class="legend">Each row adds up to the change in that group’s revenue before rounding. The total excludes revenue from outside the freight business.</p></details>
+<details id="method"><summary>How I split the change into four parts</summary>
+<p>For each commodity, I start with last year’s revenue and change one input at a time. The difference at each step is that input’s contribution. I add the seven commodity results to get the network total.</p>
+<ol>
+<li><strong>Carloads.</strong> Change the total number of carloads while holding each group’s share fixed.</li>
+<li><strong>Commodity mix.</strong> Change each group’s share to its actual share of this year’s carloads.</li>
+<li><strong>Ton-miles per carload.</strong> Use this year’s average traffic per load for each group.</li>
+<li><strong>Revenue per ton-mile.</strong> Use this year’s revenue per ton-mile for each group.</li>
+</ol>
+<p>The order affects how the calculation divides changes that happen together. I tested all 24 orders. For 2024, the ton-miles per carload effect ranged from +$337.1 million to +$359.7 million. The revenue per ton-mile effect ranged from −$102.0 million to −$85.3 million. Neither changed sign.</p>
+<p>All figures are Canadian dollars. I calculate the ratios from the reported amounts before rounding. The displayed contributions may differ slightly from the total.</p></details>
+</section>
+<section class="twocol passage" id="intermodal">
+<div>
+<div class="eyebrow">Intermodal &nbsp; / &nbsp; 2024</div>
+<h2>More traffic, $66&nbsp;million less revenue</h2>
+</div><div>
+<p>CN moved 2.3 billion more intermodal ton-miles. At the previous year’s revenue per ton-mile, that would have added $184 million. The drop in revenue per ton-mile took away $250 million.</p>
+<p>CN’s <a href="https://cnr-p-001.sitecorecontenthub.cloud/api/public/content/c5f012382fc34fc58efbcfb0daf37560?v=7e4e99eb#page=57">annual report</a> says intermodal freight rates rose. Lower fuel surcharges and storage fees, less trucking activity and longer hauls more than offset the rate increases. I’d keep those items separate in a pricing review.</p>
+<button type="button" id="see" class="choose jump">See the intermodal calculation ↑</button>
+</div></section>
+<section id="plan" class="twocol passage">
+<div><div class="eyebrow">Planning assumption &nbsp; / &nbsp; All freight</div>
+<h2>How much depends on that extra distance or weight?</h2>
+<p>Suppose the next year had the same carloads, commodity mix and revenue per ton-mile as 2024. What if some of the change in ton-miles per carload reversed?</p>
+<p>A halfway reversal would more than wipe out the $159 million gain. I’d check shipment weights and route distances by commodity before carrying the full $55 increase into the plan.</p>
+</div>
+<div><div class="assume">
+<div class="rangehead"><label for="undo">Return toward 2023 ton-miles per carload</label><output id="reversion" for="undo">50%</output></div>
+<input type="range" min="0" max="100" step="1" value="50" id="undo">
+<div class="ticks"><span>Keep 2024</span><span>Return to 2023</span></div>
+<div class="answers" aria-live="polite" aria-atomic="true">
+<div><span>Freight revenue</span><b id="scenario">$16,226.4M</b></div>
+<div><span>Change from 2024</span><b id="effect">−$168.6M</b></div>
+</div><p id="meaning">Halfway back, freight revenue would be $9.6 million below 2023.</p>
+</div>
+<p class="legend">This scenario changes each group’s ton-miles per carload by the same fraction of its own 2023–24 change. At 2024 revenue per ton-mile, a full reversal removes $337.1 million. The $351.4 million in the chart uses 2023 revenue per ton-mile. In 2025, the change in ton-miles per carload added $19.0 million.</p></div>
+</section>
+<section id="model" class="twocol passage">
+<div>
+<h2>Check the numbers</h2>
+<p>I used five years of CN data and matched each commodity to the previous year. The <a href="Freight.dax.txt">DAX query</a> includes all 35 source rows. I ran it in Excel’s Data Model and checked each output against a separate Python calculation.</p>
+<p>In Power BI Desktop, paste the full text into <a href="https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view">DAX query view</a> in a file with a model. The query reads no existing tables.</p>
+<div class="links"><a href="Freight.dax.txt" download>Download DAX</a><a href="bridge.csv" download>Results (CSV)</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/tree/main/freight">Python checks ↗</a></div>
+</div>
+<div><h3>Source figures</h3>
+<p>CN’s <a href="https://cnr-p-001.sitecorecontenthub.cloud/api/public/content/058dc2733a884037a225b2ed7cc6614d?v=4277c3fa#page=11">2026 Investor Fact Book</a>, printed page 9, reports freight revenue, carloads and revenue ton-miles by commodity from 2021 through 2025.</p>
+<p>The <a href="https://cnr-p-001.sitecorecontenthub.cloud/api/public/content/c5f012382fc34fc58efbcfb0daf37560?v=7e4e99eb#page=56">2024 annual report</a>, printed pages 26–27, discusses intermodal traffic. The <a href="https://www.cn.ca/en/newsroom/news/2026/01/cn-announces-solid-fourth-quarter-and-year-end-results">2025 results</a> include the comparative figures for 2024. CN identifies its operating statistics as unaudited estimates.</p>
+<div class="links"><a href="freight.csv" download>Commodity data (CSV)</a><a href="totals.csv" download>Company totals (CSV)</a></div>
+</div>
+</section>
+</main>
+<footer><span>Jayson M.S. Horan · Independent work</span><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<script type="application/json" id="rail-data">{"2021":[[13888,589,14477,5701,233138],[2816,596,42436],[1548,969,26743],[1740,339,25948],[618,379,18471],[2475,628,58733],[4115,2611,58412],[576,179,2395]],"2022":[[16569,538,17107,5697,235788],[3229,636,46273],[1911,956,27606],[2006,330,25020],[937,503,22679],[2783,614,55359],[4906,2450,56029],[797,208,2822]],"2023":[[16236,592,16828,5436,232614],[3195,634,43846],[2048,1002,28444],[1943,309,23141],[1017,511,22682],[3265,670,63479],[3823,2078,47886],[945,232,3136]],"2024":[[16395,651,17046,5390,235538],[3414,648,46530],[2048,974,28829],[1931,299,22111],[929,456,20165],[3422,690,64594],[3757,2115,50190],[894,208,3119]],"2025":[[16681,623,17304,5458,238159],[3478,646,46626],[1962,900,27073],[1839,278,20472],[960,472,20777],[3658,720,67773],[3892,2234,52249],[892,208,3189]]}</script>
+<script src="freight.js"></script>
+<script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script>
+</body></html>

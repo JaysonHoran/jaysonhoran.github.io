@@ -8,6 +8,7 @@ I graduated from UBC Sauder with a double major in Accounting and Business Techn
 
 - **[Orillia’s $7 million adjustment](https://jaysonhoran.github.io/offsets/)**. A landfill liability explains why the city and the province show different amounts for the same year. The [SQL query](offsets/screen.sql) compares two checks on 2,565 pairs of municipal returns. [Reproduce the results](offsets/README.md) or read the [one-page reconciliation](offsets/Orillia.pdf).
 - **[Two ledgers agree on $60,000](https://jaysonhoran.github.io/controls/)**. Follow a late message on trade 106, then compare the [query](controls/Reconcile.sql) with its [test cases](controls/check.py). The [offline comparison tool](https://jaysonhoran.github.io/controls/compare/) includes two editable files of fictional trades.
+- **[CN’s freight revenue](https://jaysonhoran.github.io/freight/)**. Average revenue per carload rose while revenue per ton-mile fell. [Run the DAX query](freight/Freight.dax.txt), [see the four contributions](freight/bridge.csv) or [check all 24 calculation orders](freight/README.md).
 - **[Toronto’s 2025 capital spending](https://jaysonhoran.github.io/toronto/)**. I used [Power Query](toronto/PowerQuery.txt) to reconcile 38 programs across two reports. [Read the brief](toronto/Toronto.pdf), [inspect the result](toronto/comparison.csv) or [repeat the comparison](toronto/README.md).
 - **[Quarterly revenue forecasts](https://jaysonhoran.github.io/forecasts/)**. Adjusting for the last four quarters beat the company midpoint in 104 of 135 historical comparisons. The [forecast record](https://jaysonhoran.github.io/record/) preserves the next ten predictions and the rules for scoring them.
 
@@ -41,7 +42,7 @@ Download the repository and open `index.html` in a browser. To check the archive
 python -B verify.py
 ```
 
-The checks compare the original forecast ZIP with the bundled files, recompute the thresholds and run sixteen scripts in temporary copies. They do not fetch fresh filings. Source documents, assumptions and exclusions are linked from the studies. Keep the original line endings when verifying the record.
+The checks compare the original forecast ZIP with the bundled files, recompute the thresholds and run seventeen scripts in temporary copies. They do not fetch fresh filings. Source documents, assumptions and exclusions are linked from the studies. Keep the original line endings when verifying the record.
 
 Independent work by Jayson M.S. Horan. Third-party data and documents retain their original terms.
 

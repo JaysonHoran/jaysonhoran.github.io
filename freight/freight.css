@@ -1,0 +1,136 @@
+.story{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:39px 0 37px;align-items:center}
+h1{font-size:clamp(41px,4.1vw,55px);max-width:28ch;margin:12px 0 0;line-height:1.04}
+.story p{font-size:18px;max-width:86ch}
+.links{margin-top:19px}
+.choose,.groups,.years,.rangehead,.ticks,.answers,.waterfall figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px}
+div.choose{border-top:2px solid var(--ink);padding:21px 0;border-bottom:1px solid var(--rule)}
+.years{gap:4px}
+.years button,.groups select{font-size:16px;font-weight:600;min-height:42px}
+.years button{padding:7px 20px}
+.groups label{font-size:15px;font-weight:600}
+.groups select{min-width:260px}
+#period{font-size:clamp(27px,2.8vw,35px);margin:24px 0 20px}
+.twocol{display:grid;grid-template-columns:1.16fr 1fr;gap:5%;align-items:start}
+.twocol>*{min-width:0}
+.waterfall{padding:23px 27px;background:#103f39;color:#fffdf5;border-radius:6px}
+.waterfall figcaption{font:25px/1.15 var(--serif);letter-spacing:-.02em}
+figcaption span{font:600 14px var(--sans);color:#bce6d5;letter-spacing:0;white-space:nowrap}
+#steps{margin:20px 0 12px}
+.step{display:grid;grid-template-columns:36% 1fr 82px;align-items:center;gap:11px;min-height:49px;font-size:15px;font-weight:500}
+.step:last-child{border-top:1px solid #cbe2d966;margin-top:3px;padding-top:2px;font-weight:650}
+.step strong{text-align:right;font-size:17px;white-space:nowrap}
+.track{height:100%;position:relative}
+.track:before{content:'';position:absolute;left:var(--zero);height:100%;border-left:1px solid #faf6e4a8}
+.track i{position:absolute;background:#a3e6d3;top:calc(50% - 9px);height:18px}
+.down i{background:#ffbd94}
+.step:last-child i{background:#fcf5d9}
+.step:nth-child(-n+3) b{position:absolute;top:calc(50% + 9px);height:calc(100% - 18px);border-left:1px dashed #bdd8cd}
+.waterfall p{font-size:16px;border-top:1px solid #cbe2d966;padding-top:13px}
+.stats table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:right;border-bottom:1px solid var(--rule);padding:8px 0 8px 6px}
+th:first-child{text-align:left;padding-left:0}
+th{font-weight:400}
+thead th{color:var(--muted);font-size:15px;padding-top:0;font-weight:600}
+tbody tr:last-child>*{font-weight:650}
+.legend{font-size:15px;color:var(--muted);margin-top:16px}
+.reconcile{font-size:16px;margin-top:12px}
+details{margin:23px 0 30px;border-block:1px solid var(--rule)}
+details[open]{padding-bottom:20px}
+#matrix{margin-bottom:0;border-bottom:none}
+#method{margin-top:0}
+.scroll{overflow-x:auto;max-width:100%;margin-top:10px}
+.scroll table{border-collapse:collapse;width:100%;min-width:670px;font-size:16px}
+.scroll th:first-child{position:sticky;left:0;background:var(--paper);padding-right:16px}
+.scroll th,.scroll td{padding-block:9px}
+.scroll tbody td:last-child{font-weight:600}
+.scroll tbody tr:hover>*,.scroll tbody tr:last-child>*{background:var(--light)}
+.scroll tbody tr:last-child th,.scroll tbody tr:hover th{background:#eaf2ed}
+.scroll tbody th{text-align:left}
+.scroll tbody tr>*:last-child{padding-right:7px}
+details p,ol{max-width:85ch}
+ol{padding-left:23px}
+li+li{margin-top:6px}
+.passage{grid-template-columns:1fr 1.16fr;gap:6%;padding:32px 0}
+.passage+.passage{border-top:1px solid var(--rule)}
+#intermodal{padding-top:0}
+h2,h3{margin-bottom:15px}
+.passage .eyebrow{margin-bottom:10px}
+.jump{margin-top:17px;font-size:15px;font-weight:600}
+.assume{background:var(--light);padding:23px 27px;border-radius:6px}
+.rangehead{font-size:16px;font-weight:600}
+output{font-size:24px;color:var(--green);line-height:1}
+input{width:100%;margin:9px 0 0;accent-color:var(--green);min-height:35px;cursor:pointer}
+.ticks{color:var(--muted);font-size:14px}
+.answers{border-block:1px solid var(--rule);padding:14px 0;margin:16px 0;font-size:15px}
+.answers b{display:block;font-size:24px;font-weight:640;letter-spacing:-.025em}
+.assume p{font-size:16px}
+#model{grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+#model h2,#model h3{font-size:30px}
+@media(max-width:1090px){
+ .twocol{gap:3%}
+ .waterfall{padding:21px}
+ .step{font-size:14px;gap:9px;grid-template-columns:36% 1fr 73px}
+ .step strong{font-size:15px}
+ .waterfall figcaption{font-size:23px}
+ .assume{padding:20px}
+}
+@media(max-width:900px){
+ .twocol,#model{grid-template-columns:1fr;gap:24px}
+ .story{display:block;padding:30px 0}h1{margin-bottom:15px}
+ .story p{font-size:17px}
+ .passage{gap:16px}
+ .passage h2{max-width:28ch}
+ .passage h2:last-child{margin-bottom:0}
+ .stats p,.passage p,.waterfall p{max-width:none}
+ .stats table{font-size:17px}
+ .step{grid-template-columns:32% 1fr 82px;font-size:16px}
+ .step strong{font-size:17px}
+ .years button{padding:7px 15px}
+}
+@media(max-width:770px){
+ .groups label{display:none}
+ .groups select{min-width:0;width:100%}
+ .years button{padding:7px 12px}
+}
+@media(max-width:620px){
+ .story{padding:24px 0}
+ h1{font-size:clamp(33px,9vw,44px)}
+ .links{gap:13px 17px}
+ div.choose{display:block;padding:15px 0}
+ .groups{margin-top:9px}
+ .years button{flex:1}
+ .scroll table{font-size:14px;min-width:550px}
+ .scroll th:first-child{width:116px;padding-right:3px}
+ .waterfall,.assume{padding:17px}
+ .waterfall figcaption{font-size:22px}
+ figcaption span{font-size:13px}
+ .step{grid-template-columns:32% 1fr 74px;font-size:14px;gap:7px;min-height:55px;line-height:1.32}
+ .step strong{font-size:15px}
+ .stats table,.passage p,details{font-size:16px}
+ .stats{overflow-wrap:anywhere}
+ .stats td{white-space:nowrap}
+ .passage{padding:24px 0}
+ .answers b{font-size:21px}
+ .answers{font-size:14px}
+ .rangehead{font-size:15px}
+ .legend,.passage .legend{font-size:15px}
+ .waterfall p{font-size:15px}
+}
+@media(max-width:390px){
+ .story .links{font-size:14px}
+ .years button{font-size:15px;padding:7px}
+ .waterfall,.assume{padding:15px}
+ .step{font-size:13px;grid-template-columns:33% 1fr 68px}
+ .step strong{font-size:14px}
+ .waterfall figcaption{font-size:20px}
+ .answers b{font-size:18px}
+ .answers,.ticks{font-size:13px}
+ .stats table,thead th{font-size:14px}
+}
+@media print{
+ .choose,.assume{display:none}
+ .twocol,#model{display:block}
+ .waterfall,.stats,.passage{break-inside:avoid}
+ .waterfall{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .stats{margin-top:1rem}
+}
