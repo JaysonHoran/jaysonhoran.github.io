@@ -1,0 +1,79 @@
+period,level,label,budget_cad,forecast_or_actual_cad,pdf_page
+Sep,program,Children's Services,11664094,11124523,1
+Sep,program,Economic Development and Culture,37907043,18330412,1
+Sep,program,Parks and Recreation,425826667,384638175,1
+Sep,program,Seniors Services and Long-Term Care,18125425,11456260,1
+Sep,program,Toronto Shelter and Support Services,157244850,127256586,1
+Sep,program,Toronto Employment & Social Services,600000,0,1
+Sep,program,Fire Services,27097501,12244300,1
+Sep,program,Toronto Paramedic Services,30004680,23704680,1
+Sep,program,Transit Expansion,173481332,92694411,1
+Sep,program,Transportation Services,672639525,587983298,1
+Sep,program,City Planning,8629346,5847795,1
+Sep,program,Housing Secretariat,624376554,533163016,1
+Sep,program,Waterfront Revitalization Initiative,148795305,104658957,1
+Sep,program,Customer Experience,3400000,1976000,1
+Sep,program,Corporate Real Estate Management,260221637,228958766,1
+Sep,program,"Environment, Climate and Forestry",24439532,15732402,1
+Sep,program,Fleet Services,163263654,161879264,1
+Sep,program,Toronto Cyber Security,7921600,5582412,1
+Sep,program,Technology Services,86695159,82744301,1
+Sep,program,Office of the CFO and Treasurer,3259676,2159393,1
+Sep,program,Financial Operations & Control,43797934,32227709,1
+Sep,program,City Clerk's Office,4739527,3173351,2
+Sep,program,Accountability Offices,730000,500000,2
+Sep,program,Corporate Initiatives,1008660,720000,2
+Sep,program,Exhibition Place,113214108,112214108,2
+Sep,program,Toronto & Region Conservation Authority,29085327,29085327,2
+Sep,program,Toronto Police Service,126771615,103127322,2
+Sep,program,Toronto Public Health,7414934,5697257,2
+Sep,program,Toronto Public Library,62450171,58984512,2
+Sep,program,Toronto Zoo,50684418,48110978,2
+Sep,program,Sankofa Square,152397,92397,2
+Sep,program,Toronto Transit Commission,1724446060,1638502278,2
+Sep,program,Spadina Subway Extension,7296231,6229580,2
+Sep,program,Scarborough Subway Extension,16720363,14523000,2
+Sep,program,Transit Studies*,282539,251000,2
+Sep,program,Solid Waste Management Services,75039311,71996642,2
+Sep,program,Toronto Parking Authority,55903125,49898476,2
+Sep,program,Toronto Water,1224212122,857877230,2
+Sep,city,GRAND TOTAL,6429542422,5445346119,2
+Dec,program,Economic Development and Culture,38457102,15766623,1
+Dec,program,Parks and Recreation,448458867,409176591,1
+Dec,program,Toronto Fire Services,27097501,9961465,1
+Dec,program,Toronto Paramedic Services,30004680,20671221,1
+Dec,program,Toronto Shelter and Support Services,160939722,130845189,1
+Dec,program,Children's Services,11664094,8118174,1
+Dec,program,Seniors Services and Long-Term Care,23711542,16640856,1
+Dec,program,Toronto Employment & Social Services,600000,0,1
+Dec,program,Transit Expansion,173481332,81968039,1
+Dec,program,Transportation Services,779379067,748598316,1
+Dec,program,City Planning,8629345,4408108,1
+Dec,program,Housing Secretariat,716149762,599265813,1
+Dec,program,Waterfront Revitalization Initiative,148980862,90779378,1
+Dec,program,Corporate Real Estate Management,259875424,242016853,1
+Dec,program,Customer Experience,4472557,1952557,1
+Dec,program,"Environment, Climate and Forestry",24439532,3866013,1
+Dec,program,Fleet Services,177310314,177310184,1
+Dec,program,Technology Services,92709644,88199249,1
+Dec,program,Toronto Cyber Security,7921600,5236040,1
+Dec,program,Financial Operations and Control,43797934,27968212,1
+Dec,program,Office of the Chief Financial Officer and Treasurer,3259676,2294447,1
+Dec,program,Accountability Offices,730000,494734,2
+Dec,program,City Clerk's Office,4739527,2882752,2
+Dec,program,Corporate Initiatives,1008660,694029,2
+Dec,program,Exhibition Place,114571126,104909968,2
+Dec,program,Sankofa Square,152397,92397,2
+Dec,program,Toronto & Region Conservation Authority,29085327,22971509,2
+Dec,program,Toronto Police Service,130591272,91358902,2
+Dec,program,Toronto Public Health,7414934,5550522,2
+Dec,program,Toronto Public Library,90084497,85001111,2
+Dec,program,Toronto Zoo,50684418,44636242,2
+Dec,program,Toronto Transit Commission,1710672259,1586689533,2
+Dec,program,Spadina Subway Extension,5754312,5441967,2
+Dec,program,Scarborough Subway Extension,15380637,15064848,2
+Dec,program,Transit Studies*,282539,245766,2
+Dec,program,Solid Waste Management Services,75039311,73442198,2
+Dec,program,Toronto Parking Authority,55903125,47142656,2
+Dec,program,Toronto Water,1222407982,831721979,2
+Dec,city,GRAND TOTAL,6695842880,5603384440,2

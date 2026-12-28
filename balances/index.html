@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Comparing two year-end reports suggests Hamilton lost $206 million in 2023. Using the city’s revised starting balance shows a $52 million gain. I checked how often this happens across Ontario."><link rel="canonical" href="https://jaysonhoran.github.io/balances/">
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
+<meta property="og:image" content="https://jaysonhoran.github.io/previews/balances.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hamilton · Net financial assets · Did Hamilton’s net financial assets rise or fall? 2023 change using the old figure −$206.13 million. Using the revised figure +$51.70 million.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Hamilton’s revised opening balance · Jayson M.S. Horan">
 <meta property="og:description" content="Comparing two year-end reports suggests Hamilton lost $206 million in 2023. Using the city’s revised starting balance shows a $52 million gain. I checked how often this happens across Ontario.">
 <meta property="og:type" content="website">

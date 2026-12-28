@@ -104,6 +104,14 @@ footer{border-top:1px solid var(--rule);padding:20px 0 36px}
 }
 @media(max-width:400px){nav{justify-content:space-between;gap:0 6px}.links{gap:10px 14px}.feature table{font-size:14px}.feature th,.feature td{padding-block:6px}.feature{padding:16px}}
 @media(max-width:360px){nav{font-size:13px}.intro .links{font-size:14px;gap:10px}.intro .btn{padding:10px 12px}.feature .eyebrow{font-size:11px;letter-spacing:.065em}}
+#toronto{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+#toronto table{width:100%;border-collapse:collapse;font-size:16px}
+#toronto caption{text-align:left;font-weight:650;color:var(--green);padding-bottom:9px}
+#toronto th,#toronto td{font-weight:400;padding:10px 0;border-top:1px solid var(--rule);text-align:left}
+#toronto td{font-weight:600;text-align:right;white-space:nowrap;padding-left:10px}
+#toronto tfoot th,#toronto tfoot td{font-weight:650;border-color:var(--green)}
+@media(max-width:760px){#toronto{grid-template-columns:1fr;gap:21px}#toronto table{font-size:15px}}
+@media(max-width:370px){#toronto table{font-size:14px}}
 @media print{
   body{font-size:11pt;background:white}
   header nav,footer,details:not([open]),.btn,.skip{display:none}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Toronto’s 2025 capital budget and spending · Jayson M.S. Horan</title>
+<meta name="author" content="Jayson M.S. Horan">
+<meta name="description" content="Toronto spent $158 million more than forecast and finished $1.09 billion under budget. Compare 38 programs in Power Query and trace the difference to individual projects.">
+<link rel="canonical" href="https://jaysonhoran.github.io/toronto/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<meta property="og:image" content="https://jaysonhoran.github.io/toronto/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Toronto’s 2025 capital spending compared with the September forecast and final budget">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Jayson M.S. Horan">
+<meta property="og:title" content="Toronto’s 2025 capital budget and spending · Jayson M.S. Horan">
+<meta property="og:description" content="Toronto spent $158 million more than forecast and finished $1.09 billion under budget. Compare 38 programs in Power Query and trace the difference to individual projects.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jaysonhoran.github.io/toronto/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Toronto’s 2025 capital budget and spending", "name": "Toronto’s 2025 capital budget and spending", "description": "Toronto spent $158 million more than forecast and finished $1.09 billion under budget. Compare 38 programs in Power Query and trace the difference to individual projects.", "url": "https://jaysonhoran.github.io/toronto/", "inLanguage": "en-CA", "author": {"@type": "Person", "name": "Jayson M.S. Horan", "url": "https://jaysonhoran.github.io/about/", "sameAs": ["https://github.com/JaysonHoran"]}}</script>
+<link rel="stylesheet" href="../portfolio.css">
+<link rel="stylesheet" href="review.css">
+<noscript><style>.choice,.ranking{display:none}.explore{display:block}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+<a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
+<nav aria-label="Portfolio">
+<a href="../#exercises">Controls</a><a href="../#work">Companies</a><a href="../#cities">Cities</a><a href="../record/">Forecasts</a><a href="../about/">About</a>
+</nav></header>
+<main id="main">
+<div class="intro">
+<div><div class="eyebrow">City of Toronto &nbsp; / &nbsp; 2025 capital budget</div>
+<h1>How did the city spend more and use less of its budget?</h1>
+<p>Toronto spent $158 million more than it forecast in its September report. Its budget went up by $266 million. That left $108 million more unspent than the city expected.</p>
+<div class="links"><a class="btn" href="Toronto.pdf">One-page brief (PDF)</a><a href="#programs">Compare programs ↓</a><a href="#query">Power Query</a></div>
+</div>
+<figure class="bars">
+<figcaption>Full-year capital spending <span>CAD</span></figcaption>
+<div class="line-label"><strong>September report</strong><span>$6.430B budget</span></div>
+<div class="stack" style="width:96.0229%"><span style="width:84.6926%">$5.445B forecast</span><b>84.7%</b></div>
+<div class="beneath" style="width:96.0229%">$984.2M unspent</div>
+<div class="line-label"><strong>Year-end report</strong><span>$6.696B budget</span></div>
+<div class="stack" style="width:100.0000%"><span style="width:83.6845%">$5.603B spent</span><b>83.7%</b></div>
+<div class="beneath" style="width:100.0000%">$1,092.5M unspent</div>
+<p>The city expected to spend 84.7% of its budget. It spent 83.7% of the revised amount.</p></figure>
+</div>
+<section id="programs"><div class="part"><h2>Where did the extra spending come from?</h2></div>
+<p class="lead">Transportation Services alone spent $160.6 million more than forecast. The other 37 programs together came in $2.6 million below forecast.</p>
+<div class="explore">
+<div class="ranking">
+<div class="rank-head">Largest differences from forecast <span>$ millions</span></div>
+<button type="button" data-line="1" aria-pressed="true"><span>Transportation Services</span><i class="positive" aria-hidden="true"><b style="width:50.0000%;left:50%"></b></i><strong>+160.6</strong></button><button type="button" data-line="2" aria-pressed="false"><span>Housing Secretariat</span><i class="positive" aria-hidden="true"><b style="width:20.5780%;left:50%"></b></i><strong>+66.1</strong></button><button type="button" data-line="3" aria-pressed="false"><span>Toronto Transit Commission</span><i class="negative" aria-hidden="true"><b style="width:16.1295%;right:50%"></b></i><strong>−51.8</strong></button><button type="button" data-line="4" aria-pressed="false"><span>Toronto Water</span><i class="negative" aria-hidden="true"><b style="width:8.1422%;right:50%"></b></i><strong>−26.2</strong></button><button type="button" data-line="5" aria-pressed="false"><span>Toronto Public Library</span><i class="positive" aria-hidden="true"><b style="width:8.0991%;left:50%"></b></i><strong>+26.0</strong></button>
+<p class="choice"><label for="program">Compare all 38 programs</label>
+<select id="program"><option value="0">Citywide</option><option value="35">Accountability Offices</option><option value="21">Children&#x27;s Services</option><option value="30">City Clerk&#x27;s Office</option><option value="26">City Planning</option><option value="33">Corporate Initiatives</option><option value="9">Corporate Real Estate Management</option><option value="34">Customer Experience</option><option value="23">Economic Development and Culture</option><option value="10">Environment, Climate and Forestry</option><option value="13">Exhibition Place</option><option value="17">Financial Operations and Control</option><option value="7">Fleet Services</option><option value="2">Housing Secretariat</option><option value="32">Office of the Chief Financial Officer and Treasurer</option><option value="6">Parks and Recreation</option><option value="37">Sankofa Square</option><option value="28">Scarborough Subway Extension</option><option value="16">Seniors Services and Long-Term Care</option><option value="25">Solid Waste Management Services</option><option value="27">Spadina Subway Extension</option><option value="15">Technology Services</option><option value="14">Toronto &amp; Region Conservation Authority</option><option value="29">Toronto Cyber Security</option><option value="38">Toronto Employment &amp; Social Services</option><option value="24">Toronto Fire Services</option><option value="20">Toronto Paramedic Services</option><option value="22">Toronto Parking Authority</option><option value="11">Toronto Police Service</option><option value="31">Toronto Public Health</option><option value="5">Toronto Public Library</option><option value="18">Toronto Shelter and Support Services</option><option value="3">Toronto Transit Commission</option><option value="4">Toronto Water</option><option value="19">Toronto Zoo</option><option value="12">Transit Expansion</option><option value="36">Transit Studies*</option><option value="1" selected>Transportation Services</option><option value="8">Waterfront Revitalization Initiative</option></select></p>
+</div>
+<div class="report">
+<div class="report-head"><div class="eyebrow">Full year · CAD</div><h3 id="title">Transportation Services</h3></div>
+<div aria-live="polite" aria-atomic="true">
+<table id="ledger" aria-labelledby="title"><thead><tr><th scope="col">Measure</th><th scope="col">September</th><th scope="col">Year end</th><th scope="col">Change</th></tr></thead>
+<tbody><tr><th scope="row">Budget</th><td>672,639,525</td><td>779,379,067</td><td>+106,739,542</td></tr>
+<tr><th scope="row">Spending</th><td>587,983,298</td><td>748,598,316</td><td>+160,615,018</td></tr>
+<tr><th scope="row">Unspent</th><td>84,656,227</td><td>30,780,751</td><td>−53,875,476</td></tr></tbody></table>
+<p id="finding">Transportation Services expected to leave $84.7 million unspent. It finished with $30.8 million left, even after a $106.7 million budget increase.</p></div>
+<div class="links"><a id="sep" href="https://www.toronto.ca/legdocs/mmis/2025/ex/bgrd/backgroundfile-260507.pdf#page=1">September · p. 1 ↗</a><a id="dec" href="https://www.toronto.ca/legdocs/mmis/2026/ex/bgrd/backgroundfile-288992.pdf#page=1">Year end · p. 1 ↗</a></div>
+</div></div>
+<p class="legend">September shows the city’s forecast for all of 2025. Year end shows actual spending. Both columns use the budget in the corresponding report.</p>
+<div class="extract"><a href="comparison.csv" download>Download the 38-program comparison (CSV)</a></div>
+</section>
+<section id="bridges"><div class="part"><h2>Two bridge rehabilitation figures moved in opposite directions</h2></div>
+<div class="detail">
+<div><p>I traced $121.9 million of the $160.6 million difference to the category the city calls State of Good Repair.</p>
+<p>One bridge rehabilitation line in that category came in $52.2 million above forecast. A second line, under Health &amp; Safety, came in $12.7 million below. Together, they came in <strong>$39.5 million above forecast</strong>.</p>
+<p>The two actual amounts add up to the <a href="https://www.toronto.ca/legdocs/mmis/2026/ex/bgrd/backgroundfile-288991.pdf#page=5">$119.1 million</a> in the city’s year-end summary. Both spent their entire revised budgets.</p></div>
+<div><table class="projects focus"><caption>City Bridge Rehabilitation · $ millions</caption>
+<thead><tr><th scope="col">Category</th><th scope="col">Forecast</th><th scope="col">Actual</th><th scope="col">Change</th></tr></thead>
+<tbody><tr data-values="57929,55033,107220,107220"><th scope="row">State of Good Repair</th><td>55.033</td><td>107.220</td><td>+52.187</td></tr><tr data-values="25830,24539,11882,11882"><th scope="row">Health &amp; Safety</th><td>24.539</td><td>11.882</td><td>−12.657</td></tr></tbody>
+<tfoot><tr><th scope="row">Combined</th><td>79.572</td><td>119.102</td><td>+39.530</td></tr></tfoot></table>
+<p class="legend">The city labels the Health &amp; Safety line “Critical”. It reports the two amounts separately in the <a href="https://www.toronto.ca/legdocs/mmis/2025/ex/bgrd/backgroundfile-260510.pdf#page=30">September</a> and <a href="https://www.toronto.ca/legdocs/mmis/2026/ex/bgrd/backgroundfile-288996.pdf#page=31">year-end</a> project schedules.</p></div>
+</div>
+<details class="schedules"><summary>See all 55 Transportation Services project lines</summary>
+<p>Three lines appear only at year end. A dash means there’s no September figure to compare. The city rounds each line to the nearest thousand dollars, so some subtotals differ slightly from the rows above them.</p>
+<table class="projects"><caption>Transportation Services · $ millions</caption>
+<thead><tr><th scope="col">Category</th><th scope="col">Forecast</th><th scope="col">Actual</th><th scope="col">Change</th></tr></thead>
+<tbody><tr data-values="61499,55220,50338,46315"><th scope="row">Health &amp; Safety</th><td>55.220</td><td>46.315</td><td>−8.905</td></tr><tr data-values="447092,408254,533566,530107"><th scope="row">State of Good Repair</th><td>408.254</td><td>530.107</td><td>+121.853</td></tr><tr data-values="81466,56576,94269,76325"><th scope="row">Service Improvements</th><td>56.576</td><td>76.325</td><td>+19.749</td></tr><tr data-values="82583,67934,101206,95852"><th scope="row">Growth Related</th><td>67.934</td><td>95.852</td><td>+27.918</td></tr></tbody>
+<tfoot><tr data-values="672640,587983,779379,748598"><th scope="row">Reported total</th><td>587.983</td><td>748.598</td><td>+160.615</td></tr></tfoot></table>
+<table class="projects"><caption>Health &amp; Safety · $ millions</caption>
+<thead><tr><th scope="col">Project</th><th scope="col">Forecast</th><th scope="col">Actual</th><th scope="col">Change</th></tr></thead>
+<tbody><tr data-values="25830,24539,11882,11882"><th scope="row">City Bridge Rehabilitation (Critical)</th><td>24.539</td><td>11.882</td><td>−12.657</td></tr><tr data-values="32203,27562,33012,29361"><th scope="row">Road Safety Plan</th><td>27.562</td><td>29.361</td><td>+1.799</td></tr><tr data-values="2467,2220,4121,3749"><th scope="row">Glen Road Pedestrian Bridge</th><td>2.220</td><td>3.749</td><td>+1.529</td></tr><tr data-values="1000,900,1323,1323"><th scope="row">Guide Rail Program</th><td>0.900</td><td>1.323</td><td>+0.423</td></tr></tbody>
+<tfoot><tr data-values="61499,55220,50338,46315"><th scope="row">Reported total</th><td>55.220</td><td>46.315</td><td>−8.905</td></tr></tfoot></table><table class="projects"><caption>State of Good Repair · $ millions</caption>
+<thead><tr><th scope="col">Project</th><th scope="col">Forecast</th><th scope="col">Actual</th><th scope="col">Change</th></tr></thead>
+<tbody><tr data-values="57929,55033,107220,107220"><th scope="row">City Bridge Rehabilitation</th><td>55.033</td><td>107.220</td><td>+52.187</td></tr><tr data-values="192584,191817,223395,222847"><th scope="row">F.G. Gardiner</th><td>191.817</td><td>222.847</td><td>+31.030</td></tr><tr data-values="87724,78952,94247,94227"><th scope="row">Local Road Rehabilitation</th><td>78.952</td><td>94.227</td><td>+15.275</td></tr><tr data-values="9370,9370,19981,19981"><th scope="row">Don Valley Parkway Rehabilitation</th><td>9.370</td><td>19.981</td><td>+10.611</td></tr><tr data-values="15000,13500,19610,19610"><th scope="row">Sidewalks</th><td>13.500</td><td>19.610</td><td>+6.110</td></tr><tr data-values="50000,35000,38354,38295"><th scope="row">Major Road Rehabilitation</th><td>35.000</td><td>38.295</td><td>+3.295</td></tr><tr data-values="5500,3850,6425,6425"><th scope="row">Major SOGR Pooled Contingency</th><td>3.850</td><td>6.425</td><td>+2.575</td></tr><tr data-values="3114,2364,3598,3562"><th scope="row">Signs &amp; Markings Asset Management</th><td>2.364</td><td>3.562</td><td>+1.198</td></tr><tr data-values="2468,2221,1509,1509"><th scope="row">Laneways</th><td>2.221</td><td>1.509</td><td>−0.712</td></tr><tr data-values="3000,2550,3000,1971"><th scope="row">Facility Improvements</th><td>2.550</td><td>1.971</td><td>−0.579</td></tr><tr data-values="10000,7500,8024,8024"><th scope="row">Critical Interim Road Rehabilitation</th><td>7.500</td><td>8.024</td><td>+0.524</td></tr><tr data-values="2800,2100,2341,2341"><th scope="row">Ditch Rehabilitation &amp; Culvert Reconstruction</th><td>2.100</td><td>2.341</td><td>+0.241</td></tr><tr data-values="2500,2000,2500,2106"><th scope="row">Retaining Walls Rehabilitation</th><td>2.000</td><td>2.106</td><td>+0.106</td></tr><tr data-values="702,197,702,130"><th scope="row">Dufferin Street Bridge Rehabilitation</th><td>0.197</td><td>0.130</td><td>−0.067</td></tr><tr data-values="3600,1800,1858,1858"><th scope="row">Traffic Plant Requirements / Signal Asset Management</th><td>1.800</td><td>1.858</td><td>+0.058</td></tr><tr data-values="800,0,800,0"><th scope="row">Dunn and Dowling Bridges</th><td>0.000</td><td>0.000</td><td>0.000</td></tr></tbody>
+<tfoot><tr data-values="447092,408254,533566,530107"><th scope="row">Reported total</th><td>408.254</td><td>530.107</td><td>+121.853</td></tr></tfoot></table><table class="projects"><caption>Service Improvements · $ millions</caption>
+<thead><tr><th scope="col">Project</th><th scope="col">Forecast</th><th scope="col">Actual</th><th scope="col">Change</th></tr></thead>
+<tbody><tr data-values="11700,1700,18451,8451"><th scope="row">West Toronto Rail Path Extension</th><td>1.700</td><td>8.451</td><td>+6.751</td></tr><tr data-values="35001,28001,35001,34109"><th scope="row">Cycling Infrastructure</th><td>28.001</td><td>34.109</td><td>+6.108</td></tr><tr data-values="6032,6032,8099,8099"><th scope="row">Engineering Studies</th><td>6.032</td><td>8.099</td><td>+2.067</td></tr><tr data-values="4433,3060,5856,4623"><th scope="row">Neighbourhood Improvements</th><td>3.060</td><td>4.623</td><td>+1.563</td></tr><tr data-values="2500,2500,3900,3899"><th scope="row">Rockcliffe Flood Mitigation</th><td>2.500</td><td>3.899</td><td>+1.399</td></tr><tr data-values="7700,6160,7700,7385"><th scope="row">MoveTO</th><td>6.160</td><td>7.385</td><td>+1.225</td></tr><tr data-values="1230,1230,2168,2168"><th scope="row">Surface Network Transit Plan</th><td>1.230</td><td>2.168</td><td>+0.938</td></tr><tr data-values="2700,2160,2700,1404"><th scope="row">System Enhancements for Road Repair &amp; Permits</th><td>2.160</td><td>1.404</td><td>−0.756</td></tr><tr data-values="7000,3500,7000,4187"><th scope="row">Eglinton Connects</th><td>3.500</td><td>4.187</td><td>+0.687</td></tr><tr data-values="1500,1050,1500,865"><th scope="row">Green Streets Improvement</th><td>1.050</td><td>0.865</td><td>−0.185</td></tr><tr data-values="620,558,620,443"><th scope="row">TO360 Wayfinding</th><td>0.558</td><td>0.443</td><td>−0.115</td></tr><tr data-values="400,240,400,202"><th scope="row">Mapping &amp; GIS Repository</th><td>0.240</td><td>0.202</td><td>−0.038</td></tr><tr data-values="500,250,500,276"><th scope="row">King Street Transit Priority</th><td>0.250</td><td>0.276</td><td>+0.026</td></tr><tr data-values="150,135,150,139"><th scope="row">FIFA-related CCTV cameras</th><td>0.135</td><td>0.139</td><td>+0.004</td></tr><tr data-values=",,74,74"><th scope="row">Mount Dennis Mobility Plan</th><td>—</td><td>0.074</td><td>—</td></tr><tr data-values=",,150,0"><th scope="row">Resources Rd Land Arrangement</th><td>—</td><td>0.000</td><td>—</td></tr></tbody>
+<tfoot><tr data-values="81466,56576,94269,76325"><th scope="row">Reported total</th><td>56.576</td><td>76.325</td><td>+19.749</td></tr></tfoot></table><table class="projects"><caption>Growth Related · $ millions</caption>
+<thead><tr><th scope="col">Project</th><th scope="col">Forecast</th><th scope="col">Actual</th><th scope="col">Change</th></tr></thead>
+<tbody><tr data-values="18785,14089,26710,26697"><th scope="row">St. Clair TMP:Gunns, Keele, Davenport</th><td>14.089</td><td>26.697</td><td>+12.608</td></tr><tr data-values="10000,6089,12162,12159"><th scope="row">Broadview Extension</th><td>6.089</td><td>12.159</td><td>+6.070</td></tr><tr data-values="16000,16000,19614,19614"><th scope="row">Work for TTC &amp; Others</th><td>16.000</td><td>19.614</td><td>+3.614</td></tr><tr data-values="11203,10082,12367,12367"><th scope="row">Port Union Road</th><td>10.082</td><td>12.367</td><td>+2.285</td></tr><tr data-values="1300,1300,3557,3557"><th scope="row">Lawrence-Allen Revitalization Project</th><td>1.300</td><td>3.557</td><td>+2.257</td></tr><tr data-values="3270,2289,4039,4039"><th scope="row">Scarlett / St. Clair / Dundas</th><td>2.289</td><td>4.039</td><td>+1.750</td></tr><tr data-values="2904,2613,2904,1007"><th scope="row">Metrolinx Additional Infrastructure</th><td>2.613</td><td>1.007</td><td>−1.606</td></tr><tr data-values="500,150,500,364"><th scope="row">Peel and Gladstone</th><td>0.150</td><td>0.364</td><td>+0.214</td></tr><tr data-values="2000,1400,2000,1597"><th scope="row">Overlea Blvd and Don Mills Rd Improvement</th><td>1.400</td><td>1.597</td><td>+0.197</td></tr><tr data-values="500,200,500,76"><th scope="row">Steeles Widenings</th><td>0.200</td><td>0.076</td><td>−0.124</td></tr><tr data-values="102,97,102,32"><th scope="row">Emery Village Improvements</th><td>0.097</td><td>0.032</td><td>−0.065</td></tr><tr data-values="1400,1400,1440,1440"><th scope="row">John Street Revitalization Project</th><td>1.400</td><td>1.440</td><td>+0.040</td></tr><tr data-values="7961,7961,7990,7990"><th scope="row">Beecroft Extension</th><td>7.961</td><td>7.990</td><td>+0.029</td></tr><tr data-values="300,15,300,2"><th scope="row">North York Service Road</th><td>0.015</td><td>0.002</td><td>−0.013</td></tr><tr data-values="500,0,510,10"><th scope="row">Yonge TOmorrow</th><td>0.000</td><td>0.010</td><td>+0.010</td></tr><tr data-values="1200,0,1200,0"><th scope="row">Agincourt Improvement</th><td>0.000</td><td>0.000</td><td>0.000</td></tr><tr data-values="410,0,410,0"><th scope="row">Legion Road Extension &amp; Grade Separation</th><td>0.000</td><td>0.000</td><td>0.000</td></tr><tr data-values="4248,4248,4248,4248"><th scope="row">Rean to Kenaston - New Road</th><td>4.248</td><td>4.248</td><td>0.000</td></tr><tr data-values=",,652,652"><th scope="row">Six Points Interchange Redevelopment</th><td>—</td><td>0.652</td><td>—</td></tr></tbody>
+<tfoot><tr data-values="82583,67934,101206,95852"><th scope="row">Reported total</th><td>67.934</td><td>95.852</td><td>+27.918</td></tr></tfoot></table>
+<p class="legend">I matched the shorter September label for Steeles Widenings to the line naming Tapscott and Beare roads at year end. The <a href="projects.csv" download>project data</a> preserve the original spelling, the annual budgets and the page references.</p>
+</details>
+</section>
+<section id="decision">
+<div class="detail">
+<div><h2>What I’d ask before revising next year’s plan</h2></div>
+<div><p>Which projects moved work forward, and which just changed how they were funded?</p>
+<p>For instance, the city proposed moving <a href="https://www.toronto.ca/legdocs/mmis/2026/ex/bgrd/backgroundfile-288993.pdf#page=8">$21.177 million for local road rehabilitation</a> from debt financing to reserve funding. The two entries cancel. Counting only the increase would add $21.177 million to the budget on paper.</p>
+<p>I’d match each budget revision to the project’s approval and construction schedule before using the $158 million difference to adjust another forecast.</p></div>
+</div></section>
+<section id="query"><div class="part"><h2>Reproduce the comparison</h2></div>
+<div class="detail">
+<div><h3>Power Query</h3>
+<p>I matched the 38 program names across both reports. Three changed, including Fire Services, which became Toronto Fire Services. The query stops if a name is unmatched or duplicated, a figure is missing or the totals change.</p>
+<p>In Excel or Power BI, open a blank query and replace the contents of the Advanced Editor with the <a href="PowerQuery.txt">Power Query code</a>. Both sets of figures are included.</p>
+<div class="links"><a href="PowerQuery.txt" download>Download query (.txt)</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/tree/main/toronto">Python checks and instructions ↗</a></div></div>
+<div><h3>City of Toronto reports</h3>
+<p>The city issued its September report in November 2025 and its year-end report in June 2026. I used the dollar amounts in Appendix 1 of each report.</p>
+<table class="sources"><thead><tr><th scope="col">Source</th><th scope="col">September</th><th scope="col">Year end</th></tr></thead>
+<tbody>
+<tr><th scope="row">Staff report</th><td><a href="https://www.toronto.ca/legdocs/mmis/2025/ex/bgrd/backgroundfile-260506.pdf#page=1">Nov. 25</a></td><td><a href="https://www.toronto.ca/legdocs/mmis/2026/ex/bgrd/backgroundfile-288991.pdf#page=1">June 30</a></td></tr>
+<tr><th scope="row">Programs</th><td><a href="https://www.toronto.ca/legdocs/mmis/2025/ex/bgrd/backgroundfile-260507.pdf#page=1">pp. 1–2</a></td><td><a href="https://www.toronto.ca/legdocs/mmis/2026/ex/bgrd/backgroundfile-288992.pdf#page=1">pp. 1–2</a></td></tr>
+<tr><th scope="row">Projects</th><td><a href="https://www.toronto.ca/legdocs/mmis/2025/ex/bgrd/backgroundfile-260510.pdf#page=30">pp. 30–31</a></td><td><a href="https://www.toronto.ca/legdocs/mmis/2026/ex/bgrd/backgroundfile-288996.pdf#page=31">pp. 31–32</a></td></tr>
+</tbody></table>
+<div class="links"><a href="programs.csv" download>Program data (CSV)</a><a href="projects.csv" download>Project data (CSV)</a></div>
+</div>
+</div>
+<details><summary>How I handled rounding and changes in the reports</summary>
+<p>The 38 forecast amounts add up to $1 less than the city’s printed total. The actuals add up to $1 more. I used the published totals for the citywide comparison and kept the $2 difference separate from the programs.</p>
+<p>The project schedules show annual and lifetime amounts. I used the annual figures in “All Projects” and excluded the repeated selection of major projects. Where the city left a dollar amount blank and reported 0.0%, I recorded zero and flagged the row.</p>
+<p>The Toronto Transit Commission line excludes two subway extensions and Transit Studies. I kept the three separate rows as they appear in both reports.</p>
+<p>The two reports show how the budget and spending changed. They can’t tell us what the city would have spent under the earlier budget.</p>
+</details></section>
+</main>
+
+<footer><span>Jayson M.S. Horan · Independent work</span><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<script type="application/json" id="figures">[["GRAND TOTAL",6429542422,5445346119,6695842880,5603384440,2,2],["Transportation Services",672639525,587983298,779379067,748598316,1,1],["Housing Secretariat",624376554,533163016,716149762,599265813,1,1],["Toronto Transit Commission",1724446060,1638502278,1710672259,1586689533,2,2],["Toronto Water",1224212122,857877230,1222407982,831721979,2,2],["Toronto Public Library",62450171,58984512,90084497,85001111,2,2],["Parks and Recreation",425826667,384638175,448458867,409176591,1,1],["Fleet Services",163263654,161879264,177310314,177310184,1,1],["Waterfront Revitalization Initiative",148795305,104658957,148980862,90779378,1,1],["Corporate Real Estate Management",260221637,228958766,259875424,242016853,1,1],["Environment, Climate and Forestry",24439532,15732402,24439532,3866013,1,1],["Toronto Police Service",126771615,103127322,130591272,91358902,2,2],["Transit Expansion",173481332,92694411,173481332,81968039,1,1],["Exhibition Place",113214108,112214108,114571126,104909968,2,2],["Toronto & Region Conservation Authority",29085327,29085327,29085327,22971509,2,2],["Technology Services",86695159,82744301,92709644,88199249,1,1],["Seniors Services and Long-Term Care",18125425,11456260,23711542,16640856,1,1],["Financial Operations and Control",43797934,32227709,43797934,27968212,1,1],["Toronto Shelter and Support Services",157244850,127256586,160939722,130845189,1,1],["Toronto Zoo",50684418,48110978,50684418,44636242,2,2],["Toronto Paramedic Services",30004680,23704680,30004680,20671221,1,1],["Children's Services",11664094,11124523,11664094,8118174,1,1],["Toronto Parking Authority",55903125,49898476,55903125,47142656,2,2],["Economic Development and Culture",37907043,18330412,38457102,15766623,1,1],["Toronto Fire Services",27097501,12244300,27097501,9961465,1,1],["Solid Waste Management Services",75039311,71996642,75039311,73442198,2,2],["City Planning",8629346,5847795,8629345,4408108,1,1],["Spadina Subway Extension",7296231,6229580,5754312,5441967,2,2],["Scarborough Subway Extension",16720363,14523000,15380637,15064848,2,2],["Toronto Cyber Security",7921600,5582412,7921600,5236040,1,1],["City Clerk's Office",4739527,3173351,4739527,2882752,2,2],["Toronto Public Health",7414934,5697257,7414934,5550522,2,2],["Office of the Chief Financial Officer and Treasurer",3259676,2159393,3259676,2294447,1,1],["Corporate Initiatives",1008660,720000,1008660,694029,2,2],["Customer Experience",3400000,1976000,4472557,1952557,1,1],["Accountability Offices",730000,500000,730000,494734,2,2],["Transit Studies*",282539,251000,282539,245766,2,2],["Sankofa Square",152397,92397,152397,92397,2,2],["Toronto Employment & Social Services",600000,0,600000,0,1,1]]</script>
+<script src="compare.js"></script>
+<script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script>
+</body></html>

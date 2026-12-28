@@ -36,7 +36,7 @@
 <div>
 <h1>Accounting and information systems</h1>
 <p>I’m Jayson Horan. I graduated from UBC Sauder with a double major in Accounting and Business Technology Management.</p>
-<p>I use SQL, Python and Excel to reconcile financial statements and test forecasts. I’m especially interested in what you can miss when the totals agree.</p>
+<p>I use SQL, Python and Excel to reconcile financial statements, <a href="toronto/">explain budget variances</a> and test forecasts. I’m especially interested in what you can miss when <a href="controls/">the totals agree</a>.</p>
 <div class="links"><a class="btn" href="#exercises">View work ↓</a><a href="Jayson-Horan-Selected-Work.pdf">One-page portfolio (PDF)</a></div>
 </div>
 <aside class="feature" aria-labelledby="feature">
@@ -106,7 +106,17 @@
 <div class="links"><a href="ninemonths/" aria-label="Compare the years · Starbucks and a one-time payment">Compare the years →</a><a href="ninemonths/Brief.pdf" aria-label="One-page PDF · Starbucks and a one-time payment">One-page PDF</a></div>
 </article>
 </div></section>
-<section id="cities"><div class="part"><h2>City finances</h2><p>3,009 Ontario municipal returns from 2019 to 2025.</p></div>
+<section id="cities"><div class="part"><h2>City finances</h2><p>Capital budgets, operating results and financial statements.</p></div>
+<article id="toronto">
+<div><div class="cat">Budget variance analysis · Power Query</div>
+<h3><a href="toronto/">Toronto spent $158&nbsp;million more than forecast</a></h3>
+<p>It still finished $1.09 billion under budget. I matched 38 programs across two reports and traced $39.5 million of the difference to bridge rehabilitation.</p>
+<div class="links"><a href="toronto/">Compare programs →</a><a href="toronto/Toronto.pdf" aria-label="One-page PDF · Toronto’s capital spending">One-page PDF</a><a href="toronto/#query">Power Query</a></div></div>
+<table><caption>2025 capital spending compared with forecast</caption>
+<tbody><tr><th scope="row">Transportation Services</th><td>+$160.6 million</td></tr>
+<tr><th scope="row">Other 37 programs combined</th><td>−$2.6 million</td></tr></tbody>
+<tfoot><tr><th scope="row">Citywide</th><td>+$158.0 million</td></tr></tfoot></table>
+</article>
 <div class="entries">
 <article id="balances">
 <div class="cat">Reconciliation · Excel</div>
@@ -124,7 +134,7 @@
 <div class="links" style="margin:0 0 30px"><a href="offsets/">Orillia’s landfill liability →</a><a href="remeasurement/">Norfolk County’s investment gains and losses →</a></div>
 <details id="methods"><summary>Sources and scope</summary>
 <p>Company figures come from annual SEC filings and issuer earnings releases. The buyback study uses 537 comparable reports with positive share repurchases from 688 annual filings across 116 selected companies (107 eligible). The historical sales comparison covers 135 quarters. FreeTSA timestamped the manifest for the ten new forecasts on December 24, 2026.</p>
-<p>Municipal studies use Ontario’s Financial Information Returns (23 December 2026 extract, 3,009 returns) and the cited audited financial statements. Company studies use US dollars unless stated otherwise. Municipal and Loblaw amounts are CAD. The trade and treasury exercises use fictional Canadian-dollar transactions.</p>
+<p>The Toronto analysis uses the city’s 2025 capital variance reports. The other municipal studies use Ontario’s Financial Information Returns (23 December 2026 extract, 3,009 returns) and the cited audited financial statements. Company studies use US dollars unless stated otherwise. Municipal and Loblaw amounts are CAD. The trade and treasury exercises use fictional Canadian-dollar transactions.</p>
 <p>Each study links to its underlying data, scripts or source documents. Download the <a href="buybacks/ranks.csv">115 buyback rankings</a>, <a href="forecasts/above-range.csv">75 above-range revenue cases</a>, <a href="forecasts/timestamp/verification.txt">timestamp verification instructions</a> or <a href="controls/Reconcile.sql" download>trade-reconciliation SQL</a>.</p>
 <p>AI tools assisted with the research, analysis, programming and preparation of these studies.</p>
 </details></main>

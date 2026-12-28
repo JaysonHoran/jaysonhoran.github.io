@@ -1,0 +1,136 @@
+// Toronto capital spending, 2025. Jayson M.S. Horan
+// Paste this entire query into a blank Power Query Advanced Editor.
+// Amounts in CAD. Source snapshots are embedded so the query also runs offline.
+// See https://jaysonhoran.github.io/toronto/ for both Appendix 1 files and the extraction.
+let
+    // Test program keys after mapping the three changed labels. Reject duplicate,
+    // missing or extra rows before computing any variances.
+    Map = [
+        #"Fire Services" = "Toronto Fire Services",
+        #"Financial Operations & Control" = "Financial Operations and Control",
+        #"Office of the CFO and Treasurer" = "Office of the Chief Financial Officer and Treasurer"
+    ],
+    Normalized = Table.AddColumn(September, "Program",
+        each Record.FieldOrDefault(Map, [September label], [September label]), type text),
+    Validate = (t as table, money as list, targets as list) as table =>
+        let
+            keys = List.Transform(t[Program], each if _ = null then "" else Text.Trim(_)),
+            sums = List.Transform(money, each List.Sum(Table.Column(t, _))),
+            values = List.Combine(List.Transform(money, each Table.Column(t, _)))
+        in
+            if List.Count(keys) <> 38 or List.Contains(keys, "") or not List.IsDistinct(keys)
+            then error "Expected 38 distinct program names in each period."
+            else if List.NonNullCount(values) <> 76 or not List.AllTrue(
+                List.Transform(values, each Value.Is(_, type number) and Number.RoundDown(_) = _))
+            then error "Expected whole dollars for both fields."
+            else if sums <> targets
+            then error "Check the Appendix 1 program totals and the two one-dollar differences."
+            else t,
+
+    // September program forecasts sum to one dollar less than the printed total.
+    // December program actuals sum to one dollar more. Preserve both differences.
+    Left = Validate(Normalized, {"September budget", "Forecast"}, {6429542422, 5445346119 - 1}),
+    Right = Validate(December, {"Final budget", "Actual"}, {6695842880, 5603384440 + 1}),
+    Joined = Table.NestedJoin(Left, {"Program"}, Right, {"Program"}, "Year end", JoinKind.FullOuter),
+    Matched = if Table.RowCount(Joined) <> 38 or List.Contains(Joined[Program], null)
+        then error "Unmatched label. Review the mapping before reporting a variance."
+        else Table.ExpandTableColumn(Joined, "Year end", {"Final budget", "Actual", "Dec page"}),
+    Rev = Table.AddColumn(Matched, "Budget change", each [Final budget] - [September budget], Int64.Type),
+    Gap0 = Table.AddColumn(Rev, "Expected unspent", each [September budget] - [Forecast], Int64.Type),
+    Gap1 = Table.AddColumn(Gap0, "Final unspent", each [Final budget] - [Actual], Int64.Type),
+    Delta = Table.AddColumn(Gap1, "Change in unspent", each [Final unspent] - [Expected unspent], Int64.Type),
+    Compared = Table.AddColumn(Delta, "Actual less forecast", each [Actual] - [Forecast], Int64.Type),
+    Checked = if Table.IsEmpty(Table.SelectRows(Compared,
+        each [Actual less forecast] <> [Budget change] - [Change in unspent]))
+        then Compared else error "Bridge does not balance.",
+    Ranked = Table.AddColumn(Checked, "Magnitude", each Number.Abs([Actual less forecast]), Int64.Type),
+    Sorted = Table.Sort(Ranked, {{"Magnitude", Order.Descending}, {"Program", Order.Ascending}}),
+    Report = Table.SelectColumns(Sorted, {"Program", "Actual less forecast", "Budget change",
+        "Change in unspent", "September budget", "Forecast", "Expected unspent",
+        "Final budget", "Actual", "Final unspent", "September label", "Sep page", "Dec page"}),
+    Output = Table.TransformColumnTypes(Report, List.Transform(
+        List.RemoveItems(Table.ColumnNames(Report), {"Program", "September label"}), each {_, Int64.Type})),
+
+    // Source rows from programs.csv. Separating the two inputs preserves the printed labels.
+    September = #table(type table [September label = text, September budget = number, Forecast = number, Sep page = number], {
+        {"Children's Services", 11664094, 11124523, 1},
+        {"Economic Development and Culture", 37907043, 18330412, 1},
+        {"Parks and Recreation", 425826667, 384638175, 1},
+        {"Seniors Services and Long-Term Care", 18125425, 11456260, 1},
+        {"Toronto Shelter and Support Services", 157244850, 127256586, 1},
+        {"Toronto Employment & Social Services", 600000, 0, 1},
+        {"Fire Services", 27097501, 12244300, 1},
+        {"Toronto Paramedic Services", 30004680, 23704680, 1},
+        {"Transit Expansion", 173481332, 92694411, 1},
+        {"Transportation Services", 672639525, 587983298, 1},
+        {"City Planning", 8629346, 5847795, 1},
+        {"Housing Secretariat", 624376554, 533163016, 1},
+        {"Waterfront Revitalization Initiative", 148795305, 104658957, 1},
+        {"Customer Experience", 3400000, 1976000, 1},
+        {"Corporate Real Estate Management", 260221637, 228958766, 1},
+        {"Environment, Climate and Forestry", 24439532, 15732402, 1},
+        {"Fleet Services", 163263654, 161879264, 1},
+        {"Toronto Cyber Security", 7921600, 5582412, 1},
+        {"Technology Services", 86695159, 82744301, 1},
+        {"Office of the CFO and Treasurer", 3259676, 2159393, 1},
+        {"Financial Operations & Control", 43797934, 32227709, 1},
+        {"City Clerk's Office", 4739527, 3173351, 2},
+        {"Accountability Offices", 730000, 500000, 2},
+        {"Corporate Initiatives", 1008660, 720000, 2},
+        {"Exhibition Place", 113214108, 112214108, 2},
+        {"Toronto & Region Conservation Authority", 29085327, 29085327, 2},
+        {"Toronto Police Service", 126771615, 103127322, 2},
+        {"Toronto Public Health", 7414934, 5697257, 2},
+        {"Toronto Public Library", 62450171, 58984512, 2},
+        {"Toronto Zoo", 50684418, 48110978, 2},
+        {"Sankofa Square", 152397, 92397, 2},
+        {"Toronto Transit Commission", 1724446060, 1638502278, 2},
+        {"Spadina Subway Extension", 7296231, 6229580, 2},
+        {"Scarborough Subway Extension", 16720363, 14523000, 2},
+        {"Transit Studies*", 282539, 251000, 2},
+        {"Solid Waste Management Services", 75039311, 71996642, 2},
+        {"Toronto Parking Authority", 55903125, 49898476, 2},
+        {"Toronto Water", 1224212122, 857877230, 2}
+    }),
+    December = #table(type table [Program = text, Final budget = number, Actual = number, Dec page = number], {
+        {"Economic Development and Culture", 38457102, 15766623, 1},
+        {"Parks and Recreation", 448458867, 409176591, 1},
+        {"Toronto Fire Services", 27097501, 9961465, 1},
+        {"Toronto Paramedic Services", 30004680, 20671221, 1},
+        {"Toronto Shelter and Support Services", 160939722, 130845189, 1},
+        {"Children's Services", 11664094, 8118174, 1},
+        {"Seniors Services and Long-Term Care", 23711542, 16640856, 1},
+        {"Toronto Employment & Social Services", 600000, 0, 1},
+        {"Transit Expansion", 173481332, 81968039, 1},
+        {"Transportation Services", 779379067, 748598316, 1},
+        {"City Planning", 8629345, 4408108, 1},
+        {"Housing Secretariat", 716149762, 599265813, 1},
+        {"Waterfront Revitalization Initiative", 148980862, 90779378, 1},
+        {"Corporate Real Estate Management", 259875424, 242016853, 1},
+        {"Customer Experience", 4472557, 1952557, 1},
+        {"Environment, Climate and Forestry", 24439532, 3866013, 1},
+        {"Fleet Services", 177310314, 177310184, 1},
+        {"Technology Services", 92709644, 88199249, 1},
+        {"Toronto Cyber Security", 7921600, 5236040, 1},
+        {"Financial Operations and Control", 43797934, 27968212, 1},
+        {"Office of the Chief Financial Officer and Treasurer", 3259676, 2294447, 1},
+        {"Accountability Offices", 730000, 494734, 2},
+        {"City Clerk's Office", 4739527, 2882752, 2},
+        {"Corporate Initiatives", 1008660, 694029, 2},
+        {"Exhibition Place", 114571126, 104909968, 2},
+        {"Sankofa Square", 152397, 92397, 2},
+        {"Toronto & Region Conservation Authority", 29085327, 22971509, 2},
+        {"Toronto Police Service", 130591272, 91358902, 2},
+        {"Toronto Public Health", 7414934, 5550522, 2},
+        {"Toronto Public Library", 90084497, 85001111, 2},
+        {"Toronto Zoo", 50684418, 44636242, 2},
+        {"Toronto Transit Commission", 1710672259, 1586689533, 2},
+        {"Spadina Subway Extension", 5754312, 5441967, 2},
+        {"Scarborough Subway Extension", 15380637, 15064848, 2},
+        {"Transit Studies*", 282539, 245766, 2},
+        {"Solid Waste Management Services", 75039311, 73442198, 2},
+        {"Toronto Parking Authority", 55903125, 47142656, 2},
+        {"Toronto Water", 1222407982, 831721979, 2}
+    })
+in
+    Output
