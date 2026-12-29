@@ -12,6 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaysonhoran.github.io/shares/">
 <meta property="og:site_name" content="Jayson M.S. Horan">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "What happened to the shares?", "description": "Reconcile share repurchases with shares outstanding at Broadcom and Salesforce, then check the same date in two annual filings.", "url": "https://jaysonhoran.github.io/shares/", "inLanguage": "en-CA", "author": {"@type": "Person", "name": "Jayson M.S. Horan", "url": "https://jaysonhoran.github.io/about/"}}</script>
 <title>What happened to the shares? · Jayson M.S. Horan</title>
 <style>
 :root{--ink:#122e34;--teal:#00685b;--rust:#a64424;--paper:#fcfbf7;--rule:#bccac3;--aqua:#dcf1e9}
@@ -36,9 +37,17 @@ h1{font-size:clamp(40px,6.4vw,78px);margin:30px 0 16px}h2{font-size:clamp(31px,4
 summary{cursor:pointer;font-weight:600;color:var(--teal);padding:12px 0}details{border-top:1px solid var(--rule);margin-top:12px}footer{border-top:1px solid var(--ink);padding:20px 0 42px;font-size:14px}#eq{font-size:15px;color:#d9eee7}.pad{margin-top:22px}#date{max-width:100%}
 @media(max-width:740px){body{font-size:16px}.grid,.explain{grid-template-columns:1fr;gap:19px}.bar{font-size:14px;grid-template-columns:34% 1fr 14%}#note{padding:19px}header{padding:16px 0;gap:4px}button,select{padding:8px 12px}.row{align-items:flex-start}#chart{padding-top:0}.explain{gap:0}section{margin-bottom:26px}.ledger{box-shadow:inset -7px 0 8px -9px #294b45}#net{font-size:52px}}
 @media print{#note{background:white;color:black;padding:0}#note *{color:black!important}button{display:none}.grid,.explain{break-inside:avoid}section{margin:10px 0}.ledger{overflow:visible}td,th{padding:4px;font-size:10px}}
+
+.study-skip{position:fixed;top:.75rem;left:.75rem;z-index:1000;transform:translateY(calc(-100% - 2rem));padding:.65rem 1rem;background:#102e32;color:white;font:600 16px/1.45 "Segoe UI",sans-serif;text-decoration:underline;border-radius:4px}
+.study-skip:focus{transform:none;outline:3px solid #b85b24;outline-offset:3px;color:white}
+#study-title{scroll-margin-top:1rem}
+#study-title:focus-visible{outline:3px solid #b85b24;outline-offset:4px}
+@media print{.study-skip{display:none}}
 </style></head><body>
+<a class="study-skip" href="#study-title">Skip to main content</a>
+
 <header><a href="../" style="font-weight:650;text-decoration:none">← Portfolio · Jayson M.S. Horan</a><span>Company accounts &nbsp; / &nbsp; December 2026</span></header>
-<main><h1>What happened to the shares?</h1>
+<main><h1 id="study-title" tabindex="-1">What happened to the shares?</h1>
 <p class="lead">Broadcom spent US$8.45 billion buying its own shares in fiscal 2026. There were 43 million <em>more</em> shares at year-end. The company retired 25 million shares, but it issued 74 million and withheld another 6 million for taxes.</p>
 <section><div class="row"><div class="controls"><button data-co="broadcom" aria-pressed="true">Broadcom</button><button data-co="salesforce" aria-pressed="false">Salesforce</button></div>
 <label>Period &nbsp;<select id="date"></select></label></div>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accounting and financial reporting · Jayson M.S. Horan</title>
+<meta name="author" content="Jayson M.S. Horan">
+<meta name="description" content="Reconcile Orillia’s $7 million adjustment, review a month-end accrual and test how an extra week affected Loblaw’s retail gross margin.">
+<link rel="canonical" href="https://jaysonhoran.github.io/accounting/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<meta property="og:image" content="https://jaysonhoran.github.io/previews/accounting.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jayson M.S. Horan · Accounting and financial reporting · Should I deduct the $7 million again?">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Jayson M.S. Horan">
+<meta property="og:title" content="Accounting and financial reporting · Jayson M.S. Horan">
+<meta property="og:description" content="Reconcile Orillia’s $7 million adjustment, review a month-end accrual and test how an extra week affected Loblaw’s retail gross margin.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaysonhoran.github.io/accounting/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Accounting and financial reporting", "description": "Reconcile Orillia’s $7 million adjustment, review a month-end accrual and test how an extra week affected Loblaw’s retail gross margin.", "url": "https://jaysonhoran.github.io/accounting/", "inLanguage": "en-CA", "image": "https://jaysonhoran.github.io/previews/accounting.png", "author": {"@type": "Person", "name": "Jayson M.S. Horan", "url": "https://jaysonhoran.github.io/about/"}, "associatedMedia": {"@type": "DigitalDocument", "url": "https://jaysonhoran.github.io/accounting/Jayson-Horan-Accounting.pdf", "encodingFormat": "application/pdf"}}</script>
+<link rel="stylesheet" href="../portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+<a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
+<nav aria-label="Portfolio">
+<a href="../#exercises">Controls</a><a href="../#work">Companies</a><a href="../#cities">Cities</a><a href="../record/">Forecasts</a><a href="../about/">About</a>
+</nav></header>
+<main id="main" class="selected">
+<div class="byfield"><h1>Accounting and financial reporting</h1><a class="btn" href="Jayson-Horan-Accounting.pdf">One-page overview (PDF)</a></div>
+<p class="credentials">UBC Sauder · BCom 2026 · Accounting and Business Technology Management · Dean’s List 2023–24</p>
+<section class="focus-case" aria-labelledby="question">
+<div>
+<div class="eyebrow">Orillia · Excel and SQL</div>
+<h2 id="question">Should I deduct the $7 million again?</h2>
+<p>Orillia reported $150,335,583 in net financial assets at the end of 2023. Ontario’s file shows $143,327,348. I traced the difference to a $7,008,235 landfill closure liability.</p><p>I’d use Ontario’s figure as it stands. The province already includes the adjustment. Deducting it twice would inflate the 2024 increase from <b>$13.2 million to $20.2 million</b>.</p>
+<div class="links"><a href="../offsets/">See the reconciliation</a><a href="../balances/Bridge.xlsx">Excel model</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/offsets/screen.sql">SQL query</a></div>
+<details class="calculation"><summary>Why did surplus fall by only $447,302?</summary>
+<table aria-label="Effect of the restatement on accumulated surplus in Canadian dollars"><tbody>
+<tr><th scope="row">Landfill closure liability</th><td>−$7,008,235</td></tr>
+<tr><th scope="row">Tangible capital assets</th><td>+$6,560,933</td></tr>
+<tr><th scope="row">Accumulated surplus</th><td><b>−$447,302</b></td></tr>
+</tbody></table><p>The capital asset offsets most of the liability in accumulated surplus. It doesn’t count toward net financial assets, which fall by the full $7,008,235.</p></details>
+</div>
+<div class="worksheet">
+<div class="eyebrow">Net financial assets · CAD</div>
+<div class="choose" hidden><label>2023 closing balance<select id="mode"><option value="0">Restated once</option><option value="1">Before restatement</option><option value="2">Adjusted twice</option></select></label></div>
+<div aria-live="polite" aria-atomic="true"><dl><div><dt>2023 close</dt><dd>$143,327,348</dd></div><div><dt>2024 close</dt><dd>$156,562,694</dd></div><div><dt>2024 increase</dt><dd>$13,235,346</dd></div></dl>
+<p id="note">The restated balance agrees with Ontario’s file. It gives the same increase as the city’s 2024 return.</p></div>
+</div>
+</section>
+<div class="entries">
+<article><div class="eyebrow">Month-end close · Excel</div>
+<h2>What belongs in December’s expenses?</h2>
+<p>In this fictional case, a contractor bills $7,200 for 60 visits at $120 each. Only 30 of those visits are complete at year end. I’d hold the bill and accrue $3,600. The 40 visits already posted bring December’s expense to $8,400. Reversing the accrual before posting the full bill leaves $3,600 in January.</p>
+<div class="links"><a href="../close/#entries">Journal entries</a><a href="../close/Close.xlsx">Excel model</a><a href="../close/Requirements.pdf">Matching rules</a></div></article>
+<article><div class="eyebrow">Financial statements · Excel</div>
+<h2>Did Loblaw’s retail margin improve?</h2>
+<p>Loblaw’s retail gross margin fell 11.9 basis points in the fourth quarter of 2025. The quarter had an extra week. Using Loblaw’s estimate to remove that week turns the decline into a gain of 10.2 basis points. Assign another $16 million of gross profit to that week and the gain disappears.</p>
+<div class="links"><a href="../loblaw/#testcase">Test the estimate</a><a href="../loblaw/Loblaw.xlsx">Excel model</a><a href="../loblaw/Loblaw-Q4.pdf">Brief</a></div></article>
+</div>
+<div class="also"><nav class="paths" aria-label="Selected work by field"><a href="../systems/">Business systems</a><a href="../planning/">FP&amp;A</a></nav>
+<a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/selections.py">Reproduce the figures in Python</a>
+<a href="../#methods">Sources and scope</a></div>
+</main>
+<script type="application/json" id="figures">[[143327348,156562694,13235346],[150335583,156562694,6227111],[136319113,156562694,20243581]]</script>
+<script>
+{
+const data=JSON.parse(document.getElementById('figures').textContent);
+const mode=document.getElementById('mode');
+const note=document.getElementById('note');
+const amounts=document.querySelectorAll('.worksheet dd');
+const notes=["The restated balance agrees with Ontario’s file. It gives the same increase as the city’s 2024 return.", "The original closing balance omits the liability. Starting here understates the increase by $7,008,235.", "A second deduction leaves the opening balance $7,008,235 too low. Every dollar of that error shows up as extra growth."];
+function refresh(){
+  const i=Number(mode.value);
+  amounts.forEach((node,j)=>{
+    const x=data[i][j];
+    node.textContent=node.previousElementSibling.textContent==='Programs'?x:(x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-CA');
+  });
+  note.textContent=notes[i];
+}
+mode.addEventListener('change',refresh);
+window.addEventListener('pageshow',refresh);
+refresh();
+document.querySelector('.choose').hidden=false;
+}
+</script>
+<footer><span>Jayson M.S. Horan · Independent work</span><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></footer><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>

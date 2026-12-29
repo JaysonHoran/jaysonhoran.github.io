@@ -229,7 +229,7 @@ function compare(i){
 }
 screens.forEach((s,i)=>{
  const b=document.createElement("button");b.type="button";b.textContent="$"+s.threshold/1e8+"m";
- b.setAttribute("aria-label",million(s.threshold));b.onclick=()=>compare(i);limits.append(b);
+ b.setAttribute("aria-description",million(s.threshold));b.onclick=()=>compare(i);limits.append(b);
 });
 compare(0);
 byId("screen").hidden=false;

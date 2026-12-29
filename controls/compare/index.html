@@ -32,13 +32,21 @@ footer{border-top:1px solid #829891;margin-top:20px;padding-top:17px}footer p{ma
 nav{display:flex;gap:8px 18px;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px;font:600 14px system-ui}
 nav a{border:none;color:#135a4b;padding:2px 0;background:none}
 nav a:hover{box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+
+.study-skip{position:fixed;top:.75rem;left:.75rem;z-index:1000;transform:translateY(calc(-100% - 2rem));padding:.65rem 1rem;background:#102e32;color:white;font:600 16px/1.45 "Segoe UI",sans-serif;text-decoration:underline;border-radius:4px}
+.study-skip:focus{transform:none;outline:3px solid #b85b24;outline-offset:3px;color:white}
+#study-title{scroll-margin-top:1rem}
+#study-title:focus-visible{outline:3px solid #b85b24;outline-offset:4px}
+@media print{.study-skip{display:none}}
 </style>
 </head>
 <body>
+<a class="study-skip" href="#study-title">Skip to main content</a>
+
 <nav aria-label="Portfolio"><a href="../../index.html">Jayson M.S. Horan</a><a href="../index.html">← Reconcile trades in SQL</a></nav>
 <header><span>Practice exercise &nbsp; / &nbsp; Fictional trades</span><span>16:00 UTC &nbsp; · &nbsp; CAD</span></header>
 <main>
-<h1>Compare two ledgers</h1>
+<h1 id="study-title" tabindex="-1">Compare two ledgers</h1>
 <p>The accounting ledger and the trading desk each report $60,000. Match the trades by reference and compare the amounts. Which differences appear when you check the terms too?</p>
 <fieldset><legend>Fields to compare</legend>
 <div class="choices">

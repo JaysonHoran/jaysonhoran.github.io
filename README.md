@@ -2,9 +2,13 @@
 
 **Jayson M.S. Horan** · [Portfolio](https://jaysonhoran.github.io/) · [One-page overview](Jayson-Horan-Selected-Work.pdf) · [About me](https://jaysonhoran.github.io/about/)
 
-I graduated from UBC Sauder with a double major in Accounting and Business Technology Management. This repository contains the data, calculations and tests behind my financial reporting, accounting controls and forecasting work.
+I graduated from UBC Sauder in 2026 with a Bachelor of Commerce in Accounting and Business Technology Management. I made the Dean’s List in 2023–24. This repository contains the data, calculations and tests behind my financial reporting, accounting controls and forecasting work.
 
 ## Selected work
+
+[Accounting and financial reporting](https://jaysonhoran.github.io/accounting/) · [Business systems and controls](https://jaysonhoran.github.io/systems/) · [Financial planning and analysis](https://jaysonhoran.github.io/planning/)
+
+Run `python -B selections.py` to reproduce the Orillia reconciliation, quantify the effect of joining Toronto programs by name and score six revenue estimates using both equal forecast weights and equal dollar weights.
 
 - **[Which 50 payments should we check?](https://jaysonhoran.github.io/shortlists/)** Two rules each pick 50 of 500 possible duplicates. A comparison of the 30 cases where they disagree shows how a rule can catch more duplicates worth less money. [Use the offline kit](shortlists/shortlists.zip) or [check the exact bounds](shortlists/Method.md).
 - **[A $7,200 invoice is on hold](https://jaysonhoran.github.io/close/)**. A corrected invoice moves $3,600 from accrued liabilities to payables only when it posts. Follow the [requirements](close/Requirements.pdf) through [twelve acceptance tests](close/Tests.csv), the [Excel model](close/Close.xlsx) and the [SQL query](close/Match.sql). [Run the checks](close/README.md).

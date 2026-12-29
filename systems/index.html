@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Business systems and controls · Jayson M.S. Horan</title>
+<meta name="author" content="Jayson M.S. Horan">
+<meta name="description" content="See how joining two reports by name can distort a budget variance by $6.4 million, test invoice matching rules and trace an out-of-order trade correction in SQL.">
+<link rel="canonical" href="https://jaysonhoran.github.io/systems/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<meta property="og:image" content="https://jaysonhoran.github.io/previews/systems.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jayson M.S. Horan · Business systems and controls · How can a join add $6.4 million?">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Jayson M.S. Horan">
+<meta property="og:title" content="Business systems and controls · Jayson M.S. Horan">
+<meta property="og:description" content="See how joining two reports by name can distort a budget variance by $6.4 million, test invoice matching rules and trace an out-of-order trade correction in SQL.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaysonhoran.github.io/systems/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Business systems and controls", "description": "See how joining two reports by name can distort a budget variance by $6.4 million, test invoice matching rules and trace an out-of-order trade correction in SQL.", "url": "https://jaysonhoran.github.io/systems/", "inLanguage": "en-CA", "image": "https://jaysonhoran.github.io/previews/systems.png", "author": {"@type": "Person", "name": "Jayson M.S. Horan", "url": "https://jaysonhoran.github.io/about/"}, "associatedMedia": {"@type": "DigitalDocument", "url": "https://jaysonhoran.github.io/systems/Jayson-Horan-Business-Systems.pdf", "encodingFormat": "application/pdf"}}</script>
+<link rel="stylesheet" href="../portfolio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+<a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
+<nav aria-label="Portfolio">
+<a href="../#exercises">Controls</a><a href="../#work">Companies</a><a href="../#cities">Cities</a><a href="../record/">Forecasts</a><a href="../about/">About</a>
+</nav></header>
+<main id="main" class="selected">
+<div class="byfield"><h1>Business systems and controls</h1><a class="btn" href="Jayson-Horan-Business-Systems.pdf">One-page overview (PDF)</a></div>
+<p class="credentials">UBC Sauder · BCom 2026 · Accounting and Business Technology Management · Dean’s List 2023–24</p>
+<section class="focus-case" aria-labelledby="question">
+<div>
+<div class="eyebrow">Toronto · Power Query</div>
+<h2 id="question">How can a join add $6.4 million?</h2>
+<p>Toronto spent $158.0 million more than its 2025 capital forecast. An inner join on program names puts that figure at $164.4 million. It drops three programs, including Fire Services, which became Toronto Fire Services.</p><p>The missing programs came in <b>$6,407,278 below forecast</b>. I mapped all three names and set the query to stop if a program appears twice or has no match.</p>
+<div class="links"><a href="../toronto/PowerQuery.txt">Inspect the query</a><a href="../toronto/comparison.csv">All 38 matches</a><a href="../toronto/#query">Sources and method</a></div>
+<details class="calculation"><summary>Check the three matches</summary>
+<table aria-label="Programs with different names and their actual spending less forecast in Canadian dollars">
+<thead><tr><th scope="col">September</th><th scope="col">Year end</th><th scope="col">Variance</th></tr></thead>
+<tbody><tr><th scope="row">Financial Operations &amp; Control</th><td>Financial Operations and Control</td><td>−$4,259,497</td></tr><tr><th scope="row">Fire Services</th><td>Toronto Fire Services</td><td>−$2,282,835</td></tr><tr><th scope="row">Office of the CFO and Treasurer</th><td>Office of the Chief Financial Officer and Treasurer</td><td>+$135,054</td></tr></tbody></table>
+<p>Each pair also has the same budget in both reports. I used that as a cross-check. A budget can change during the year, so I wouldn’t use it as the key.</p></details>
+</div>
+<div class="worksheet">
+<div class="eyebrow">Capital spending · CAD</div>
+<div class="choose" hidden><label>Programs included<select id="mode"><option value="0">All reviewed matches</option><option value="1">Exact names only</option><option value="2">Three omitted programs</option></select></label></div>
+<div aria-live="polite" aria-atomic="true"><dl><div><dt>Programs</dt><dd>38</dd></div><div><dt>Forecast</dt><dd>$5,445,346,118</dd></div><div><dt>Actual</dt><dd>$5,603,384,441</dd></div><div><dt>Actual less forecast</dt><dd>$158,038,323</dd></div></dl>
+<p id="note">The program variances total $2 more than the city’s printed $158,038,321. The forecast rows sum to $1 less and the actuals to $1 more.</p></div>
+</div>
+</section>
+<div class="entries">
+<article><div class="eyebrow">Requirements · Acceptance testing</div>
+<h2>When can Accounting release an accrual?</h2>
+<p>In my fictional three-way match, a corrected invoice passes the quantity and price checks. The $3,600 accrual still stands until the invoice posts. I linked the rules to 12 tests covering partial receipts, duplicates, price differences and the posting cutoff.</p>
+<div class="links"><a href="../close/#tests">Run the tests</a><a href="../close/Requirements.pdf">Specification</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/close/Match.sql">SQL query</a></div></article>
+<article><div class="eyebrow">Reconciliation · SQL</div>
+<h2>Which version of trade 106 counts?</h2>
+<p>Two fictional trade ledgers agree on $60,000. The query finds six differences. For trade 106, an old message arrived after its correction. Taking the last arrival would create a false $500 difference. I used the highest version available at the cutoff.</p>
+<div class="links"><a href="../controls/#history">Trace the trade</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql">SQL query</a><a href="../controls/compare/">Compare files</a></div></article>
+</div>
+<div class="also"><nav class="paths" aria-label="Selected work by field"><a href="../accounting/">Accounting</a><a href="../planning/">FP&amp;A</a></nav>
+<a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/selections.py">Reproduce the figures in Python</a>
+<a href="../#methods">Sources and scope</a></div>
+</main>
+<script type="application/json" id="figures">[[38,5445346118,5603384441,158038323],[35,5398714716,5563160317,164445601],[3,46631402,40224124,-6407278]]</script>
+<script>
+{
+const data=JSON.parse(document.getElementById('figures').textContent);
+const mode=document.getElementById('mode');
+const note=document.getElementById('note');
+const amounts=document.querySelectorAll('.worksheet dd');
+const notes=["The program variances total $2 more than the city’s printed $158,038,321. The forecast rows sum to $1 less and the actuals to $1 more.", "All 35 matches look valid. The row count gives away the missing programs. I’d stop the refresh and review the unmatched names.", "Fire Services, Financial Operations & Control and the Office of the CFO and Treasurer all appear under different names in December."];
+function refresh(){
+  const i=Number(mode.value);
+  amounts.forEach((node,j)=>{
+    const x=data[i][j];
+    node.textContent=node.previousElementSibling.textContent==='Programs'?x:(x<0?'−':'')+'$'+Math.abs(x).toLocaleString('en-CA');
+  });
+  note.textContent=notes[i];
+}
+mode.addEventListener('change',refresh);
+window.addEventListener('pageshow',refresh);
+refresh();
+document.querySelector('.choose').hidden=false;
+}
+</script>
+<footer><span>Jayson M.S. Horan · Independent work</span><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></footer><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>

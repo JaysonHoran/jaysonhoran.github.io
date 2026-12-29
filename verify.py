@@ -75,6 +75,7 @@ def check_nine_month_files():
 
 def run():
     require(__debug__, "run without -O")
+    subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT / "selections.py")], check=True)
     check_record()
     check_nine_month_files()
     with zipfile.ZipFile(ROOT / "controls/compare/ledger-exercise.zip") as package:
@@ -88,7 +89,7 @@ def run():
             for script in scripts:
                 print(f"\n{folder}/{script}", flush=True)
                 subprocess.run([sys.executable, "-B", "-X", "utf8", script], cwd=dest, check=True)
-    print("\nArchive, forecast table and 18 offline checks passed.")
+    print("\nArchive, forecast table and 19 offline checks passed.")
 
 if __name__ == "__main__":
     run()
