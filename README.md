@@ -2,7 +2,7 @@
 
 **Jayson M.S. Horan** · [Portfolio](https://jaysonhoran.github.io/) · [One-page overview](Jayson-Horan-Selected-Work.pdf) · [About me](https://jaysonhoran.github.io/about/)
 
-I graduated from UBC Sauder in 2026 with a Bachelor of Commerce in Accounting and Business Technology Management. I made the Dean’s List in 2023–24. This repository contains the data, calculations and tests behind my financial reporting, accounting controls and forecasting work.
+I graduated from UBC Sauder in 2026 with a Bachelor of Commerce in Accounting and Business Technology Management. I made the Dean’s List. This repository contains the data, calculations and tests behind my financial reporting, accounting controls and forecasting work.
 
 ## Selected work
 
