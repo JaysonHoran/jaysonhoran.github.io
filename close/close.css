@@ -1,0 +1,108 @@
+[hidden]{display:none!important}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:6%}
+.line{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.lead{padding:42px 0 34px;align-items:center}
+h1{font-size:clamp(41px,4.45vw,59px);margin-top:10px}
+.lead p{font-size:18px}
+.links{gap:10px 17px;margin-top:19px}
+#match{padding:20px 0 32px;border-top:2px solid var(--ink);scroll-margin-top:8px;outline:none}
+.presets{display:flex;gap:9px;margin-bottom:18px}
+.presets button{font-size:16px;font-weight:600}
+.report{background:#103f39;color:#fffdf8;border-radius:6px;padding:25px 30px;font-size:16px}
+.report .eyebrow{color:#c4e9db}
+.report h2,.inputs h2{font-size:32px}
+.report .line{margin:12px 0;flex-wrap:wrap}
+#bill,.expense b{font:normal 34px/1.15 var(--serif);letter-spacing:-.02em}
+#reason{line-height:1.49}
+.scale{height:14px;display:flex;background:#688780;margin:24px 0 11px;border-radius:2px;overflow:hidden}
+#filed{background:#98dbc8;width:40%}
+#owing{background:#ffc491;width:30%}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:right;vertical-align:top;padding:6px 0 6px 7px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:600;font-size:14px}
+tbody th{font-weight:400}
+.report thead{color:#d3e9e1}
+.report tbody tr{border-top:1px solid #ffffff38}
+.report tbody tr:nth-child(2){color:#ffcea2;font-weight:650}
+.report tbody tr:nth-child(2) th{font-weight:650}
+.report tbody th:before{content:"";display:inline-block;height:9px;width:9px;margin-right:8px;background:#688780}
+.report tbody tr:first-child th:before{background:#98dbc8}
+.report tbody tr:nth-child(2) th:before{background:#ffc491}
+.report .expense{margin:8px 0 0;padding-top:14px;border-top:1px solid #cce8d9;font-size:19px;font-weight:600}
+#equation{font-size:14px;color:#d1e9e1;margin-top:4px}
+.inputs .line:first-child{margin-bottom:16px;align-items:center}
+.inputs label{font-weight:600;font-size:16px;cursor:pointer}
+#reset{background:none;border:none;min-height:36px;padding:2px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+output{font-size:23px;font-weight:600}
+input{accent-color:var(--green)}
+input[type=range]{margin:0;width:100%;display:block;height:30px;cursor:pointer}
+#available,.note{color:var(--muted);font-size:15px;line-height:1.48}
+#available{margin:1px 0 14px}
+.formrow{display:grid;grid-template-columns:minmax(0,1fr) 158px;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--rule)}
+input[type=number],select{min-width:0;width:100%;border:1px solid #74978c;background:white;border-radius:4px;font:inherit;color:var(--ink);padding:6px 10px;min-height:39px}
+#billed:invalid{border-color:var(--accent)}
+#error,.failed{color:var(--accent);font-weight:650}
+.request{display:flex;align-items:center;gap:11px;border-top:1px solid var(--rule);padding:13px 0 7px}
+.request input{margin:0;width:20px;height:20px;flex:none}
+.jump{display:none}
+.books,.checks{padding:34px 0;border-top:1.5px solid var(--ink)}
+.books h2,.checks h2{font-size:clamp(30px,3vw,38px);margin-bottom:17px}
+.checks h2{margin-top:10px}
+.books table{margin:9px 0 14px}
+.journal tbody th{background:#e3eee8;font-size:14px;font-weight:650;color:var(--green);padding:5px 8px}
+.journal td{padding-block:4px}
+.run{margin-bottom:10px;align-items:center}
+.suite{font-size:15px;margin-bottom:10px}
+.suite button{font-size:inherit;line-height:1.35;text-align:left;background:none;border:none;color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:.2em;min-height:32px;padding:2px 0}
+.suite td,.suite tbody th{vertical-align:middle;padding-block:4px}
+.suite td:last-child{min-width:53px}
+.suite tbody tr{border-top:1px solid var(--rule)}
+.suite tr:hover{background:#e6f0eb}
+#rules{border-top:1px solid var(--rule);padding:8px 0 22px}
+#rules .cols{margin:10px 0 12px}
+#rules p{margin-top:13px}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:1040px){
+ .cols{gap:4%}.report{padding:20px}.report h2,#bill,.expense b{font-size:29px}
+ .formrow{grid-template-columns:1fr 140px}.lead p{font-size:17px}
+ .links{font-size:14px}.report table{font-size:15px}
+}
+@media(max-width:825px){
+ .cols{grid-template-columns:1fr;gap:23px}.lead{padding:29px 0 24px;gap:15px}
+ .lead h1{max-width:23ch}.inputs{max-width:610px}
+ #summary{position:static;display:block;height:auto;width:auto;clip-path:none;background:#e6f0eb;padding:10px 9px;margin-top:10px;color:var(--green);font-size:14px;font-weight:600}
+ .jump{display:inline-block;font-size:15px;margin-top:12px}.books,.checks{padding:25px 0}
+ .presets{display:grid;grid-template-columns:.78fr 1fr 1fr;gap:6px;margin-bottom:14px}
+ .presets button{font-size:15px;line-height:1.32;padding:7px}
+}
+@media(max-width:500px){
+ body,.lead p{font-size:16px}
+ h1{font-size:37px}.lead .links{gap:10px 15px;margin-top:14px}
+ .lead .btn{padding:9px 12px}
+ .report{padding:17px 16px}.report .line{margin:9px 0}
+ .report h2,#bill,.expense b{font-size:26px}
+ .report .expense{font-size:17px}
+ #reason{font-size:15px}.scale{margin:17px 0 9px}
+ .report .eyebrow{letter-spacing:.075em;font-size:11px}
+ .presets button{font-size:14px}
+ .report table,.suite,thead th{font-size:14px}
+ .formrow{grid-template-columns:1fr 130px}
+ .inputs label{font-size:15px}.inputs h2{font-size:29px}
+ .journal{font-size:15px}.suite button{min-height:41px}.suite td:last-child{min-width:47px}
+}
+@media(max-width:368px){
+ .report{padding:14px 12px}.report table{font-size:13px}.report tbody th:before{display:none}
+ .presets button{padding:6px 3px;font-size:13px}
+ .report h2,#bill,.expense b{font-size:23px}
+ .suite,.suite thead th{font-size:13px}.line.run strong{font-size:15px}
+ .run button{font-size:14px}.links{font-size:13px}
+}
+@media print{
+ .inputs,button,.presets,.checks,.links,details,.jump{display:none!important}
+ .lead,.books{padding:12px 0}.lead h1{font-size:25pt}
+ .lead p,#reason,.books p,.report table,.journal{font-size:10.5pt}
+ .dashboard{display:block}.report{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #match{padding:12px 0}.report .line{margin:4px 0}.scale{margin:10px 0}
+ .cols{grid-template-columns:1fr 1fr;gap:4%}.books h2{font-size:18pt}
+}

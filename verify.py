@@ -24,6 +24,7 @@ CHECKS = {
     "offsets": ["verify.py"],
     "toronto": ["verify.py"],
     "freight": ["verify.py"],
+    "close": ["verify.py"],
 }
 
 def require(condition, label):
@@ -87,7 +88,7 @@ def run():
             for script in scripts:
                 print(f"\n{folder}/{script}", flush=True)
                 subprocess.run([sys.executable, "-B", "-X", "utf8", script], cwd=dest, check=True)
-    print("\nArchive, forecast table and 17 offline checks passed.")
+    print("\nArchive, forecast table and 18 offline checks passed.")
 
 if __name__ == "__main__":
     run()

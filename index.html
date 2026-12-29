@@ -55,6 +55,7 @@
 <ul>
 <li><span>Excel</span><a href="loblaw/">Loblaw’s retail margin</a><a href="loblaw/Loblaw.xlsx" download aria-label="Model (.xlsx) · Loblaw’s retail margin">Model (.xlsx)</a></li>
 <li><span>Excel</span><a href="balances/">Ontario opening balances</a><a href="balances/Bridge.xlsx" download aria-label="Model (.xlsx) · Ontario opening balances">Model (.xlsx)</a></li>
+<li><span><abbr title="User acceptance testing">UAT</abbr></span><a href="close/#tests">Test an invoice hold</a><a href="close/Requirements.pdf" aria-label="Requirements and acceptance tests · Invoice matching">Specification</a></li>
 <li><span>SQL</span><a href="controls/">Reconcile two trade ledgers</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql" aria-label="SQL query · Reconcile two trade ledgers">SQL query</a></li>
 <li><span>Power Query</span><a href="toronto/">Toronto’s capital budget</a><a href="toronto/PowerQuery.txt" aria-label="M query · Toronto’s capital budget">M query</a></li>
 <li><span>DAX</span><a href="freight/">CN’s freight revenue</a><a href="freight/Freight.dax.txt" aria-label="DAX query · CN’s freight revenue">DAX query</a></li>
@@ -82,18 +83,24 @@
   }
 }
 </script>
-<section id="exercises"><div class="part"><h2>Controls and cash management</h2><p>Two interactive cases with fictional transactions in Canadian dollars.</p></div>
+<section id="exercises"><div class="part"><h2>Controls and cash management</h2><p>Three interactive cases with fictional transactions in Canadian dollars.</p></div>
 <div class="entries">
+<article id="closing">
+<div class="cat">Month-end close · Excel and SQL</div>
+<h3><a href="close/">Why accrue $3,600 on a $7,200 invoice?</a></h3>
+<p>A contractor billed for 60 visits. Only 30 were complete and still missing from payables. Correct the bill, post it and run the 12 acceptance tests.</p>
+<div class="links"><a href="close/">Test the invoice →</a><a href="close/Close.xlsx" download aria-label="Excel model · December close">Excel model</a><a href="close/Requirements.pdf">Requirements</a></div>
+</article>
 <article id="controls">
 <div class="cat">SQL · Trade reconciliation</div>
 <h3><a href="controls/">Two ledgers agree on $60,000</a></h3>
-<p>Both books show eight active trades. Four differences cancel out and two more trades disagree on the terms. Move the cutoff ahead one minute to see which trade a correction clears.</p>
+<p>Both books show eight active trades. Four differences cancel out and two more affect the terms. Move the cutoff ahead one minute to see which correction comes through.</p>
 <div class="links"><a href="controls/" aria-label="Reconcile the trades · Two ledgers agree on $60,000">Reconcile the trades →</a><a href="controls/Reconcile.sql" download aria-label="SQL query · Two ledgers agree on $60,000">SQL query</a><a href="controls/trades.pdf" aria-label="One-page PDF · Two ledgers agree on $60,000">One-page PDF</a><a href="controls/compare/" aria-label="Offline tool · Two ledgers agree on $60,000">Offline tool</a></div>
 </article>
 <article id="treasury">
 <div class="cat">Cash flow planning · Python</div>
 <h3><a href="treasury/">Which invoices should be paid early?</a></h3>
-<p>Ranking discounts by return saves $2,058. Changing two payment dates saves another $423 while keeping $50,000 in reserve. I compared all 4,096 schedules, then tested the effect of a late customer payment.</p>
+<p>Ranking discounts by return saves $2,058. Changing two payment dates saves another $423 while keeping $50,000 in reserve. I tested all 4,096 schedules.</p>
 <div class="links"><a href="treasury/" aria-label="Try a payment schedule · Which invoices should be paid early?">Try a payment schedule →</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py" aria-label="Python check · Which invoices should be paid early?">Python check</a></div>
 </article>
 </div></section>

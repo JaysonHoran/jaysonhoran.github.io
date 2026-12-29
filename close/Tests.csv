@@ -1,0 +1,13 @@
+ID,Test,Dec_accepted,Additional_visits,Invoice_qty,Unit_CAD,Invoice_ref,Request_post,Dec_status,Accrual_CAD,Expense_CAD,Jan_3_status
+T01,Original invoice,70,30,60,120.00,V-812,Yes,Hold,3600,8400,Matched
+T02,"Matched, awaiting posting",70,30,30,120.00,V-812,No,Matched,3600,8400,Matched
+T03,Post the corrected bill,70,30,30,120.00,V-812,Yes,Posted,0,8400,Posted in December
+T04,One visit too many,70,30,31,120.00,V-812,Yes,Hold,3600,8400,Matched
+T05,Post only 20 visits,70,30,20,120.00,V-812,Yes,Posted,1200,8400,Posted in December
+T06,One cent above contract,100,60,60,120.01,V-812,Yes,Hold,7200,12000,Hold
+T07,One cent below contract,100,60,60,119.99,V-812,Yes,Hold,7200,12000,Hold
+T08,Repeated invoice number,100,60,60,120.00,V-411,Yes,Hold,7200,12000,Hold
+T09,Exceed the order by one,100,60,61,120.00,V-812,Yes,Hold,7200,12000,Hold
+T10,No further visits accepted,40,0,60,120.00,V-812,Yes,Hold,0,4800,Matched
+T11,Complete the order,100,60,60,120.00,V-812,Yes,Posted,0,12000,Posted in December
+T12,Three simultaneous holds,70,30,60,120.01,V-411,Yes,Hold,3600,8400,Hold

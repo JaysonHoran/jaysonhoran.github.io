@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Three-way matching and the December close · Jayson M.S. Horan</title>
+<meta name="author" content="Jayson M.S. Horan">
+<meta name="description" content="A contractor billed $7,200. Should accounting accrue $3,600, the full amount or nothing? Try a three-way match, inspect the journal entries and run 12 acceptance tests.">
+<link rel="canonical" href="https://jaysonhoran.github.io/close/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Jayson M.S. Horan">
+<meta property="og:title" content="Three-way matching and the December close · Jayson M.S. Horan">
+<meta property="og:description" content="A contractor billed $7,200. Should accounting accrue $3,600, the full amount or nothing? Try a three-way match, inspect the journal entries and run 12 acceptance tests.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jaysonhoran.github.io/close/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Three-way matching and the December close", "name": "Three-way matching and the December close", "description": "A contractor billed $7,200. Should accounting accrue $3,600, the full amount or nothing? Try a three-way match, inspect the journal entries and run 12 acceptance tests.", "url": "https://jaysonhoran.github.io/close/", "inLanguage": "en-CA", "author": {"@type": "Person", "name": "Jayson M.S. Horan", "url": "https://jaysonhoran.github.io/about/", "sameAs": ["https://github.com/JaysonHoran"]}}</script>
+<link rel="stylesheet" href="../portfolio.css">
+<meta property="og:image" content="https://jaysonhoran.github.io/previews/close.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jayson M.S. Horan · A $7,200 invoice on hold, $3,600 accrued and $8,400 in expense.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="close.css">
+<noscript><style>.live{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+<a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
+<nav aria-label="Portfolio">
+<a href="../#exercises">Controls</a><a href="../#work">Companies</a><a href="../#cities">Cities</a><a href="../record/">Forecasts</a><a href="../about/">About</a>
+</nav></header>
+<main id="main">
+<div class="lead cols">
+<div><div class="eyebrow">Three-way matching &nbsp; / &nbsp; Fictional case in CAD</div>
+<h1>A $7,200 invoice is on hold. How much should I accrue?</h1></div>
+<div><p>We ordered 100 maintenance visits at $120 each. By December 31, Facilities had signed off on 70. Accounting had already posted an invoice for 40. The contractor billed us for another 60.</p>
+<div class="links"><a class="btn" href="Close.xlsx" download>Excel model ↓</a><a href="Requirements.pdf">One-page specification</a><a href="#tests">Acceptance tests</a></div></div>
+</div>
+<section id="match" aria-label="December 31 invoice review" tabindex="-1">
+<div class="presets live" role="group" aria-label="Compare three versions of the same order">
+<button data-test="0" aria-pressed="true">Original bill</button>
+<button data-test="1" aria-pressed="false">Correct to 30 visits</button>
+<button data-test="2" aria-pressed="false">Post corrected bill</button>
+</div>
+<div class="cols dashboard">
+<div class="report">
+<div class="eyebrow">Purchase order 731 &nbsp; / &nbsp; December 31</div>
+<div class="line"><h2 id="status">Hold invoice</h2><strong id="bill">$7,200</strong></div>
+<p id="reason">The invoice covers 60 visits. Only 30 accepted visits remain after the first invoice. Ask the contractor to correct the bill or wait for Facilities to confirm the rest.</p>
+<div class="scale" aria-hidden="true"><i id="filed"></i><i id="owing"></i></div>
+<table aria-label="Visits on order 731"><thead><tr><th scope="col">Order breakdown</th><th scope="col">Visits</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Posted to payables</th><td id="nPosted">40</td><td id="ap">$4,800</td></tr>
+<tr><th scope="row">Accrue at close</th><td id="nAccrue">30</td><td id="accrual">$3,600</td></tr>
+<tr><th scope="row">Work still to come</th><td id="nOpen">30</td><td id="openValue">$3,600</td></tr>
+</tbody></table>
+<div class="expense line"><span>December expense</span><b id="cost">$8,400</b></div>
+<p id="equation">70 accepted visits × $120 per visit</p>
+</div>
+<div class="inputs live">
+<div class="line"><h2>Test the invoice</h2><button id="reset" type="button">Reset</button></div>
+<div class="line"><label for="accepted">Visits accepted by December 31</label><output for="accepted" id="count">70</output></div>
+<input id="accepted" type="range" min="40" max="100" value="70" aria-describedby="available">
+<p id="available">70 accepted − 40 already posted = 30 available to bill.</p>
+<div class="formrow"><label for="billed">Visits on this invoice</label><input id="billed" type="number" value="60" min="1" max="100" step="1" required inputmode="numeric" aria-describedby="error"></div>
+<p role="alert" id="error" hidden>Enter 1 to 100 whole visits.</p>
+<div class="formrow"><label for="price">Price per visit</label><select id="price"><option value="11999">$119.99</option><option value="12000" selected>$120.00</option><option value="12001">$120.01</option></select></div>
+<div class="formrow"><label for="ref">Supplier invoice</label><select id="ref"><option value="0">V-812 · New</option><option value="1">V-411 · Used</option></select></div>
+<label class="request"><input type="checkbox" id="post" checked> Request posting by December 31</label>
+<p class="note">A match makes an invoice eligible to post. A hold blocks the entire invoice, even if you request posting.</p>
+<span class="sr" id="summary" role="status" aria-atomic="true"></span>
+<a class="jump" href="#match">Review the result ↑</a>
+</div>
+<noscript><div><h2>Accrue $3,600</h2><p>The 30 completed visits cost $3,600. The other 30 take place in January. Download the Excel model to test different invoices.</p></div></noscript>
+</div></section>
+<section class="cols books" id="entries">
+<div><h2>What goes in the ledger?</h2>
+<p id="bridge">The first invoice put $4,800 in payables. I’d accrue another $3,600 for the work completed in December. The remaining 30 visits belong in January.</p>
+<p id="jan">On January 3 the contractor completes the last 30 visits. The $7,200 invoice now matches. Posting it after the reversal leaves $3,600 of January expense.</p>
+<div class="links live"><button id="journal">Download journal (CSV)</button></div></div>
+<div><div class="eyebrow">Journal entries &nbsp; / &nbsp; CAD</div>
+<table class="journal"><caption class="sr">December entries and January 1 reversal</caption><thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead><tbody id="pairs">
+<tr><th scope="row" colspan="3">Dec 15 · Earlier invoice</th></tr>
+<tr><td>Maintenance expense</td><td>4,800</td><td>—</td></tr>
+<tr><td>Accounts payable</td><td>—</td><td>4,800</td></tr>
+<tr><th scope="row" colspan="3">Dec 31 · Accrual</th></tr>
+<tr><td>Maintenance expense</td><td>3,600</td><td>—</td></tr>
+<tr><td>Accrued liabilities</td><td>—</td><td>3,600</td></tr>
+<tr><th scope="row" colspan="3">Jan 1 · Reversal</th></tr>
+<tr><td>Accrued liabilities</td><td>3,600</td><td>—</td></tr>
+<tr><td>Maintenance expense</td><td>—</td><td>3,600</td></tr>
+</tbody></table><p class="note">The journal ends on January 1. A later match leaves the December close unchanged.</p></div>
+</section>
+<section class="cols checks" id="tests">
+<div><div class="eyebrow">Business requirements &nbsp; / &nbsp; User acceptance testing</div>
+<h2>Can a corrected invoice still need an accrual?</h2>
+<p>Yes. Compare T02 with T03. In both, the contractor corrects the bill to 30 visits. Only T03 posts it. Expenses stay at $8,400 while the liability moves from the accrual to payables.</p>
+<p>The tests cover the receipt cutoff, a repeated invoice number, quantity limits, one-cent price differences and posting. Select a test to load its inputs.</p>
+<div class="links"><a href="Requirements.pdf">Requirements (PDF)</a><a href="Match.sql" download>SQLite query ↓</a><a href="Tests.csv" download>Expected results (CSV) ↓</a></div>
+</div>
+<div class="live">
+<div class="line run"><strong id="verdict" role="status">12 acceptance tests</strong><button id="run">Run tests</button></div>
+<table class="suite"><caption class="sr">Expected status and December accrual. Run tests to compare with calculated results.</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">Status</th><th scope="col">Accrual</th><th scope="col">Result</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p class="note" id="explain">Status and accrual are the expected results. Running the tests compares them with the model and checks the January match.</p>
+</div>
+</section>
+<details id="rules"><summary>Policy, responsibilities and assumptions</summary>
+<div class="cols">
+<div><h3>Who clears each hold?</h3>
+<p>Facilities confirms the visits it accepted. Purchasing checks price and order changes. Accounts payable checks the invoice number against the same supplier’s posted invoices and requests a replacement if necessary.</p>
+<p>The three-way match compares the bill with the purchase order and signed receipts. Each posted visit consumes one unit on both. Every hold has to clear before the bill can post.</p></div>
+<div><h3>How the close works</h3>
+<p>This company records expenses when an invoice posts or through a period-end accrual. Receipts alone create no journal entry. All visits cost $120 at the agreed rate. The contract has no price tolerance, tax, credits or advance payments.</p>
+<p>The controller reviews the accrual and reverses it January 1. Facilities signs off on all outstanding work January 3. These policies and transactions are fictional.</p>
+<div class="links"><a href="https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/three-way-matching-policies">Three-way matching ↗</a><a href="https://docs.oracle.com/en/cloud/saas/financials/fappp/variance-accounts.html">Period-end accruals ↗</a></div>
+</div></div></details>
+<script type="application/json" id="vectors">[
+["T01","Original invoice",70,60,12000,0,1,"Hold",3600,"Matched"],
+["T02","Matched, awaiting posting",70,30,12000,0,0,"Matched",3600,"Matched"],
+["T03","Post the corrected bill",70,30,12000,0,1,"Posted",0,"Posted in December"],
+["T04","One visit too many",70,31,12000,0,1,"Hold",3600,"Matched"],
+["T05","Post only 20 visits",70,20,12000,0,1,"Posted",1200,"Posted in December"],
+["T06","One cent above contract",100,60,12001,0,1,"Hold",7200,"Hold"],
+["T07","One cent below contract",100,60,11999,0,1,"Hold",7200,"Hold"],
+["T08","Repeated invoice number",100,60,12000,1,1,"Hold",7200,"Hold"],
+["T09","Exceed the order by one",100,61,12000,0,1,"Hold",7200,"Hold"],
+["T10","No further visits accepted",40,60,12000,0,1,"Hold",0,"Matched"],
+["T11","Complete the order",100,60,12000,0,1,"Posted",0,"Posted in December"],
+["T12","Three simultaneous holds",70,60,12001,1,1,"Hold",3600,"Hold"]
+]</script>
+
+</main>
+<footer><span>Jayson M.S. Horan · Independent work</span><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<script src="close.js"></script>
+<script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script>
+</body></html>
