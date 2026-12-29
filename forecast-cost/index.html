@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2211%22%20fill%3D%22%2312463e%22%2F%3E%3Cpath%20fill%3D%22%23edfaf2%22%20d%3D%22M9%2014h17v26q0%2012-12%2012H8v-6h6q5%200%205-6V20H9zM32%2014h7v15h10V14h7v37h-7V35H39v16h-7z%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When to trust the midpoint · Jayson M.S. Horan</title>
+<meta name="author" content="Jayson M.S. Horan">
+<meta name="description" content="Compare six revenue forecast rules across 135 company-quarters. Change the penalty for overestimating sales and test two plans privately in your browser.">
+<link rel="canonical" href="https://jaysonhoran.github.io/forecast-cost/">
+<meta property="og:site_name" content="Jayson M.S. Horan">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jaysonhoran.github.io/forecast-cost/">
+<meta property="og:title" content="When to trust the midpoint · Jayson M.S. Horan">
+<meta property="og:description" content="Compare six revenue forecast rules across 135 company-quarters. Change the penalty for overestimating sales and test two plans privately in your browser.">
+<meta property="og:image" content="https://jaysonhoran.github.io/previews/forecast-cost.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="When to trust the midpoint. Three rules lead at different penalties among six forecasts tested by Jayson M.S. Horan.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "When to trust the midpoint", "description": "Compare six revenue forecast rules across 135 company-quarters. Change the penalty for overestimating sales and test two plans privately in your browser.", "url": "https://jaysonhoran.github.io/forecast-cost/", "mainEntityOfPage": "https://jaysonhoran.github.io/forecast-cost/", "author": {"@type": "Person", "name": "Jayson M.S. Horan", "url": "https://jaysonhoran.github.io/about/"}, "datePublished": "2026-12-28", "inLanguage": "en-CA", "image": "https://jaysonhoran.github.io/previews/forecast-cost.png"}</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f30;--green:#0c594f;--muted:#415f5d;--rule:#bfcec8;--light:#eaf2ed;--paper:#fbfaf6;--accent:#a54422;--serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",Arial,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1060px,90%);margin:auto}
+header,footer,.flex,.knob,.scale,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+header{border-bottom:1px solid var(--rule);padding:22px 0;font-size:.94rem}
+.brand{font:600 1.25rem var(--serif)}
+a{color:var(--green);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.55rem,5.5vw,4.65rem);letter-spacing:-.045em}
+h2{font-size:clamp(1.85rem,3.3vw,2.6rem);letter-spacing:-.03em}
+h3{font-size:1.45rem}
+p+p{margin-top:12px}
+.intro{padding:34px 0 27px}
+.intro p:last-child{max-width:770px;font:clamp(1.19rem,2.1vw,1.45rem)/1.43 var(--serif);margin-top:14px}
+.eyebrow{color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+section{padding:32px 0;border-top:1px solid var(--rule)}
+section>h2+p,.hedge p{margin-top:13px;max-width:760px}
+.ruler{padding:23px 28px 20px;border:1px solid var(--rule);background:#fff}
+.knob label{font-weight:600;font-size:1.15rem}
+#weight{font:2rem var(--serif);color:var(--green);min-width:4.5em;text-align:right}
+.knob{margin-bottom:4px}
+input,button,select,summary{cursor:pointer;touch-action:manipulation}
+button,select{border:1px solid #8ba79e;color:var(--green);background:#fff;font:inherit;border-radius:4px;padding:7px 12px;min-height:40px}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid #c96b1d;outline-offset:4px}
+.small,figcaption,footer,.note{font-size:.93rem;color:var(--muted)}
+.example{font-size:.97rem}
+.trackbar{margin:10px 0 0;position:relative}
+input[type=range]{margin:0;width:100%;height:29px;accent-color:var(--ink);display:block}
+.zone{display:flex;position:relative;margin:0 7px;isolation:isolate}
+.zone>span{padding:8px 0;text-align:center;font-size:.92rem;font-weight:600;color:white;white-space:nowrap}
+.zone>span:nth-child(1){width:21.7%;background:#596e8d}
+.zone>span:nth-child(2){width:37.474%;background:#0c594f}
+.zone>span:nth-child(3){width:40.826%;background:#964222}
+.scale{position:relative;height:30px;margin:0 7px;font-size:.87rem;color:var(--muted)}
+.scale b{position:absolute;top:6px;font-weight:500;transform:translateX(-50%)}
+.scale b:first-child{left:0;transform:none}
+.scale b:last-child{right:0;transform:none}
+.scale b:nth-child(2){left:21.7%}
+.scale b:nth-child(3){left:59.174%}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button{font-size:.94rem}
+#answer{margin-top:16px;font:1.4rem/1.32 var(--serif);color:var(--green)}
+#explain{margin-top:4px}
+.split{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);align-items:start;gap:35px}
+#ranking{padding-top:29px;border:0}
+.legend{justify-content:flex-start;font-size:.87rem;color:var(--muted);margin:14px 0 7px;gap:6px 15px}
+.legend span::before{content:"";display:inline-block;height:10px;width:10px;background:var(--green);margin-right:6px}
+.legend span+span::before,.over{background:var(--accent)}
+.row{display:grid;grid-template-columns:9.1rem minmax(50px,1fr) 4.5rem;align-items:center;min-height:42px;border-top:1px solid #d9e0da;font-size:.97rem;gap:6px}
+.row:first-child{font-weight:700}
+.row .bar{display:flex;height:13px}
+.row>span:last-child{text-align:right}
+.under{background:var(--green)}
+aside{background:var(--light);padding:23px 24px;font-size:1rem}
+aside h3{margin:0 0 13px}
+aside p{margin-bottom:12px}
+aside p:last-child{margin:0}
+figcaption{margin-top:9px}
+#hedge{padding-top:30px}
+.hedge{display:grid;grid-template-columns:1fr auto;align-items:start;gap:16px}
+.hedge label{font-size:.92rem;font-weight:600;display:flex;gap:6px;flex-direction:column}
+#comparison{background:var(--ink);padding:17px 20px;color:white;margin:18px 0 13px;font:1.27rem/1.4 var(--serif)}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:.98rem}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--rule)}
+th{font-weight:600}
+th:first-child,td:first-child{text-align:left;padding-left:1px}
+th:last-child,td:last-child{padding-right:1px}
+tr.won{background:var(--light);font-weight:600}
+caption{text-align:left;color:var(--muted);font-size:.93rem;margin-bottom:8px}
+#comparison strong{color:#a8ead8}
+#dates{display:grid;grid-template-columns:repeat(5,1fr);margin:15px 0;gap:5px}
+#dates button{display:grid;gap:2px;text-align:left;padding:10px 12px}
+#dates button span{font-size:.86rem}
+#dates button b{font-size:.97rem}
+.small b{color:var(--ink)}
+details{padding:13px 0;border-top:1px solid var(--rule)}
+summary{font-weight:600;color:var(--green)}
+details p{margin-top:12px;max-width:830px;font-size:1rem}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+details .flex{justify-content:flex-start;margin:14px 0 5px}
+footer{padding:20px 0 30px}
+.hidewide{display:none}
+@media(max-width:780px){
+ .split,.hedge{grid-template-columns:1fr;gap:23px}
+ .hedge label{flex-direction:row;align-items:center;gap:12px}
+ #dates{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+ .knob{display:grid;grid-template-columns:1fr auto;gap:5px}
+ #weight{min-width:0;font-size:1.75rem}
+ .ruler{padding:18px}
+}
+@media(max-width:575px){
+ body{font-size:16px}
+ header{padding:15px 0;font-size:.86rem}
+ .intro,section{padding:23px 0}
+ .knob label{font-size:1rem}
+ .legend{font-size:.79rem}
+ .zone>span{font-size:.78rem}
+ .row{font-size:.84rem;grid-template-columns:7.6rem minmax(16px,1fr) 3.35rem}
+ .hidewide{display:inline}
+ .hidenarrow{display:none}
+ #answer{font-size:1.23rem}
+ .ruler{padding:15px 12px}
+ .presets button{padding:6px 10px}
+ #comparison{font-size:1.11rem}
+ table{font-size:.82rem}
+ td,th{padding:8px 3px}
+ .scale{font-size:.76rem}
+ .brand{font-size:1.15rem}
+}
+@media(max-width:360px){
+ main,header,footer{width:94%}
+ .presets button{padding:6px 8px}
+ table{font-size:.76rem}
+ .zone>span{font-size:.72rem}
+}
+.personal{margin-top:20px;grid-template-columns:1fr 1fr}
+textarea{padding:13px 14px;border:1px solid #8ba79e;font:1rem/1.5 Consolas,monospace;color:var(--ink);margin-top:8px;width:100%;resize:vertical}
+#ownRatio{margin:8px 0 16px}
+#ownTitle{margin-top:7px}
+@media(max-width:780px){.personal{grid-template-columns:1fr}}
+@media print{
+ #own{display:none}
+ *{print-color-adjust:exact}
+ @page{size:letter;margin:15mm}
+ body{font-size:10pt;background:white}
+ main,header,footer{width:100%}
+ header,footer{padding:10px 0}
+ h1{font-size:32pt}
+ h2{font-size:20pt}
+ .intro p:last-child{font-size:13pt}
+ .intro,section,#ranking{padding:16px 0}
+ #hedge{break-before:page;border:0;padding-top:0}
+ .ruler,.split,table{break-inside:avoid}
+ .split{grid-template-columns:1.5fr 1fr;gap:15px}
+ .row{min-height:29px;font-size:10pt}
+ aside{padding:16px}
+ .ruler{padding:14px 20px}
+ .presets,input[type=range],details,.hedge label{display:none}
+ aside,table,.small,figcaption,.note,.example,footer,caption,#dates button span,#dates button b{font-size:9.5pt}
+ #dates{grid-template-columns:repeat(5,1fr)}
+ .hedge{display:block}
+ #comparison{font-size:13pt}
+ .row{grid-template-columns:7.5rem 1fr 3.5rem}
+ #dates button{padding:8px}
+}
+:root{scroll-padding-top:14px}
+main,header,footer{width:min(1136px,90%)}
+p{text-wrap:pretty}
+.skip{position:fixed;left:15px;top:-160px;z-index:5;padding:12px;background:#fff}
+.skip:focus{top:12px}
+header{padding:20px 0}
+.brand,nav,.actions,.series,.scopebar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
+.brand{gap:11px;color:var(--ink);font:650 20px var(--sans);text-decoration:none;letter-spacing:-.03em}
+.brand svg{width:37px;height:37px}
+nav a,.actions a,.scopebar a{font-size:15px;font-weight:600}
+nav a{padding:.35rem 0;text-decoration:none}
+a:hover{text-decoration:underline}
+.lead{display:grid;grid-template-columns:1fr 1.28fr;gap:5%;align-items:center;padding:37px 0 35px}
+.lead>div+div p{font-size:1.12rem;line-height:1.55}
+.lead h1{font-size:clamp(46px,5.3vw,68px);line-height:1.04}
+.eyebrow{color:var(--green);font-weight:700;letter-spacing:.115em}
+.actions{margin-top:18px}
+.cta{background:var(--green);border-radius:4px;padding:10px 15px;color:white;text-decoration:none}
+.cta:hover{background:var(--ink);color:white}
+.ruler{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.3fr);gap:0 3.3%;padding:26px 30px;align-items:center}
+.leftpane{padding-right:8%}
+.leftpane .eyebrow{margin-bottom:15px;color:var(--accent)}
+#crossings{border-left:1px solid var(--rule);padding-left:6%;min-width:0}
+#crossings h2{font-size:clamp(1.4rem,2.3vw,1.9rem);letter-spacing:-.025em}
+.knob{display:grid;grid-template-columns:1fr auto;gap:16px}
+.knob label{font-size:1.09rem;line-height:1.35}
+#weight{min-width:0;font-size:2.2rem}
+#ratio{height:39px;margin:6px 0 3px}
+.presets button{min-height:40px;padding:6px 14px}
+.presets{gap:7px}
+#example{margin-top:12px}
+#answer{margin-top:15px;padding-top:14px;border-top:1px solid var(--rule);font-size:1.36rem}
+#plot{display:block;width:100%;height:244px;font-family:var(--sans);font-size:12px;fill:var(--muted);overflow:visible}
+.series{margin:12px 0 10px;gap:4px 17px;font-size:.91rem;color:var(--muted)}
+.series span{display:inline-flex;align-items:center;gap:6px}
+.series span::before{content:'';width:23px;height:0;border-top:3px dashed #48669b}
+.series span:nth-child(2)::before{border-top:3px solid #09614e}
+.series span:nth-child(3)::before{border-top:3px dotted #a6401f}
+#crossings figcaption{font-size:.90rem}
+.scope{color:var(--muted);margin:16px 0 23px;font-size:.95rem}
+.scope b{color:var(--ink)}
+#ranking{border-top:1px solid var(--rule);align-items:center}
+#ranking h2,#hedge h2,#own h2,#evidence h2{font-size:clamp(1.8rem,3vw,2.53rem)}
+#ranking .row{min-height:40px}
+#ranking figure{min-width:0}
+#ranking aside h3{font-size:1.62rem}
+#worked{background:#f6eee3;color:#583816;padding:11px 16px;margin-top:13px;font-size:.95rem}
+.scopebar{justify-content:space-between;margin-top:15px}
+#hedge .eyebrow{margin-top:0}
+#evidence{padding-top:22px}
+#evidence>h2{margin-bottom:20px}
+#evidence details:first-of-type{margin-top:19px}
+#downloadPlans{margin-top:15px}
+button:disabled{opacity:.55;cursor:default}
+#ownTitle{font-size:1.65rem}
+#ownCost,#ownSwitch,textarea{overflow-wrap:anywhere}
+#format{line-height:1.45}
+button:hover:not(:disabled){text-decoration:underline}
+@media(max-width:1050px){
+ .leftpane{padding-right:0}
+ .ruler{padding:22px;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
+ .lead{grid-template-columns:1fr 1.36fr;gap:4%}
+ .lead>div+div p{font-size:1.04rem}
+ .actions{gap:10px 16px}
+ .presets button{padding:5px 11px}
+ .series{font-size:.86rem;gap:5px 12px}
+ .series span::before{width:17px}
+ #crossings{padding-left:5%}
+ .knob{gap:7px}
+ #weight{font-size:1.95rem}
+}
+@media(max-width:890px){
+ header{gap:9px}
+ .lead{display:block;padding:28px 0}
+ .lead h1{margin-bottom:15px}
+ .ruler{grid-template-columns:1fr;gap:24px}
+ .leftpane{display:grid;grid-template-columns:1fr 1fr;gap:5px 24px}
+ .leftpane .eyebrow{grid-column:1/-1;margin:0 0 8px}
+ .leftpane div[aria-live]{grid-column:2;grid-row:2/6}
+ #answer{padding-top:0;border:0;margin:0}
+ #example{margin-top:6px}
+ #crossings{border:0;padding:19px 0 0;border-top:1px solid var(--rule)}
+ #crossings h2{font-size:1.7rem}
+ #ranking{grid-template-columns:1fr}
+ nav{gap:6px 18px}
+ #dates{grid-template-columns:repeat(auto-fit,minmax(137px,1fr))}
+}
+@media(max-width:650px){
+ .leftpane{display:block}
+ .leftpane .eyebrow{margin:0 0 12px}
+ #answer{margin-top:14px;padding-top:10px;border-top:1px solid var(--rule);font-size:1.21rem}
+ .lead h1{font-size:clamp(39px,9vw,47px)}
+ .lead{padding:22px 0}
+ .lead>div+div p{font-size:1rem}
+ .ruler{padding:18px 15px;gap:17px}
+ nav{gap:3px 15px}
+ nav a{font-size:.875rem}
+ header{padding:15px 0 10px;gap:7px}
+ .actions{gap:12px 16px;margin-top:13px}
+ .actions a{font-size:14px}
+ .cta{padding:10px 12px}
+ .presets button{min-height:40px}
+ .series{font-size:.82rem;gap:2px 10px}
+ .series span{gap:4px}
+ #weight{font-size:1.7rem}
+ .knob label{font-size:1.03rem}
+ #crossings h2{font-size:1.58rem}
+ .scopebar{gap:14px 20px}
+ .split{gap:19px}
+ #ranking aside{padding:19px}
+ #dates{grid-template-columns:repeat(2,1fr)}
+ #dates button{padding:9px}
+ .brand{font-size:19px}
+ .brand svg{width:33px;height:33px}
+ .presets button{padding:6px 12px}
+}
+@media(max-width:405px){
+ .series span::before{width:13px}
+ .series{font-size:.76rem;gap:5px 8px}
+ nav{gap:0 14px}
+ #plot{font-size:11px}
+ .presets button{padding:5px 10px}
+ .actions{gap:10px 12px}
+ .actions a{font-size:13.5px}
+ .actions .cta{padding:9px}
+}
+@media(max-width:360px){
+ .presets button{padding:5px 9px}
+ .ruler{padding:15px 12px}
+ nav a{font-size:.8rem}
+ nav{gap:0 11px}
+ .actions{gap:10px}
+ .series{font-size:.73rem;gap:4px 7px}
+ .series span::before{width:10px}
+}
+@media print{
+ @page{size:letter;margin:12mm}
+ header,main,footer{width:100%}
+ body{font-size:10pt}
+ header{padding:7px 0}
+ nav,.actions,.leftpane .eyebrow,.scopebar,details,#own,#save,.presets,.hedge label,input,textarea,#downloadPlans{display:none!important}
+ .lead{display:block;padding:16px 0 13px}
+ .lead h1{font-size:28pt;margin-bottom:8px}
+ .lead>div+div p,.scope{font-size:10pt}
+ .scope{margin:10px 0 12px}
+ .ruler{display:grid;grid-template-columns: .8fr 1.2fr;gap:15px;padding:12px 14px}
+ .leftpane{display:block;padding:0}
+ #answer{font-size:13pt;margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+ #weight{font-size:16pt}
+ .knob label{font-size:10pt}
+ #crossings{border:0;padding:0}
+ #crossings h2,#ranking aside h3{font-size:14pt}
+ .series{margin:6px 0 2px;gap:5px 12px;font-size:8pt}
+ #plot{height:158px!important}
+ #crossings figcaption{font-size:8pt;margin:3px 0}
+ #ranking{display:grid;grid-template-columns:1.2fr 1fr;gap:15px;padding:16px 0}
+ #ranking .row{min-height:24px;font-size:9pt;grid-template-columns:6.7rem 1fr 3rem}
+ #ranking h2,#evidence h2{font-size:16pt}
+ #ranking aside{padding:12px}
+ #worked{font-size:9pt;padding:8px}
+ #hedge{break-before:page;padding:0 0 16px}
+ #dates{grid-template-columns:repeat(5,1fr)}
+ #dates button{padding:7px}
+ #evidence{padding:12px 0 5px}
+ #evidence>h2{margin:0 0 8px}
+ #evidence p,.small,.legend{font-size:9pt}
+ footer{padding:8px 0}
+}
+@media(max-width:485px){
+ nav{width:100%;justify-content:space-between;gap:0 4px}
+ nav a{font-size:clamp(12px,3.45vw,15px)}
+ .actions{gap:8px 12px}
+ .lead .actions{justify-content:space-between;gap:5px}
+ .lead .actions a{font-size:clamp(12px,3.35vw,14px)}
+ .lead .actions a.cta{padding:11px 9px}
+ .lead .actions .long{display:none}
+}
+@media print{
+ .skip,.uplift,#worked,#evidence>p:nth-of-type(3),#evidence .actions{display:none!important}
+ #hedge h3{font-size:13pt;margin-top:15px!important}
+ #hedge h3+p{display:none}
+ #dates{margin:10px 0}
+ #evidence .eyebrow{display:none}
+ #evidence{padding-top:15px}
+ .scope a{color:inherit;text-decoration:none}
+}
+.uplift{background:#edf3ee;padding:20px 24px;margin:22px 0}
+.uplift p{margin-top:8px}
+.uplift a{font-size:.93rem}
+#shifts{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:14px 0}
+#shifts div{display:grid;background:white;place-items:center;padding:9px 2px}
+#shifts div.first{background:var(--green);color:white}
+#shifts span{font-size:.84rem}
+#shifts b{font-size:1.05rem}
+@media(max-width:820px){#shifts{grid-template-columns:repeat(3,1fr)}.uplift{padding:16px}}
+@media print{.uplift,#worked,#evidence>p:nth-of-type(3){display:none}}
+</style></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top"><a class="brand" href="https://jaysonhoran.github.io/"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="11" fill="#12463e"/><path fill="#edfaf2" d="M9 14h17v26q0 12-12 12H8v-6h6q5 0 5-6V20H9zM32 14h7v15h10V14h7v37h-7V35H39v16h-7z"/></svg>Jayson M.S. Horan</a>
+<nav aria-label="Portfolio"><a href="https://jaysonhoran.github.io/">Portfolio</a><a href="https://jaysonhoran.github.io/forecasts/">Forecast study</a><a href="https://jaysonhoran.github.io/record/">Forecast record</a><a href="https://jaysonhoran.github.io/about/">About</a></nav></header>
+<main id="main">
+<div class="lead">
+<div><p class="eyebrow">Revenue planning &nbsp; / &nbsp; 2023–2026</p><h1>When to trust the midpoint</h1></div>
+<div><p>Across 135 historical forecasts, the midpoint of company guidance ranked fifth of six when both errors counted equally. Among those six rules, the midpoint moved into first place as the penalty for overestimating revenue passed roughly <b>3.55 times</b> the penalty for underestimating it.</p>
+<div class="actions"><a class="cta" href="#own">Compare<span class="long"> your</span> plans ↓</a><a href="#evidence">Evidence</a><a class="bundle" href="forecast-cost.zip" download>Study ZIP</a></div></div>
+</div>
+<noscript><p>The lowest average score went to the latest ratio below 1.302×, the midpoint plus 2% between 1.302× and 3.550×, and the midpoint above 3.550×. These boundaries are rounded. Turn on JavaScript to change the weights or enter your own figures.</p>
+<style>.ruler,#ranking,#hedge,#own,#save,.cta,#worked{display:none}</style></noscript>
+<section class="ruler" aria-label="Select a cost assumption">
+<div class="leftpane">
+<p class="eyebrow">01 &nbsp; / &nbsp; Test the penalty</p>
+<div class="knob"><label for="ratio">How much should an overestimate count?</label><output id="weight" for="ratio">2.00×</output></div>
+<input id="ratio" type="range" min="0" max="6" value="2" step=".05" aria-describedby="example">
+<div class="presets" role="group" aria-label="Set overestimate penalty"><button data-w=".5">½×</button><button data-w="1">1×</button><button data-w="2">2×</button><button data-w="4">4×</button><button data-w="6">6×</button></div>
+<p class="small example" id="example"></p>
+<div aria-live="polite" aria-atomic="true"><p id="answer"></p><p class="small" id="explain"></p></div>
+</div>
+<figure id="crossings"><h2>Which rule scores lowest?</h2>
+<div class="series" aria-hidden="true"><span>Latest ratio</span><span>Midpoint +2%</span><span>Midpoint</span></div>
+<svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="plottitle plotdesc"></svg>
+<figcaption>Only three rules ever lead. The thick segments trace the lowest score. The black dot marks your penalty. The lead changes at <b>1.302×</b> and <b>3.550×</b>, rounded.</figcaption>
+</figure>
+</section>
+<p class="scope"><b>Historical comparison</b> &nbsp; 9 issuers · 15 quarters each · 6 rules. The penalties are hypothetical. <a href="#evidence">Adding one more rule changes the result.</a> The <a href="https://jaysonhoran.github.io/record/">separate forward test</a> keeps its original rules.</p>
+
+
+<section id="ranking" class="split">
+<figure><p class="eyebrow">02 &nbsp; / &nbsp; Compare the six rules</p><h2>Where the score comes from</h2>
+<div class="legend"><span>Underestimate</span><span>Weighted overestimate</span></div>
+<div id="bars"></div>
+<figcaption>Mean points per forecast. Lower is better. Bars share a scale at each weight. Totals use unrounded inputs. At 1× the score equals mean absolute percentage error.</figcaption>
+<div class="scopebar"><button id="save">Download scores (CSV)</button><a href="#rules">How each rule works ↓</a></div>
+</figure>
+<aside>
+<h3>Why the ranking changes</h3>
+<p>Overestimating sales can leave a business paying for capacity it never uses. Underestimating sales can mean turning customers away.</p>
+<p>At the midpoint, overestimates contributed only <b>0.095</b> points on average before weighting. Adding 2% to the midpoint raised that to <b>0.523</b>, but cut the contribution from underestimates from <b>2.710</b> to <b>1.190</b>.</p>
+<p class="small"><b>Leave out one issuer.</b> The midpoint took the lead at 3.05× without Meta and 4.40× without Marvell. Those are the extremes across the nine omissions. They describe sample sensitivity.</p>
+</aside>
+</section>
+<section id="hedge">
+<div class="hedge">
+<div><p class="eyebrow">03 &nbsp; / &nbsp; Stress test</p><h2>If the cost is uncertain</h2>
+<p id="setup"></p></div>
+<label for="cut">Split date<select id="cut"></select></label>
+</div>
+<p id="comparison" aria-live="polite"></p>
+<table>
+<caption id="caption"></caption>
+<thead><tr><th scope="col">Forecast rule</th><th scope="col">Earlier</th><th scope="col">Later</th><th scope="col">Worst gap</th></tr></thead>
+<tbody id="body"></tbody>
+</table>
+<p class="small" id="window" style="margin-top:12px"></p>
+<h3 style="margin-top:25px">Move the split date</h3>
+<p class="small">Each button shows the rule with the smallest worst gap for that split. Select a date to inspect the scores.</p>
+<div id="dates"></div>
+<p id="robust"></p><p class="small">This comparison uses both periods to choose a rule in hindsight. Splits overlap. It cannot tell us what a team could have selected in advance.</p>
+</section>
+<section id="own">
+<p class="eyebrow">04 &nbsp; / &nbsp; Use your own figures</p>
+<h2>Which of two plans held up better?</h2>
+<p>Paste actual revenue and two forecasts for each period. Use the same units throughout. These four sample rows are fictional. This calculator has its own penalty slider. It processes your figures in the page without sending them to a server or adding them to the study.</p>
+<div class="split personal">
+<div>
+<label for="figures"><b>Actual, Plan A, Plan B</b> · One period per line</label>
+<textarea id="figures" autocomplete="off" spellcheck="false" rows="6" aria-describedby="format">100,98,101
+150,147,151.5
+80,79.2,81.6
+200,202,200</textarea>
+<p id="format" class="small">Paste three columns from a spreadsheet or separate them with commas. Limit input to 150,000 characters. Numbers only, with no headers, currency symbols or thousands separators. Actuals must be positive. Forecasts can be zero.</p>
+<div class="presets" style="margin-top:12px"><button type="button" id="exampleRows">Restore example</button><button type="button" id="clearRows">Clear</button></div>
+</div>
+<aside>
+<label for="ownRatio">Overestimate weight · <b id="ownLabel">2.00×</b></label>
+<input id="ownRatio" type="range" min="0" max="6" value="2" step=".05">
+<div aria-live="polite">
+<h3 id="ownTitle"></h3>
+<p id="ownCost"></p>
+<p class="small" id="ownSwitch"></p>
+</div>
+<button id="downloadPlans" disabled>Save plan scores (CSV)</button><p class="small" style="margin-top:8px">The download contains the two summary scores and error components. It omits the input rows.</p>
+</aside>
+</div>
+</section>
+<section id="evidence">
+<p class="eyebrow">05 &nbsp; / &nbsp; Evidence and assumptions</p>
+<h2>What would change the answer?</h2>
+<p><b>Try a seventh rule.</b> At 4×, raising the midpoint by just 1% scored 2.701 points, beating the unadjusted midpoint’s 3.090. This extra comparison was explored after seeing the data. It shows why the 3.55× boundary applies only to the original six choices.</p>
+<div class="uplift">
+<div class="flex"><h3>Smaller changes to the midpoint</h3><a href="#ratio">Change the penalty ↑</a></div>
+<p class="small">This separate check compares nine fixed uplifts. Each multiplies the midpoint by the same factor in all 135 cases. Lower scores are better.</p>
+<div id="shifts"></div><p id="shiftText"></p>
+</div>
+<p><b>Check one quarter.</b> AMD’s <a href="https://ir.amd.com/news-events/press-releases/detail/1115/amd-reports-fourth-quarter-and-full-year-2022-financial-results">first-quarter 2023 guidance</a> had a midpoint of US$5,300 million. AMD then <a href="https://ir.amd.com/news-events/press-releases/detail/1128/amd-reports-first-quarter-2023-financial-results">reported US$5,353 million</a>. Raising the midpoint by 2% gives US$5,406 million. Both forecasts miss by US$53 million in opposite directions.</p>
+<p id="worked"></p>
+<details id="rules" open><summary>How are the six rules calculated?</summary>
+<p><b>Midpoint</b> averages the endpoints of management’s next-quarter outlook. <b>Upper end</b> uses the top of that range. A point estimate has identical endpoints. <b>Midpoint +2%</b> multiplies the midpoint by 1.02. <b>Last revenue</b> carries forward the most recent quarter’s sales.</p>
+<p><b>Latest ratio</b> multiplies the new midpoint by the most recently reported actual revenue divided by its original midpoint. <b>Four-quarter</b> uses the median of the last four such ratios. Both use only results already released when guidance was issued.</p>
+<p>The latest ratio and 2% uplift were exploratory alternatives in the original study. Each company-quarter has equal weight. The separate two-plan comparison uses its own weight slider and gives each pasted row equal weight. For each row, subtract reported revenue from the forecast, divide by reported revenue and multiply by 100. Take its magnitude and multiply only positive errors by the selected weight. Average across all rows, including zeroes. A 2% overshoot at 2× costs 4 points. A 2% undershoot costs 2.</p></details>
+<details><summary>Check the switch points and the worst gap</summary>
+<p>Write the score as the mean underestimate contribution plus the weight times the mean overestimate contribution. Each mean includes zeroes for misses in the other direction. Two rules switch order when their scores cross. Check that a third rule does not score lower there. The two switches in the complete sample are 1.301980667× and 3.550407121×. The adjacent rules tie at each exact boundary.</p>
+<p>For each rule, subtract the lowest score in the same period at the same weight. That gap is the largest of the six pairwise differences. Each difference is linear in the weight, so its maximum over an interval must occur at an endpoint. Checking both endpoints in both periods therefore gives the worst gap over the whole range. The two score columns use the selected weight alone.</p>
+<p>The five split dates come from the original calendar study. The periods overlap across splits. They show sensitivity, and cannot establish how often a rule will win in future.</p></details>
+<details><summary>Sources, limits and data downloads</summary>
+<p>AMD, Amazon, Five Below, Intel, lululemon, Meta, Marvell, Cloudflare and TSMC each contribute 15 matched next-quarter outlooks and results, after four warm-up pairs. The first scored outlook was issued on 12 January 2023 and the last result appeared on 8 December 2026. The source file includes NVIDIA, which was used to develop the original comparison and stays outside this analysis.</p>
+<p>All revenue figures use first reported USD millions. Issuers differ in fiscal calendars and exposure to economic conditions. Selection favours regular guidance issuers. The results describe the archived sample and six candidate rules. The separate <a href="https://jaysonhoran.github.io/record/">prospective test</a> retains its original scoring rules.</p>
+<p>These calculations use the <a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/04eaeeb695fd865679a09986eed1fc7b557be6d8/forecasts/releases.csv">archived release table</a> with a primary-source link for each announcement. The companion ZIP contains formula checks and all individual forecast calculations.</p>
+</details>
+<div class="actions"><a class="cta bundle" href="forecast-cost.zip" download>Data and Python checks (ZIP)</a><a href="https://jaysonhoran.github.io/forecasts/README.md">Original methodology ↗</a><a href="#top">Back to top ↑</a></div>
+</section>
+</main>
+<footer><span>Jayson M.S. Horan · Independent, AI-assisted analysis · 28 December 2026</span><a href="https://jaysonhoran.github.io/">Selected work ↗</a></footer>
+<script>
+'use strict';
+const D={"all":{"latest":[0.8560009595699637,0.7799986924658642],"bump":[1.190496284292778,0.5230860261669048],"mid":[2.7101669620933335,0.09505886589149709],"rolling":[1.0274232755117256,0.6520337840802155],"high":[1.2252126995925998,0.962000652499885],"flat":[6.923370896860516,4.799469767676518]},"cuts":{"2024-10-01":{"n":[54,72],"pair":[{"latest":[0.6709513246871008,0.7272559074872903],"bump":[0.6356482526279942,0.8600264819183415],"mid":[1.9261828648243493,0.18537720726586635],"rolling":[0.9068174157981351,0.895319274327272],"high":[0.5659260673225256,1.4702013380998653],"flat":[5.516534941152352,7.085301407278931]},{"latest":[0.8578227043681328,0.8731790871012689],"bump":[1.6406153396040224,0.3205859631181115],"mid":[3.294133229357854,0.0392024680971573],"rolling":[1.0684360208299288,0.5341858183482273],"high":[1.7418607852733246,0.6217239731130311],"flat":[7.936719049791921,3.6850297589342733]}]},"2025-01-01":{"n":[63,63],"pair":[{"latest":[0.8539189655149133,0.6735068128825444],"bump":[0.6760745067942129,0.75451466965124],"mid":[2.042776942362453,0.1588947490850283],"rolling":[0.9805515665766361,0.786717173488202],"high":[0.6347577445289146,1.350888286084861],"flat":[5.765258722081768,6.073115491953369]},{"latest":[0.8995265467304839,0.83678657546922],"bump":[1.7999192910019688,0.32997610573016106],"mid":[3.446707904282277,0.04480282068246549],"rolling":[1.0870495874929427,0.5784926474898454],"high":[1.8936142888565508,0.6060827897631503],"flat":[6.563646461107683,4.21146258163917]}]},"2025-04-01":{"n":[72,54],"pair":[{"latest":[0.8179160708045085,0.7303092948379278],"bump":[0.657251153422236,0.6920572065490557],"mid":[2.0656936376780077,0.13903290544939975],"rolling":[0.9752502525281606,0.7163822785967894],"high":[0.640361308986643,1.2734287823945278],"flat":[7.238129778144245,5.313976055459198]},{"latest":[0.9097545425564314,0.9168918861389024],"bump":[1.9055256989488387,0.3164472100861849],"mid":[3.5709743583086153,0.0522699574628764],"rolling":[1.0378729885453055,0.6202883337899939],"high":[2.037181605652805,0.6109211304941378],"flat":[7.507486149117415,2.108559603539815]}]},"2025-07-01":{"n":[81,45],"pair":[{"latest":[0.8201652375789852,0.6887365633505054],"bump":[0.713810007855404,0.6608452368873847],"mid":[2.136295364616479,0.12358480484391089],"rolling":[1.0204568001560057,0.6731974176070299],"high":[0.683900095552463,1.1960536671703832],"flat":[6.53396072868925,6.593409877100987]},{"latest":[0.7729653678656927,0.9806489987039555],"bump":[1.8350766659321884,0.2777403838810308],"mid":[3.5307009988919793,0.04311640864574653],"rolling":[0.8850190326952122,0.6659021087911918],"high":[2.039657243955752,0.5941441320544786],"flat":[7.6413356980295255,2.530271524247778]}]},"2025-10-01":{"n":[90,36],"pair":[{"latest":[0.8975187554220991,0.6796735393468185],"bump":[0.8682060934730728,0.6457588473098419],"mid":[2.2998999436940104,0.12103009451437238],"rolling":[1.0986253969199822,0.6450996217247273],"high":[0.8179904274110238,1.1459289127225882],"flat":[6.5643884962760115,5.934068889390888]},{"latest":[0.6547351302748753,0.8953108352166019],"bump":[1.8228900069971443,0.30963544881726035],"mid":[3.49826272470903,0.05389551080718316],"rolling":[0.8232000591269432,0.8210393191506522],"high":[2.0652579499882346,0.6241777146784461],"flat":[7.8607154632146585,3.1628394053097226]}]}},"remove":{"AMD":{"latest":[0.8982939648825964,0.8207728127324029],"bump":[1.1900419792267287,0.5564428576373773],"mid":[2.6889011472547493,0.10694122412793423],"rolling":[1.0487514151955166,0.6809659736798055],"high":[1.3020796702697495,0.8489159974975059],"flat":[6.953594652613053,5.229254771150203]},"AMZN":{"latest":[0.9094784618244904,0.803548625903247],"bump":[1.27884729526837,0.5592880967882772],"mid":[2.7731757324417505,0.10694122412793423],"rolling":[1.1040889227425696,0.6836896713366872],"high":[1.2995006531940567,1.07202947903218],"flat":[7.019026105609356,4.783234938056867]},"FIVE":{"latest":[0.7976594426913709,0.7411072624845805],"bump":[1.0408682068425663,0.46560879143218264],"mid":[2.5926822217785777,0.06791808902329959],"rolling":[0.970719204787083,0.6504497911301538],"high":[1.0026144173343923,1.0029095149987042],"flat":[6.60536172756487,3.7151685972234034]},"INTC":{"latest":[0.7211495675809709,0.6585325665536348],"bump":[0.9755877556548174,0.5399778114813425],"mid":[2.48394967305466,0.09609678661007663],"rolling":[0.7874698069599695,0.545319408286058],"high":[1.1635621836545227,0.9570484740789219],"flat":[7.264879730032912,4.947469083469031]},"LULU":{"latest":[0.8558924124472608,0.736836863171363],"bump":[1.2826673919798692,0.4718003485883116],"mid":[2.825492314707597,0.0697403113825404],"rolling":[1.1102359017921601,0.566129658707864],"high":[1.2197890662836592,1.0330979979381971],"flat":[6.793494201885317,3.825171049189622]},"META":{"latest":[0.8606550058168129,0.7763529051289095],"bump":[1.123808890318851,0.5882431871093264],"mid":[2.592789952764723,0.10694122412793423],"rolling":[1.0373112132050988,0.6633006044782532],"high":[1.2859708793780718,1.0471643468433223],"flat":[6.921136002784233,5.040855495855613]},"MRVL":{"latest":[0.9116234609818732,0.8155120016421749],"bump":[1.3189160853681479,0.46707948308610686],"mid":[2.902859461659347,0.10694122412793423],"rolling":[1.1040199879401034,0.7014303407886353],"high":[1.3783642870416748,0.6106330232928064],"flat":[6.943258484711084,5.147714305578945]},"NET":{"latest":[0.8894673554186208,0.851798572132382],"bump":[1.2342163834948248,0.548050833413205],"mid":[2.7395035166422015,0.10600787930728003],"rolling":[1.054238276013944,0.7126147480776216],"high":[1.0815708009119824,1.0798814741330176],"flat":[6.9486869130723505,5.399403488636083]},"TSM":{"latest":[0.8597889644856767,0.815526622444083],"bump":[1.2695125704808266,0.5112828259660137],"mid":[2.792148638536396,0.0880018301885403],"rolling":[1.0299747509690853,0.664403860236861],"high":[1.29346233826529,1.0063255646843094],"flat":[6.860900253471469,5.106956179928895]}},"switches":[1.3019806673664542,3.5504071209470585],"shifts":[[2.7101669620933335,0.09505886589149709],[2.4868731441476313,0.11522727770529033],[2.269463918346741,0.1412802816638952],[2.057896501910579,0.1731750949872288],[1.853150974963191,0.21189179779933603],[1.6658158825706677,0.2680189351663084],[1.4897567946512116,0.33542207700634763],[1.3300448911531078,0.41917240326773914],[1.190496284292778,0.5230860261669048]]};
+const $=id=>document.getElementById(id);
+const rules={latest:'Latest ratio',bump:'Midpoint +2%',mid:'Midpoint',rolling:'Four-quarter',high:'Upper end',flat:'Last revenue'};
+const keys=Object.keys(rules), cuts=Object.keys(D.cuts);
+const cost=(d,k,w)=>d[k][0]+w*d[k][1];
+const ranked=(d,w)=>keys.slice().sort((a,b)=>cost(d,a,w)-cost(d,b,w));
+const gap=(d,k,w)=>cost(d,k,w)-cost(d,ranked(d,w)[0],w);
+const worst=(pair,k,w)=>Math.max(...pair.flatMap(d=>[gap(d,k,1),gap(d,k,w)]));
+const hedge=(pair,w)=>keys.slice().sort((a,b)=>worst(pair,a,w)-worst(pair,b,w));
+const num=v=>v.toFixed(3), weight=w=>w.toFixed(2)+'×';
+const dateLabel=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+let snapshot;
+for(const date of cuts){
+  const opt=document.createElement('option');opt.value=date;opt.textContent=dateLabel(date);$('cut').append(opt);
+  const btn=document.createElement('button');btn.type='button';btn.dataset.split=date;
+  btn.addEventListener('click',()=>{$('cut').value=date;render()});$('dates').append(btn);
+}
+$('cut').value=cuts[2];
+function draw(){
+  const svg=$('plot'),W=Math.max(240,Math.round(svg.getBoundingClientRect().width)),H=W<380?218:244,
+    left=24,right=W-15,top=30,bottom=H-43,x=t=>left+(right-left)*t/6,y=v=>bottom-(bottom-top)*v/6,
+    d=D.all,w=Number($('ratio').value),leader=ranked(d,w)[0],wc=cost(d,leader,w),
+    lines=['latest','bump','mid'],colors=['#48669b','#09614e','#a6401f'],
+    knots=[0,...D.switches,6],
+    ink='#132f30';
+  const line=(a,b,c,e,stroke,width,extra='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+e+'" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
+  const label=(a,b,text,anchor='middle',extra='')=>'<text text-anchor="'+anchor+'" x="'+a+'" y="'+b+'" '+extra+'>'+text+'</text>';
+  let markup='<title id="plottitle">Average weighted error at each overestimate penalty</title><desc id="plotdesc">The latest ratio leads up to 1.302 times. Midpoint plus two percent leads until 3.550 times. The midpoint leads above that. At '+weight(w)+', '+rules[leader]+' leads at '+num(wc)+' points.</desc>';
+  markup+=label(left,14,'Mean points','start')+label(right,14,weight(w)+' selected','end','font-weight="700"');
+  for(let i=0;i<=6;i++){
+    markup+=line(left,y(i),right,y(i),i===0?'#809a91':'#dae5e1',1);
+    if(!(i%2))markup+=label(left-8,y(i)+4,i,'end');
+    markup+=label(x(i),bottom+17,i+'×');
+  }
+  markup+=label((left+right)/2,H-3,'Overestimate penalty');
+  for(const b of D.switches)markup+=line(x(b),top,x(b),bottom,'#889c94',1,'stroke-dasharray="3 4"');
+  lines.forEach((k,i)=>{
+    markup+=line(x(0),y(cost(d,k,0)),x(6),y(cost(d,k,6)),colors[i],1.65,['stroke-dasharray="7 3"','','stroke-dasharray="2 2"'][i]);
+  });
+  lines.forEach((k,i)=>{
+    markup+=line(x(knots[i]),y(cost(d,k,knots[i])),x(knots[i+1]),y(cost(d,k,knots[i+1])),colors[i],4.2,'stroke-linecap="round"');
+  });
+  for(const b of D.switches){
+    markup+='<circle r="4.4" fill="#fff" stroke="'+ink+'" stroke-width="1.6" cx="'+x(b)+'" cy="'+y(cost(d,'bump',b))+'"/>';
+  }
+  markup+=line(x(w),top-1,x(w),bottom,ink,1.6);
+  markup+='<path d="M'+(x(w)-5)+' '+(top-3)+'h10l-5 7z" fill="'+ink+'"/>';
+  markup+='<circle r="6" fill="'+ink+'" stroke="#fff" stroke-width="2" cx="'+x(w)+'" cy="'+y(wc)+'"/>';
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.style.height=H+'px';svg.innerHTML=markup;
+}
+let oldWidth=0;
+if('ResizeObserver' in window){
+  const obs=new ResizeObserver(entries=>{const z=entries[0].contentRect.width;if(z!==oldWidth){oldWidth=z;draw()}});
+  obs.observe($('plot'));
+}else window.addEventListener('resize',draw);
+window.addEventListener('beforeprint',draw);window.addEventListener('afterprint',draw);
+
+function render(){
+  const w=Number($('ratio').value), date=$('cut').value, d=D.all, {n,pair}=D.cuts[date];
+  draw();
+  const variations=D.shifts.map(([a,b])=>a+b*w);
+  const idx=variations.indexOf(Math.min(...variations));
+  $('shifts').innerHTML=variations.map((v,i)=>'<div class="'+(idx===i?'first':'')+'"><span>'+(i/4).toFixed(2)+'%</span><b>'+num(v)+'</b></div>').join('');
+  $('shiftText').textContent='At '+weight(w)+', '+(idx===0?'the unadjusted midpoint':'a '+(idx/4).toFixed(2)+'% uplift')+' scores lowest among these nine variants. The six-rule comparison above stays unchanged.';
+  $('worked').textContent='At '+weight(w)+', the low forecast costs '+num(5300/5353)+' points and the high one costs '+num(w*5300/5353)+'. '+(w===1?'They tie.':(w>1?'The midpoint wins.':'The higher forecast wins.'));
+  const order=ranked(d,w), [best,runner]=order, h=hedge(pair,w), choice=h[0];
+  const max=cost(d,order[order.length-1],w);
+  const span=w===1?'at equal weights':'over the range '+weight(Math.min(1,w))+' to '+weight(Math.max(1,w));
+  $('weight').textContent=weight(w);
+  $('ratio').setAttribute('aria-valuetext',weight(w)+' the cost of underestimating');
+  $('example').textContent='For each 1% miss, a low forecast costs 1 point and a high forecast costs '+Number(w.toFixed(2))+(w===1?' point.':' points.');
+  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.w)===w));
+  $('answer').textContent=rules[best]+' ranks first at '+weight(w)+' with '+num(cost(d,best,w))+' points.';
+  const count=Object.values(D.remove).filter(v=>ranked(v,w)[0]===best).length;
+  const diff=gap(d,runner,w);
+  $('explain').textContent=rules[runner]+' trails by '+(diff<.0005?'less than 0.001':num(diff))+' points. The same rule wins in '+count+' of 9 checks that omit one company at a time.';
+  $('bars').innerHTML=order.map(k=>{
+    const u=d[k][0],o=w*d[k][1],desc='Under '+num(u)+', weighted over '+num(o);
+    return '<div class="row" title="'+desc+'"><span>'+rules[k]+'</span><span class="bar" role="img" aria-label="'+desc+'"><span class="under" style="width:'+100*u/max+'%"></span><span class="over" style="width:'+100*o/max+'%"></span></span><span>'+num(u+o)+'</span></div>';
+  }).join('');
+  $('setup').textContent='Suppose one rule must work in two periods '+span+'. For each rule, find the most it falls behind the best rule in the same period at the same weight. Pick the smallest of those worst gaps.';
+  $('comparison').innerHTML='<strong>'+rules[choice]+'</strong> limits the gap to '+num(worst(pair,choice,w))+' points. '+(best===choice?'This also wins the full sample at '+weight(w)+'.':'The full-sample winner at '+weight(w)+', '+rules[best]+', falls behind by up to '+num(worst(pair,best,w))+' points.');
+  $('caption').textContent='Earlier and later scores at '+weight(w)+'. Worst gap '+span+'.';
+  $('body').innerHTML=h.map(k=>'<tr class="'+(k===choice?'won':'')+'"><th scope="row">'+rules[k]+'</th><td>'+num(cost(pair[0],k,w))+'</td><td>'+num(cost(pair[1],k,w))+'</td><td>'+num(worst(pair,k,w))+'</td></tr>').join('');
+  $('window').textContent='The earlier group includes '+n[0]+' results reported before '+dateLabel(date)+'. The later group covers '+n[1]+' outlooks issued from that date onward. Nine forecasts crossed the split and stay out of these two groups.';
+  let wins=0;
+  for(const btn of document.querySelectorAll('[data-split]')){
+    const cut=btn.dataset.split,k=hedge(D.cuts[cut].pair,w)[0];if(k===choice)wins++;
+    btn.innerHTML='<span>'+dateLabel(cut)+'</span><b>'+rules[k]+'</b>';btn.setAttribute('aria-pressed',date===cut);
+  }
+  $('robust').textContent=rules[choice]+' has the smallest worst gap in '+wins+' of the five splits.'+(wins<5?' The choice depends on where the sample is divided.':' These overlapping periods share many of the same observations.');
+  snapshot=[['split_date','overestimate_weight','rule','under_points','weighted_over_points','full_score','earlier_score','later_score','worst_gap_between_1_and_selected_weight'],...order.map(k=>[date,w,rules[k],...[d[k][0],w*d[k][1],cost(d,k,w),...pair.map(a=>cost(a,k,w)),worst(pair,k,w)].map(x=>x.toFixed(9))])];
+}
+$('ratio').addEventListener('input',render);
+$('cut').addEventListener('change',render);
+document.querySelectorAll('[data-w]').forEach(btn=>btn.addEventListener('click',()=>{$('ratio').value=btn.dataset.w;render()}));
+$('save').addEventListener('click',()=>{
+  const link=document.createElement('a');
+  const blob=new Blob([snapshot.map(r=>r.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+  link.href=URL.createObjectURL(blob);link.download='forecast-scores-'+$('cut').value+'-'+$('ratio').value+'x.csv';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+});
+render();
+$('downloadPlans').addEventListener('click',()=>{
+  if(!planSnapshot)return;
+  const link=document.createElement('a');
+  const blob=new Blob([planSnapshot.map(r=>r.join(',')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'});
+  link.href=URL.createObjectURL(blob);link.download='two-plan-scores.csv';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+});
+let planSnapshot=null;
+const parseRows=text=>{
+  if(text.length>150000)throw new Error('Use up to 150,000 characters at a time. No rows have been scored.');
+  const rows=[];
+  for(const [index,line] of text.split(/\r?\n/).entries()){
+    if(!line.trim()) continue;
+    const parts=line.split(line.includes('\t')?'\t':',').map(s=>s.trim());
+    if(parts.length!==3 || parts.some(v=>!/^([0-9]+(\.[0-9]+)?|\.[0-9]+)$/.test(v))){
+      throw new Error('Line '+(index+1)+' needs exactly three plain numbers. No rows have been scored.');
+    }
+    const numbers=parts.map(Number);
+    if(numbers[0]<=0||numbers.some((n,i)=>!Number.isFinite(n)||n>1e15||(n<1e-6&&/[1-9]/.test(parts[i])))){
+      throw new Error('Check line '+(index+1)+'. Use a positive actual and values between 0.000001 and 10¹⁵, or a forecast of zero. No rows have been scored.');
+    }
+    rows.push(numbers);
+  }
+  return rows;
+};
+const ownScore=rows=>{
+  const scores=[[0,0],[0,0]];
+  for(const [y,a,b] of rows){
+    [a,b].forEach((value,i)=>{
+      const diff=100*(value-y)/y;
+      scores[i][diff>0?1:0]+=Math.abs(diff)/rows.length;
+    });
+  }
+  return scores;
+};
+function own(){
+  const w=Number($('ownRatio').value);
+  $('downloadPlans').disabled=true;planSnapshot=null;
+  $('figures').removeAttribute('aria-invalid');
+  $('ownLabel').textContent=weight(w);
+  $('ownRatio').setAttribute('aria-valuetext',weight(w)+' the cost of underestimating');
+  $('ownCost').textContent='';$('ownSwitch').textContent='';
+  let rows;
+  try{rows=parseRows($('figures').value)}
+  catch(err){$('figures').setAttribute('aria-invalid','true');$('ownTitle').textContent='Check the input';$('ownCost').textContent=err.message;return}
+  if(!rows.length){$('ownTitle').textContent='Ready for your figures';return}
+  const [[ua,oa],[ub,ob]]=ownScore(rows),a=ua+w*oa,b=ub+w*ob;
+  planSnapshot=[['plan','periods','weight','mean_under','mean_over','weighted_score'],['A',rows.length,w,ua,oa,a],['B',rows.length,w,ub,ob,b]];
+  $('downloadPlans').disabled=false;
+  const near=(x,y)=>Math.abs(x-y)<=1e-12*Math.max(Number.MIN_VALUE,x,y);
+  const dec=x=>x!==0&&(x<.001||x>100000)?x.toExponential(4):num(x);
+  const full=dec(a)===dec(b)&&!near(a,b);
+  const fmt=x=>full?String(x):dec(x);
+  $('ownTitle').textContent=near(a,b)?'The plans tie at this weight':(a<b?'Plan A':'Plan B')+' has the lower score';
+  $('ownCost').textContent='Plan A scores '+fmt(a)+' and Plan B scores '+fmt(b)+' points across '+rows.length+(rows.length===1?' period.':' periods.')+' Each period counts equally.';
+  const x=(ub-ua)/(oa-ob);
+  let desc;
+  if(near(oa,ob)&&near(ua,ub))desc='Both plans have the same mean errors in each direction.';
+  else if(oa!==ob&&x>0)desc='At about '+dec(x)+'× the plans tie. '+(oa>ob?'Plan B':'Plan A')+' has the lower score above that weight.';
+  else desc=(ua<ub||(ua===ub&&oa<ob)?'Plan A':'Plan B')+' has the lower score for every positive weight.';
+  $('ownSwitch').textContent=desc;
+}
+$('exampleRows').addEventListener('click',()=>{$('figures').value=$('figures').defaultValue;own()});
+$('clearRows').addEventListener('click',()=>{$('figures').value='';own();$('figures').focus()});
+$('figures').addEventListener('input',own);
+$('ownRatio').addEventListener('input',own);
+own();
+</script></body></html>
