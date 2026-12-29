@@ -120,4 +120,6 @@ function matchInvoice(accepted,billed,price,reused,request) {
     put('run','Run again');
   };
   apply(0);
+  // Back can restore form values without firing input or change.
+  window.addEventListener('pageshow', update, {once:true});
 }

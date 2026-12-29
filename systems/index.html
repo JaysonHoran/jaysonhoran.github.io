@@ -37,7 +37,7 @@
 <div class="eyebrow">Toronto · Power Query</div>
 <h2 id="question">How can a join add $6.4 million?</h2>
 <p>Toronto spent $158.0 million more than its 2025 capital forecast. An inner join on program names puts that figure at $164.4 million. It drops three programs, including Fire Services, which became Toronto Fire Services.</p><p>The missing programs came in <b>$6,407,278 below forecast</b>. I mapped all three names and set the query to stop if a program appears twice or has no match.</p>
-<div class="links"><a href="../toronto/PowerQuery.txt">Inspect the query</a><a href="../toronto/comparison.csv">All 38 matches</a><a href="../toronto/#query">Sources and method</a></div>
+<div class="links"><a href="../toronto/PowerQuery.txt">Inspect the query</a><a href="../toronto/comparison.csv">All 38 matches</a><a href="../variance/">Review the variances</a></div>
 <details class="calculation"><summary>Check the three matches</summary>
 <table aria-label="Programs with different names and their actual spending less forecast in Canadian dollars">
 <thead><tr><th scope="col">September</th><th scope="col">Year end</th><th scope="col">Variance</th></tr></thead>
@@ -54,7 +54,7 @@
 <div class="entries">
 <article><div class="eyebrow">Requirements · Acceptance testing</div>
 <h2>When can Accounting release an accrual?</h2>
-<p>In my fictional three-way match, a corrected invoice passes the quantity and price checks. The $3,600 accrual still stands until the invoice posts. I linked the rules to 12 tests covering partial receipts, duplicates, price differences and the posting cutoff.</p>
+<p>In my fictional three-way match, a corrected invoice passes the price and quantity checks. If it hasn’t posted by December 31, I still need a $3,600 accrual. I linked the rules to 12 tests covering partial receipts, duplicates, price differences and the posting cutoff.</p>
 <div class="links"><a href="../close/#tests">Run the tests</a><a href="../close/Requirements.pdf">Specification</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/close/Match.sql">SQL query</a></div></article>
 <article><div class="eyebrow">Reconciliation · SQL</div>
 <h2>Which version of trade 106 counts?</h2>

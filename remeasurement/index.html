@@ -145,4 +145,9 @@ function report(){
  q('n').textContent=show.length+(show.length===1?' entry':' entries')
 }
 q('choose').onchange=report;report();show();select(0)
+// Back can restore form values without firing input or change.
+window.addEventListener('pageshow', () => {
+  report();
+  show();
+}, {once:true});
 </script><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>

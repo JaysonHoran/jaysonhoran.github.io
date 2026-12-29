@@ -245,4 +245,17 @@ function orderBy(k){
 $('totalgap').onclick=()=>orderBy('gap_after');$('addedgap').onclick=()=>orderBy('gap_added');
 $('allCases').onclick=()=>{reset();$('sort').value=order==='gap_after'?'diff':'added';screenRows()};
 orderBy('gap_after');choose('ORCL',false);reset();cases();
+// Back can restore form values without firing input or change.
+window.addEventListener('pageshow', () => {
+  const firm = $('firm').value;
+  if ($('find').value) {
+    const peer = $('compare').value;
+    search();
+    if ([...$('firm').options].some(o => o.value === firm)) $('firm').value = firm;
+    $('compare').value = peer;
+  }
+  company();
+  cases();
+  screenRows();
+}, {once:true});
 </script><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>

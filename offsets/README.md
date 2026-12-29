@@ -4,6 +4,14 @@ Jayson M.S. Horan · [Study](index.html) · [Source files](../balances/sources.c
 
 At a $5 million cutoff, the net test flags 56 pairs of Ontario municipal returns. The individual line test flags all 56 plus Orillia in 2024. Its opening balance was $7,008,235 above the previous close. An adjustment of −$7,008,235 brought it back to that close.
 
+## Reconcile Orillia in Excel
+
+The [Orillia workpaper](Orillia.xlsx) compares three possible opening balances with the city’s reported increase. It also ties the restatement to note 24 and rebuilds the year’s change from the underlying activity. The blue figures are inputs. Source links appear beside the reconciliation.
+
+Ontario lists purchases and construction separately. Including the $2 line labelled Other gives the city’s $33,111,721 in capital acquisitions. The amounts reconcile. The line label alone doesn’t tell us what caused the $2 difference.
+
+Run `python -B offsets/workpaper.py` from the repository root to check the saved Excel values against the return data and statement figures. Excel recalculates the formulas when an input changes.
+
 ## Repeat the comparison
 
 From the repository root, run `python -B offsets/verify.py` with Python 3.10 or later and SQLite 3.35 or later. The check uses the standard library, runs offline and leaves the files alone.

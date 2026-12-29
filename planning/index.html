@@ -36,17 +36,40 @@
 <div>
 <div class="eyebrow">Revenue forecasts · Python and SQL</div>
 <h2 id="question">Which forecast was closest?</h2>
-<p>Suppose sales beat the midpoint of a company’s forecast by 3%. What if I added 3% to its next midpoint? I tested that rule against five others on 135 historical forecasts. It had the lowest mean absolute percentage error at <b>1.64%</b>.</p><p>The top of the guidance range came closest in dollar terms. Its absolute errors added up to <b>1.01%</b> of sales across the nine companies. I scored NVIDIA separately because it gave me the idea for the test.</p>
+<p>Suppose sales beat the midpoint of a company’s forecast by 3%. What if I added 3% to its next midpoint? I tested that rule against five others on 135 historical forecasts. It had the lowest mean absolute percentage error at <b>1.64%</b>.</p>
+<p>Across all nine companies, the top of the guidance range had the lowest total absolute error. It beat the midpoint plus 2% by <b>US$3.1 billion</b>. Without Meta, the midpoint plus 2% led by <b>US$1.3 billion</b>.</p>
 <div class="links"><a href="../forecast-cost/">Compare error costs</a><a href="../record/">Forecast record</a><a href="../forecasts/">Study and data</a></div>
-<details class="calculation"><summary>How I measured forecast error</summary>
+<details class="calculation"><summary>Why Meta changed the result</summary>
+<p>I left out one company at a time. Only Meta changed which rule came closest in dollars. Adding 2% to the midpoint beat the top of the range at seven of the nine companies. For Meta alone, using the top of the range cut total absolute error by US$4.374 billion.</p>
+<table aria-label="Total absolute forecast errors in millions of US dollars. Lower is better.">
+<thead><tr><th scope="col">US$ millions</th><th scope="col" style="text-align:right">Top of range</th><th scope="col">Midpoint + 2%</th></tr></thead>
+<tbody>
+<tr><th scope="row">All nine</th><td style="text-align:right">40,401.3</td><td>43,507.6</td></tr>
+<tr><th scope="row">Meta alone</th><td style="text-align:right">7,177.0</td><td>11,551.0</td></tr>
+<tr><th scope="row">Without Meta</th><td style="text-align:right">33,224.3</td><td>31,956.6</td></tr>
+</tbody></table>
 <p>To weight forecasts equally, I averaged their absolute percentage errors (MAPE). To weight dollars equally, I divided the sum of the absolute errors in US dollars by total reported sales (WAPE).</p>
-<p>I used the same 15 quarters per company for all six rules. The four-quarter rule multiplies the midpoint by the median of the last four ratios of actual sales to midpoint. The prior sales rule uses last quarter’s revenue.</p></details>
+<p>I used the same 15 quarters per company for all six rules. The four-quarter rule multiplies the midpoint by the median of the last four ratios of actual sales to midpoint. The prior sales rule uses last quarter’s revenue.</p>
+<p>I scored NVIDIA separately because it gave me the idea for the test. These historical comparisons leave the recorded forecasts and their scoring rules unchanged.</p></details>
 </div>
 <div class="worksheet">
 <div class="eyebrow">Absolute forecast error · Lower is better</div>
-<div class="choose" hidden><label>Equal weight for<select id="mode"><option value="0">Each forecast</option><option value="1">Each dollar</option></select></label><label>Company<select id="issuer"><option value="All">All nine</option><option value="AMD">AMD</option><option value="AMZN">Amazon</option><option value="NET">Cloudflare</option><option value="FIVE">Five Below</option><option value="INTC">Intel</option><option value="LULU">lululemon</option><option value="MRVL">Marvell</option><option value="META">Meta</option><option value="TSM">TSMC</option></select></label></div>
+<div class="choose" hidden><label>Equal weight for<select id="mode"><option value="0">Each forecast</option><option value="1">Each dollar</option></select></label>
+<label>Companies<select id="issuer">
+<option value="All">All nine</option>
+<optgroup label="One company">
+<option value="AMD">AMD</option><option value="AMZN">Amazon</option><option value="NET">Cloudflare</option>
+<option value="FIVE">Five Below</option><option value="INTC">Intel</option><option value="LULU">lululemon</option>
+<option value="MRVL">Marvell</option><option value="META">Meta</option><option value="TSM">TSMC</option>
+</optgroup>
+<optgroup label="Leave one out">
+<option value="ex-AMD">Without AMD</option><option value="ex-AMZN">Without Amazon</option><option value="ex-NET">Without Cloudflare</option>
+<option value="ex-FIVE">Without Five Below</option><option value="ex-INTC">Without Intel</option><option value="ex-LULU">Without lululemon</option>
+<option value="ex-MRVL">Without Marvell</option><option value="ex-META">Without Meta</option><option value="ex-TSM">Without TSMC</option>
+</optgroup>
+</select></label></div>
 <div aria-live="polite" aria-atomic="true"><dl class="bars"><div><dt>Midpoint</dt><dd>2.81%</dd><i aria-hidden="true" style="width:23.930%"></i></div><div><dt>Four prior quarters</dt><dd>1.68%</dd><i aria-hidden="true" style="width:14.326%"></i></div><div><dt>Midpoint + 2%</dt><dd>1.71%</dd><i aria-hidden="true" style="width:14.617%"></i></div><div class="lowest"><dt>Last quarter’s ratio</dt><dd>1.64%</dd><i aria-hidden="true" style="width:13.956%"></i></div><div><dt>Top of range</dt><dd>2.19%</dd><i aria-hidden="true" style="width:18.658%"></i></div><div><dt>Prior sales</dt><dd>11.72%</dd><i aria-hidden="true" style="width:100.000%"></i></div></dl>
-<p id="note">135 forecasts. Last quarter’s ratio had the lowest average percentage error. Each forecast counts equally.</p></div>
+<p id="note">135 forecasts. Last quarter’s ratio had the lowest mean absolute percentage error.</p></div>
 </div>
 </section>
 <div class="entries">
@@ -54,16 +77,16 @@
 <h2>Would the extra $55 per carload last?</h2>
 <p>CN earned $159 million more in freight revenue in 2024 despite handling 46,000 fewer carloads. If each commodity’s ton-miles per carload moved halfway back to 2023 levels, with other inputs fixed, revenue would fall $168.6 million. That would erase the entire gain.</p>
 <div class="links"><a href="../freight/#plan">Change the assumption</a><a href="../freight/Freight.dax.txt">DAX query</a><a href="../freight/CN.pdf">Brief</a></div></article>
-<article><div class="eyebrow">Budget variance · Power Query</div>
-<h2>Where did Toronto spend more than forecast?</h2>
-<p>Transportation Services spent $160.6 million more than its 2025 forecast. The other 37 programs together came in $2.6 million below. I followed two bridge rehabilitation lines. One came in $52.2 million over forecast and the other $12.7 million under.</p>
-<div class="links"><a href="../toronto/#programs">Compare programs</a><a href="../toronto/#bridges">Bridge projects</a><a href="../toronto/PowerQuery.txt">Power Query</a></div></article>
+<article><div class="eyebrow">Budget variance · Power Query and DAX</div>
+<h2>What did a $2.6 million difference hide?</h2>
+<p>Transportation Services spent $160.6 million more than forecast. The other 37 programs came in $2.6 million below. Their individual differences totalled $325.6 million in absolute terms. Five programs accounted for 59.8% of that amount.</p>
+<div class="links"><a href="../variance/">Choose a review list</a><a href="../variance/Review.dax.txt">DAX measures</a><a href="../toronto/PowerQuery.txt">Power Query</a></div></article>
 </div>
 <div class="also"><nav class="paths" aria-label="Selected work by field"><a href="../accounting/">Accounting</a><a href="../systems/">Business systems</a></nav>
 <a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/selections.py">Reproduce the figures in Python</a>
 <a href="../#methods">Sources and scope</a></div>
 </main>
-<script type="application/json" id="figures">{"All":[[2.805226,1.679457,1.713582,1.636,2.187213,11.722841],[2.590818,1.169428,1.0837,1.294973,1.006328,10.568686]],"AMD":[[2.880293,1.277374,1.450362,0.971463,2.476955,8.042771],[3.187622,1.501769,1.620022,1.030708,2.172994,8.56853]],"AMZN":[[2.206097,0.812885,0.717158,1.01978,0.712679,11.087478],[2.177515,0.776133,0.694623,1.011448,0.703534,11.047775]],"FIVE":[[3.96223,2.145762,3.370425,2.413863,3.640729,22.941323],[4.311229,2.124743,3.499937,2.260215,3.893925,23.948481]],"INTC":[[4.606661,4.4528,3.297716,3.68654,2.720035,7.806775],[4.619186,4.426142,3.292636,3.736489,2.750969,7.688469]],"LULU":[[2.085171,1.704189,1.386499,1.982163,1.661824,20.556244],[2.119259,1.691414,1.34332,1.912214,1.678167,21.256668]],"META":[[3.649183,1.510219,1.725824,1.627934,1.019838,9.809634],[3.618203,1.409397,1.693499,1.575425,1.052224,9.69008]],"MRVL":[[1.168627,0.671511,1.134276,0.906913,3.772942,8.777784],[1.068681,0.635086,1.177025,0.89223,3.877885,8.860085]],"NET":[[2.482941,0.980289,1.164103,0.793869,2.393302,6.720843],[2.878774,1.042192,1.367654,0.85878,2.789151,7.001771]],"TSM":[[2.205829,1.560085,1.175878,1.321472,1.286617,9.762715],[2.29351,1.401227,1.057288,1.353827,1.17147,9.759775]]}</script>
+<script type="application/json" id="figures">{"All":[[2.805226,1.679457,1.713582,1.636,2.187213,11.722841],[2.590818,1.169428,1.0837,1.294973,1.006328,10.568686]],"AMD":[[2.880293,1.277374,1.450362,0.971463,2.476955,8.042771],[3.187622,1.501769,1.620022,1.030708,2.172994,8.56853]],"AMZN":[[2.206097,0.812885,0.717158,1.01978,0.712679,11.087478],[2.177515,0.776133,0.694623,1.011448,0.703534,11.047775]],"FIVE":[[3.96223,2.145762,3.370425,2.413863,3.640729,22.941323],[4.311229,2.124743,3.499937,2.260215,3.893925,23.948481]],"INTC":[[4.606661,4.4528,3.297716,3.68654,2.720035,7.806775],[4.619186,4.426142,3.292636,3.736489,2.750969,7.688469]],"LULU":[[2.085171,1.704189,1.386499,1.982163,1.661824,20.556244],[2.119259,1.691414,1.34332,1.912214,1.678167,21.256668]],"META":[[3.649183,1.510219,1.725824,1.627934,1.019838,9.809634],[3.618203,1.409397,1.693499,1.575425,1.052224,9.69008]],"MRVL":[[1.168627,0.671511,1.134276,0.906913,3.772942,8.777784],[1.068681,0.635086,1.177025,0.89223,3.877885,8.860085]],"NET":[[2.482941,0.980289,1.164103,0.793869,2.393302,6.720843],[2.878774,1.042192,1.367654,0.85878,2.789151,7.001771]],"TSM":[[2.205829,1.560085,1.175878,1.321472,1.286617,9.762715],[2.29351,1.401227,1.057288,1.353827,1.17147,9.759775]],"ex-AMD":[[2.795842,1.729717,1.746485,1.719067,2.150996,12.182849],[2.572704,1.159341,1.06742,1.302994,0.970916,10.629397]],"ex-AMZN":[[2.880117,1.787779,1.838135,1.713027,2.37153,11.802261],[3.282984,1.828087,1.735292,1.769796,1.513421,9.766348]],"ex-FIVE":[[2.6606,1.621169,1.506477,1.538767,2.005524,10.32053],[2.583914,1.165594,1.074002,1.291099,0.994738,10.514986]],"ex-INTC":[[2.580046,1.332789,1.515566,1.379682,2.120611,12.212349],[2.480887,0.992924,0.963982,1.16265,0.911773,10.724785]],"ex-LULU":[[2.895233,1.676366,1.754468,1.592729,2.252887,10.618665],[2.595389,1.164369,1.081183,1.28899,0.999816,10.465089]],"ex-META":[[2.699731,1.700612,1.712052,1.637008,2.333135,11.961991],[2.380548,1.120315,0.958895,1.237574,0.996934,10.748506]],"ex-MRVL":[[3.009801,1.80545,1.785996,1.727135,1.988997,12.090973],[2.601425,1.173152,1.083049,1.297779,0.986318,10.580592]],"ex-NET":[[2.845511,1.766853,1.782267,1.741266,2.161452,12.34809],[2.590297,1.169659,1.083186,1.295762,1.003101,10.575141]],"ex-TSM":[[2.88015,1.694379,1.780795,1.675316,2.299788,11.967856],[2.624141,1.143449,1.08666,1.288376,0.987819,10.659348]]}</script>
 <script>
 {
 const data=JSON.parse(document.getElementById('figures').textContent);
@@ -80,8 +103,17 @@ function refresh(){
     node.parentElement.classList.toggle('lowest', i===best);
     node.nextElementSibling.style.width=(100*results[i]/Math.max(...results))+'%';
   });
-  const metric=mode.value==='0'?'average percentage error. Each forecast counts equally.':'dollar error as a share of total sales. Larger quarters carry more weight.';
-  note.textContent=(issuer==='All'?135:15)+' forecasts. '+amounts[best].previousElementSibling.textContent+' had the lowest '+metric;
+  const omitted=issuer.startsWith('ex-');
+  const count=issuer==='All'?135:omitted?120:15;
+  const metric=mode.value==='0'?'mean absolute percentage error':'total absolute error as a share of sales';
+  const first=amounts[best].previousElementSibling.textContent;
+  let result=count+' forecasts. '+first+' had the lowest '+metric+'.';
+  if(omitted){
+    const full=data.All[mode.value];
+    const prior=full.indexOf(Math.min(...full));
+    result+=prior===best?' The same rule led across all nine.':' '+amounts[prior].previousElementSibling.textContent+' led across all nine.';
+  }
+  note.textContent=result;
 }
 document.getElementById('issuer').addEventListener('change',refresh);
 mode.addEventListener('change',refresh);

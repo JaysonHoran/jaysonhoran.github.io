@@ -1,0 +1,57 @@
+// Toronto capital spending | Jayson M.S. Horan
+// Load toronto/PowerQuery.txt as Capital, then run the entire query.
+// All amounts are CAD. This query returns the top N for each of three rules,
+// from one program up to the full population. Do not add cumulative rows.
+DEFINE
+    MEASURE 'Capital'[Above CAD] =
+        SUMX ( 'Capital', MAX ( 0, 'Capital'[Actual] - 'Capital'[Forecast] ) )
+    MEASURE 'Capital'[Below CAD] =
+        SUMX ( 'Capital', MAX ( 0, 'Capital'[Forecast] - 'Capital'[Actual] ) )
+    MEASURE 'Capital'[Net CAD] = [Above CAD] - [Below CAD]
+    MEASURE 'Capital'[Gross CAD] = [Above CAD] + [Below CAD]
+    MEASURE 'Capital'[Unspent movement CAD] =
+        SUM ( 'Capital'[Final unspent] ) - SUM ( 'Capital'[Expected unspent] )
+    MEASURE 'Capital'[Reconciliation CAD] =
+        [Net CAD] - SUM ( 'Capital'[Budget change] ) + [Unspent movement CAD]
+
+EVALUATE
+VAR Scopes =
+    DATATABLE ( "Scope", STRING, { { "All" }, { "Other" } } )
+RETURN
+    GENERATE (
+        Scopes,
+        VAR IncludeTransport = [Scope] = "All"
+        VAR Eligible =
+            FILTER ( 'Capital', IncludeTransport || 'Capital'[Program] <> "Transportation Services" )
+        VAR GrossTotal = CALCULATE ( [Gross CAD], Eligible )
+        RETURN
+            GENERATE (
+                // One distinct program per row gives one capacity per row.
+                SELECTCOLUMNS (
+                    Eligible, "Reviews",
+                    RANKX ( Eligible, 'Capital'[Program], 'Capital'[Program], ASC, DENSE )
+                ),
+                VAR N = [Reviews]
+                VAR ByGap =
+                    TOPN ( N, Eligible, ABS ( 'Capital'[Actual less forecast] ), DESC, 'Capital'[Program], ASC )
+                VAR ByBudget =
+                    TOPN ( N, Eligible, 'Capital'[September budget], DESC, 'Capital'[Program], ASC )
+                VAR ByUnspent =
+                    TOPN ( N, Eligible, ABS ( 'Capital'[Change in unspent] ), DESC, 'Capital'[Program], ASC )
+                RETURN
+                    ROW (
+                        "Above", CALCULATE ( [Above CAD], Eligible ),
+                        "Below", CALCULATE ( [Below CAD], Eligible ),
+                        "Net", CALCULATE ( [Net CAD], Eligible ),
+                        "Gross", GrossTotal,
+                        "By gap", CALCULATE ( [Gross CAD], ByGap ),
+                        "By budget", CALCULATE ( [Gross CAD], ByBudget ),
+                        "By unspent", CALCULATE ( [Gross CAD], ByUnspent ),
+                        "Gap list net", CALCULATE ( [Net CAD], ByGap ),
+                        "Budget list net", CALCULATE ( [Net CAD], ByBudget ),
+                        "Unspent list net", CALCULATE ( [Net CAD], ByUnspent ),
+                        "Control", SUMX ( Eligible, ABS ( [Reconciliation CAD] ) )
+                    )
+            )
+    )
+ORDER BY [Scope], [Reviews]

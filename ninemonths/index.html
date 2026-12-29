@@ -64,6 +64,8 @@ html{scroll-padding-top:14px}.grid:has(aside[hidden]){display:block;max-width:92
 <button id="reset">Reset</button></div>
 <div class="grid"><aside id="picker" hidden><div class="total line"><b id="count" aria-live="polite"></b><button class="inline" id="csv">Save selection ↓</button></div><div id="list"></div><div class="small" id="bench"></div></aside>
 <article id="detail">
+<!-- Only reuse restored amounts for the same public filing. -->
+<input id="caseKey" hidden aria-label="Selected filing">
 <div class="line"><span class="eyebrow" id="stamp"></span><span class="pill" id="signal"></span></div>
 <h2 id="name"></h2><p class="hint small" id="asof"></p>
 <p class="condition" id="briefcase"></p><div class="numbers" id="fig"></div>
@@ -119,6 +121,7 @@ function choose(i,scroll=true){
  if(!rows.length)return;
  let last=$('list').querySelector('.sel');if(last){last.classList.remove('sel');last.removeAttribute('aria-current')}
  idx=i;r=rows[idx];shown=false;
+ $('caseKey').value=r.now9_id;
  const b=$('list').children[i];b.classList.add('sel');b.setAttribute('aria-current','true');
  if(scroll)$('list').scrollTop=b.offsetTop-$('list').firstChild.offsetTop-70;
  set('name',r.name);set('stamp',r.ticker+'   /   Nine months to '+r.now9_b);
@@ -192,4 +195,22 @@ $('csv').onclick=()=>{
  let a=document.createElement('a');a.download='Nine-month selection.csv';a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };
 apply(true);panel(false);
+// The browser may restore fields without restoring the selected case button.
+$('caseKey').value='';
+window.addEventListener('pageshow', () => {
+ const filing=$('caseKey').value;
+ const amounts=['op','cap','adj'].map(key=>$(key).value);
+ const filtered=!!($('query').value||$('year').value||$('group').value||$('scope').value!=='scored');
+ if(filtered){apply();panel(true)}
+ if(!r)return;
+ const saved=rows.findIndex(x=>x.now9_id===filing);
+ if(saved>=0){
+  if(saved!==idx)choose(saved);
+  ['op','cap','adj'].forEach((key,i)=>$(key).value=amounts[i]);
+  scenario();
+ }else{
+  repeat();
+ }
+ $('caseKey').value=r.now9_id;
+}, {once:true});
 </script><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></html>

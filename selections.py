@@ -79,12 +79,32 @@ def planning():
         assert len(cases) == 15
         sample["All"].extend(cases)
     assert sum(e[1] < e[0] for _, e in sample["All"]) == 104
+    # Hold the rules fixed and remove one company's entire history at a time.
+    for omitted in sorted(companies):
+        remaining = sample["ex-" + omitted] = []
+        for symbol in sorted(companies):
+            if symbol != omitted:
+                remaining.extend(sample[symbol])
+        assert len(remaining) == 120
+
     scores = {}
+    totals = {}
     for key, observations in sample.items():
         total = sum(a for a, _ in observations)
         mape = [mean(e[j] / a for a, e in observations) for j in range(6)]
-        wape = [sum(e[j] for _, e in observations) / total for j in range(6)]
+        errors = totals[key] = [sum(e[j] for _, e in observations) for j in range(6)]
+        wape = [error / total for error in errors]
         scores[key] = [[round(100 * n, 6) for n in line] for line in (mape, wape)]
+
+    # Check the comparison in US$ millions before rounding any percentages.
+    for key, high, bump in (("All", 40401.338, 43507.610), ("META", 7177, 11551),
+                            ("ex-META", 33224.338, 31956.610)):
+        assert isclose(totals[key][4], high, abs_tol=1e-6)
+        assert isclose(totals[key][2], bump, abs_tol=1e-6)
+    assert sum(totals[s][2] < totals[s][4] for s in companies) == 7
+    for key in ["All", *("ex-" + s for s in companies)]:
+        winner = 2 if key == "ex-META" else 4
+        assert totals[key].index(min(totals[key])) == winner
     return scores
 
 

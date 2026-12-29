@@ -78,3 +78,5 @@ $("missing").addEventListener("click",()=>{
   $("delay").focus({preventScroll:true});$("delay").scrollIntoView({block:"center"});
 });
 update();
+// Back can restore form values without firing input or change.
+window.addEventListener('pageshow', update, {once:true});

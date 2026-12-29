@@ -82,3 +82,10 @@ $('download').onclick=()=>{
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='guidance-'+$('group').value+'-'+$('period').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };
 draw();$('next').value='FIVE';$('actual').value='2010';scenario();
+// Back can restore form values without firing input or change.
+window.addEventListener('pageshow', () => {
+ draw();
+ scenario();
+ // Ask the calendar and history views to use their own change handlers.
+ for(const id of ['period-cut','ticker']) $(id).dispatchEvent(new Event('change'));
+}, {once:true});

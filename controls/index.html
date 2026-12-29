@@ -98,4 +98,6 @@ function render(){const data=answers[when],issues=data.filter(d=>d.result!=='Mat
 get('tr').replaceChildren();for(const r of filter?issues:data)row('tr',[r.id,trade(r,'desk'),trade(r,'ledger'),(r.ledger_cents>r.desk_cents?'+':r.ledger_cents<r.desk_cents?'−':'')+cash(Math.abs(r.ledger_cents-r.desk_cents)),({State:'Cancellation',Party:'Counterparty',Delivery:'Delivery day',Units:'Units'})[r.result]||r.result],r.result!=='Matched');
 for(let k of ['early','late'])get(k).setAttribute('aria-pressed',String(when===k));get('filter').setAttribute('aria-pressed',String(filter));get('filter').textContent=filter?'Show all trades':'Only differences';historyFor(data)}
 for(const k of ['early','late'])get(k).onclick=()=>{when=k;render()};get('traceEarly').onclick=get('early').onclick;get('traceLate').onclick=get('late').onclick;get('filter').onclick=()=>{filter=!filter;render()};render();
+// Back can restore form values without firing input or change.
+window.addEventListener('pageshow', () => historyFor(answers[when]), {once:true});
 </script><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></html>

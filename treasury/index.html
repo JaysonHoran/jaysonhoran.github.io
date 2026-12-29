@@ -249,5 +249,11 @@ function reset(o,m,l){$('o').value=o;$('m').value=m;$('l').value=l;active=null;r
 $('late').onclick=()=>reset(+$('o').value,+$('m').value,5);$('reset').onclick=()=>{plan=null;reset(110,50,4)};$('squeeze').onclick=()=>reset(95,50,4);for(const k of ['o','m','l'])$(k).oninput=render;
 $('rules').querySelector('details').open=location.hash==='#rules';document.querySelector('a[href="#rules"]').onclick=()=>$('rules').querySelector('details').open=true;
 render();window.addEventListener('resize',()=>{if(current)plot({...current,best:current.all[plan]})})
+// Back can restore form values without firing input or change.
+window.addEventListener('pageshow', () => {
+  const selected = [...document.querySelectorAll('.offer input:checked')];
+  plan = selected.reduce((code, input) => code | Number(input.value), 0);
+  render();
+}, {once:true});
 
 </script><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>

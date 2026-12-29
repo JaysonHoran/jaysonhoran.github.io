@@ -656,4 +656,9 @@ $('clearRows').addEventListener('click',()=>{$('figures').value='';own();$('figu
 $('figures').addEventListener('input',own);
 $('ownRatio').addEventListener('input',own);
 own();
+// Back can restore form values without firing input or change.
+window.addEventListener('pageshow', () => {
+  render();
+  own();
+}, {once:true});
 </script></body></html>

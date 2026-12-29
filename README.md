@@ -8,14 +8,14 @@ I graduated from UBC Sauder in 2026 with a Bachelor of Commerce in Accounting an
 
 [Accounting and financial reporting](https://jaysonhoran.github.io/accounting/) · [Business systems and controls](https://jaysonhoran.github.io/systems/) · [Financial planning and analysis](https://jaysonhoran.github.io/planning/)
 
-Run `python -B selections.py` to reproduce the Orillia reconciliation, quantify the effect of joining Toronto programs by name and score six revenue estimates using both equal forecast weights and equal dollar weights.
+Run `python -B selections.py` to reproduce the Orillia reconciliation, quantify the effect of joining Toronto programs by name and score six revenue estimates with equal forecast weights and equal dollar weights, leaving each company out in turn.
 
 - **[Which 50 payments should we check?](https://jaysonhoran.github.io/shortlists/)** Two rules each pick 50 of 500 possible duplicates. A comparison of the 30 cases where they disagree shows how a rule can catch more duplicates worth less money. [Use the offline kit](shortlists/shortlists.zip) or [check the exact bounds](shortlists/Method.md).
 - **[A $7,200 invoice is on hold](https://jaysonhoran.github.io/close/)**. A corrected invoice moves $3,600 from accrued liabilities to payables only when it posts. Follow the [requirements](close/Requirements.pdf) through [twelve acceptance tests](close/Tests.csv), the [Excel model](close/Close.xlsx) and the [SQL query](close/Match.sql). [Run the checks](close/README.md).
-- **[Orillia’s $7 million adjustment](https://jaysonhoran.github.io/offsets/)**. A landfill liability explains why the city and the province show different amounts for the same year. The [SQL query](offsets/screen.sql) compares two checks on 2,565 pairs of municipal returns. [Reproduce the results](offsets/README.md) or read the [one-page reconciliation](offsets/Orillia.pdf).
+- **[Orillia’s $7 million adjustment](https://jaysonhoran.github.io/offsets/)**. The [Excel reconciliation](offsets/Orillia.xlsx) shows how a landfill liability explains why the city and the province show different amounts for the same year. The [SQL query](offsets/screen.sql) compares two checks on 2,565 pairs of municipal returns. [Reproduce the results](offsets/README.md) or read the [one-page reconciliation](offsets/Orillia.pdf).
 - **[Two ledgers agree on $60,000](https://jaysonhoran.github.io/controls/)**. Follow a late message on trade 106, then compare the [query](controls/Reconcile.sql) with its [test cases](controls/check.py). The [offline comparison tool](https://jaysonhoran.github.io/controls/compare/) includes two editable files of fictional trades.
 - **[CN’s freight revenue](https://jaysonhoran.github.io/freight/)**. Average revenue per carload rose while revenue per ton-mile fell. [Run the DAX query](freight/Freight.dax.txt), [see the four contributions](freight/bridge.csv) or [check all 24 calculation orders](freight/README.md).
-- **[Toronto’s 2025 capital spending](https://jaysonhoran.github.io/toronto/)**. I used [Power Query](toronto/PowerQuery.txt) to reconcile 38 programs across two reports. [Read the brief](toronto/Toronto.pdf), [inspect the result](toronto/comparison.csv) or [repeat the comparison](toronto/README.md).
+- **[Toronto’s 2025 capital spending](https://jaysonhoran.github.io/toronto/)**. I used [Power Query](toronto/PowerQuery.txt) to reconcile 38 programs across two reports. [Select a review list](https://jaysonhoran.github.io/variance/) and compare three ranking rules using [DAX](variance/Review.dax.txt). [Read the brief](toronto/Toronto.pdf), [inspect the result](toronto/comparison.csv) or [repeat the comparison](toronto/README.md).
 - **[When to trust the midpoint](https://jaysonhoran.github.io/forecast-cost/)**. Change the relative cost of overestimating revenue, compare six rules on 135 past forecasts and test two plans with your own figures. [Download the data and Python analysis](forecast-cost/forecast-cost.zip).
 - **[Quarterly revenue forecasts](https://jaysonhoran.github.io/forecasts/)**. Adjusting for the last four quarters beat the company midpoint in 104 of 135 historical comparisons. The [forecast record](https://jaysonhoran.github.io/record/) preserves the next ten predictions and the rules for scoring them.
 
@@ -49,7 +49,7 @@ Download the repository and open `index.html` in a browser. To check the archive
 python -B verify.py
 ```
 
-The checks compare the original forecast ZIP with the bundled files, recompute the thresholds and run eighteen scripts in temporary copies. They do not fetch fresh filings. Source documents, assumptions and exclusions are linked from the studies. Keep the original line endings when verifying the record.
+The checks compare the original forecast ZIP with the bundled files, recompute the thresholds and test the interactive reports, saved model results and source calculations. They do not fetch fresh filings. Source documents, assumptions and exclusions are linked from the studies. Keep the original line endings when verifying the record.
 
 Independent work by Jayson M.S. Horan. Third-party data and documents retain their original terms.
 

@@ -98,4 +98,11 @@ el('q').oninput=()=>choices(active?.[1],active?.[0]);el('mun').onchange=()=>pick
 document.querySelectorAll('[data-town]').forEach(b=>b.onclick=()=>go(byName.get(b.dataset.town),+b.dataset.year))
 el('next').onclick=()=>{const v=sub[(sub.indexOf(active)+1)%sub.length];go(v[1],v[0])}
 go(19028,2022)
+// Back can restore form values without firing input or change.
+window.addEventListener('pageshow', () => {
+  const jump = el('jump').value;
+  compare();
+  if (matches.some(r => String(r[1]) === jump)) el('jump').value = jump;
+  choices(+el('mun').value, +el('yr').value);
+}, {once:true});
 

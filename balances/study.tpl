@@ -124,5 +124,7 @@ $('csv').onclick=()=>{
  let a=document.createElement('a');a.download='Ontario-pairs.csv';a.href=URL.createObjectURL(new Blob([s+'\r\n'],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 filter('25005/2023')
+// Back can restore form values without firing input or change.
+window.addEventListener('pageshow', () => filter($('which').value), {once:true});
 </script><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>
 

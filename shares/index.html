@@ -104,4 +104,6 @@ $('toggle').onclick=()=>{skip=!skip;show()};$('date').onchange=()=>{skip=false;s
 $('ba').innerHTML=D.boeing.map(([y,i,t],k)=>'<tr><th>'+y+'</th><td>'+fmt(i)+'</td><td>'+fmt(t)+'</td><td>'+fmt(i-t)+'</td><td>'+(k?sign(i-t-D.boeing[k-1][1]+D.boeing[k-1][2]):'—')+'</td></tr>').join('');
 $('pairs').innerHTML=D.diffs.map(([s,y,a,b,f,g])=>'<tr class="'+(s==='CRM'?'active':'')+'"><th>'+s+'</th><td>'+y+'</td><td><a href="'+f+'">'+fmt(a)+'</a></td><td><a href="'+g+'">'+fmt(b)+'</a></td><td>'+(b/a).toFixed(6)+'</td></tr>').join('');
 choose('broadcom');
+// Back can restore form values without firing input or change.
+window.addEventListener('pageshow', show, {once:true});
 </script><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>

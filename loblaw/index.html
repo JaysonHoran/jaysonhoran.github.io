@@ -80,4 +80,6 @@ function render(){
 function set(r,p){el('sales').value=r;el('profit').value=p;render()}
 for(let i of ['sales','profit'])el(i).oninput=render
 el('reset').onclick=()=>set(1138,317);el('test').onclick=()=>set(1138,333);el('edge').onclick=()=>set(1138,332);render()
+// Back can restore form values without firing input or change.
+window.addEventListener('pageshow', render, {once:true});
 </script><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>
