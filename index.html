@@ -60,7 +60,9 @@
 <li><span>Power Query</span><a href="toronto/">Toronto’s capital budget</a><a href="toronto/PowerQuery.txt" aria-label="M query · Toronto’s capital budget">M query</a></li>
 <li><span>DAX</span><a href="freight/">CN’s freight revenue</a><a href="freight/Freight.dax.txt" aria-label="DAX query · CN’s freight revenue">DAX query</a></li>
 <li><span>Python</span><a href="treasury/">Schedule invoice payments</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py" aria-label="Python code · Schedule invoice payments">Python code</a></li>
+<li><span>Sampling</span><a href="shortlists/">Check 50 of 500 payments</a><a href="shortlists/shortlists.zip" download aria-label="Offline kit · Review lists">Offline kit</a></li>
 <li><span>SQL · Python</span><a href="forecasts/">Test sales forecasts</a><a href="record/" aria-label="Forecast record · Test sales forecasts">Forecast record</a></li>
+<li><span>Planning</span><a href="forecast-cost/">When to trust the midpoint</a><a href="forecast-cost/forecast-cost.zip" download aria-label="Study files · Forecast cost">Study files</a></li>
 </ul>
 </dialog>
 <script>
@@ -83,13 +85,19 @@
   }
 }
 </script>
-<section id="exercises"><div class="part"><h2>Controls and cash management</h2><p>Three interactive cases with fictional transactions in Canadian dollars.</p></div>
+<section id="exercises"><div class="part"><h2>Controls and cash management</h2><p>Four interactive cases with fictional transactions in Canadian dollars.</p></div>
 <div class="entries">
 <article id="closing">
 <div class="cat">Month-end close · Excel and SQL</div>
 <h3><a href="close/">Why accrue $3,600 on a $7,200 invoice?</a></h3>
 <p>A contractor billed for 60 visits. Only 30 were complete and still missing from payables. Correct the bill, post it and run the 12 acceptance tests.</p>
 <div class="links"><a href="close/">Test the invoice →</a><a href="close/Close.xlsx" download aria-label="Excel model · December close">Excel model</a><a href="close/Requirements.pdf">Requirements</a></div>
+</article>
+<article id="shortlists">
+<div class="cat">Duplicate payments · Sampling</div>
+<h3><a href="shortlists/">Which 50 payments should we check?</a></h3>
+<p>Of 500 flagged payments, only 30 can change the comparison between two lists. See how one late answer can reverse the result even after 29 checks.</p>
+<div class="links"><a href="shortlists/">Compare the lists →</a><a href="shortlists/shortlists.zip" download aria-label="Offline kit · Which 50 payments should we check?">Offline kit</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/shortlists/Method.md">Method and proof</a></div>
 </article>
 <article id="controls">
 <div class="cat">SQL · Trade reconciliation</div>
@@ -140,7 +148,7 @@
 <div class="cat">Forecasting · SQL and Python</div>
 <h3><a href="forecasts/">Testing company sales forecasts</a></h3>
 <p>I adjusted each company’s sales forecast using its previous four quarters of results. The adjusted figure beat the midpoint in 104 of 135 comparisons. I recorded ten new forecasts in advance.</p>
-<div class="links"><a href="forecasts/" aria-label="Read the study · Testing company sales forecasts">Read the study →</a><a href="forecasts/Analysis.pdf" aria-label="One-page PDF · Testing company sales forecasts">One-page PDF</a><a href="record/" aria-label="Forecast record · Testing company sales forecasts">Forecast record</a></div>
+<div class="links"><a href="forecasts/" aria-label="Read the study · Testing company sales forecasts">Read the study →</a><a href="forecasts/Analysis.pdf" aria-label="One-page PDF · Testing company sales forecasts">One-page PDF</a><a href="record/" aria-label="Forecast record · Testing company sales forecasts">Forecast record</a><a href="forecast-cost/">When to trust the midpoint</a></div>
 <details><summary>Look up a sales forecast</summary><div class="panel"><div class="row"><label class="kicker" for="pick">US$ millions</label><select id="pick" aria-label="Choose company"></select></div><div aria-live="polite" id="facts"></div>
 <a href="forecasts/#locked" id="filing" target="_blank" rel="noopener noreferrer">Company announcement ↗</a>
 <p class="micro">Recorded 24 December 2026. The test compares the adjusted estimate with the midpoint across nine companies, giving each equal weight. NVIDIA is scored separately.</p>

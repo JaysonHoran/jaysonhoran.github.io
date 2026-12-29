@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which 50 payments should we check? · Jayson M.S. Horan</title>
+<meta name="author" content="Jayson M.S. Horan">
+<meta name="description" content="Compare two lists of possible duplicate payments. See what 15 reviews can tell you about the other 15, and how one delayed answer can reverse a decision.">
+<link rel="canonical" href="https://jaysonhoran.github.io/shortlists/">
+<meta property="og:title" content="Which 50 payments should we check?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaysonhoran.github.io/shortlists/">
+<meta property="og:description" content="The new rule would catch seven more duplicates and miss $8,670 in value. Try the fictional review and check what the first 15 answers prove.">
+<meta property="og:image" content="https://jaysonhoran.github.io/shortlists/preview.png">
+<meta property="og:image:alt" content="Current and proposed lists of 50 payments with 35 in common and 15 unique to each.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../portfolio.css">
+<link rel="stylesheet" href="review.css">
+<script src="bounds.js" defer></script>
+<script src="example.js" defer></script>
+<script src="demo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the case</a>
+<header id="top"><a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
+<nav aria-label="Portfolio"><a href="../#exercises">Controls</a><a href="#math">How it works</a><a href="#files">Downloads</a></nav></header>
+<main id="main">
+<div class="opening">
+<div>
+<div class="eyebrow">Accounts payable &nbsp; / &nbsp; Fictional case &nbsp; / &nbsp; CAD</div>
+<h1>Which 50 payments should we check?</h1>
+<p>We have 500 possible duplicates and time to check 50. A new rule changes 15 names on the list. Can we tell if it’s better without checking all 500?</p>
+</div>
+<figure aria-labelledby="slots">
+<figcaption id="slots">Two ways to fill the same 50 spots</figcaption>
+<div class="rank"><span>Current</span><div><b>35 shared</b><i>15 only here</i></div></div>
+<div class="rank"><span>Proposed</span><div><b>35 shared</b><i>15 only here</i></div></div>
+<p>The 35 shared cases cancel in a comparison. So do the 435 on neither list. That leaves 30 to investigate.</p>
+</figure></div>
+<noscript><p>The proposed rule finds seven more duplicates worth $8,670 less in total. Turn on JavaScript to try the steps, or <a href="shortlists.zip">download the example and calculations</a>.</p></noscript>
+<section class="trial" aria-labelledby="replay">
+<div class="controls">
+<h2 id="replay">Spend the 50 reviews</h2>
+<p>Check the 35 shared payments. Use the 15 remaining spots on a mix from both lists.</p>
+<label for="step" class="level">Other cases opened <output id="seen" for="step">15 of 30</output></label>
+<input id="step" type="range" min="0" max="30" value="15" step="1">
+<div class="axis"><span>0</span><span>15 · At capacity</span><span>30</span></div>
+<div class="jumps" aria-label="Jump to a stage">
+<button data-t="10">First 10</button><button data-t="15" aria-pressed="true">At capacity</button><button data-t="30">All 30</button>
+</div>
+<label class="delay"><input type="checkbox" id="delay"> <span>Delay the answer on the $9,700 payment</span></label>
+<p id="effort">50 reviews used. The two lists still differ on 15 unanswered cases.</p>
+</div>
+<div class="result">
+<div class="eyebrow">Change if we switch &nbsp; / &nbsp; Proposed minus current</div>
+<div id="decision" aria-live="polite" aria-atomic="true">
+<h2 id="headline">The current list wins on value.</h2>
+<div id="counts" class="measure">
+<div class="values"><span>Duplicates</span><strong id="count">−3 to +12</strong></div>
+<div class="rail" aria-hidden="true"><i></i><b></b></div></div>
+<div id="money" class="measure">
+<div class="values"><span>Gross value</span><strong id="value">−$14,755 to −$2,365</strong></div>
+<div class="rail" aria-hidden="true"><i></i><b></b></div></div>
+<p id="readout">Even the best possible finish leaves the proposed list $2,365 behind. The number of duplicates could still go either way.</p>
+</div>
+<div class="legend"><span>← Current wins</span><span>0</span><span>Proposed wins →</span></div>
+</div>
+</section>
+<div class="after">
+<p><strong>How to read the bars.</strong> Each bar runs from the worst possible finish to the best. The tick in the middle is a tie. Every open payment can still be a duplicate or clear. Gross value counts the face amount of each duplicate once. Recovery can differ.</p>
+<details id="trail"><summary>Inspect the 30 payments and the arithmetic</summary>
+<div class="tablewrap" role="region" tabindex="0" aria-label="Payment outcomes">
+<table><thead><tr><th>Step</th><th>Case</th><th>Only on</th><th>Value</th><th>Finding</th></tr></thead>
+<tbody id="answers"></tbody></table>
+</div>
+<p id="calc"></p><p id="calc2"></p>
+</details></div>
+<section id="math" class="explain">
+<div><div class="eyebrow">What can we conclude early?</div>
+<h2>One answer can matter more than the other 29</h2>
+<p>Try <button class="textlink" id="missing">all 30 with the $9,700 answer missing</button>. The proposed rule wins on count, but it can lead by $1,030 or trail by $8,670 in face value. Resolving that last case decides which rule catches more money.</p>
+<p>Here’s how I’d use the comparison. Pick a goal before the review. If it’s dollar coverage, stop the trial once the best possible finish can’t beat the current rule. If it’s case count, check the count separately. An open case stays open.</p>
+</div>
+<div class="stat">
+<h3>What if we draw at random?</h3>
+<p>For a real batch, shuffle the 30 disagreements once before anyone checks the answers. That gives us a second way to narrow the range, even if results come back late.</p>
+<div class="estimate"><div>95% ranges <span id="checked">15 answers</span></div>
+<div>Duplicates <b id="tightcount">+2 to +12</b></div>
+<div>Gross value <b id="tightmoney">−$12,795 to −$2,365</b></div></div>
+<p class="small">I chose this example’s order to illustrate the tradeoff. These numbers show how the calculation works. The 95% guarantee requires a genuine one-time random draw. The bars above need no such assumption.</p>
+</div>
+</section>
+<details class="method"><summary>Why both 95% ranges hold together, even with a late answer</summary>
+<p>Give the proposed list a point for each duplicate unique to it. Give it another point each time a payment unique to the current list turns out to be clear. A tie means 15 points. A payment’s amount is its weight in the dollar calculation.</p>
+<p>For each possible final score, I count the review orders that stay inside a boundary at <em>every</em> step. I tighten that boundary until the next step would keep fewer than 95% of the orders. I then try both answers wherever a result is missing and keep the smallest and largest amounts still possible at each score.</p>
+<p>If the true order passes that test, its actual count and amount remain possible no matter which answers we have seen. That is one guarantee over the entire review of a fixed batch. It cannot tell us how the rule will perform next month. <a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/shortlists/Method.md">Equations, scope and proof</a>.</p>
+</details>
+<section id="files" class="download">
+<h2>Try another batch offline</h2>
+<p>Download the kit and open <strong>Review.html</strong> locally. It draws the review order, keeps delayed cases open and saves your work to a file. The example uses invented case codes and amounts. Use only approved, de-identified data.</p>
+<div class="links"><a class="btn" href="shortlists.zip" download>Download the kit (ZIP)</a><a href="cases.csv" download>500 example cases</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/tree/main/shortlists">Code and exact checks</a></div>
+</section>
+</main>
+<footer><a href="../">← Accounting and information systems</a><a href="../controls/">Next case · Two ledgers agree on $60,000 →</a></footer>
+</body></html>

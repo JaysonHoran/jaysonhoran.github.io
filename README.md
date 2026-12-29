@@ -6,6 +6,7 @@ I graduated from UBC Sauder with a double major in Accounting and Business Techn
 
 ## Selected work
 
+- **[Which 50 payments should we check?](https://jaysonhoran.github.io/shortlists/)** Two rules each pick 50 of 500 possible duplicates. A comparison of the 30 cases where they disagree shows how a rule can catch more duplicates worth less money. [Use the offline kit](shortlists/shortlists.zip) or [check the exact bounds](shortlists/Method.md).
 - **[A $7,200 invoice is on hold](https://jaysonhoran.github.io/close/)**. A corrected invoice moves $3,600 from accrued liabilities to payables only when it posts. Follow the [requirements](close/Requirements.pdf) through [twelve acceptance tests](close/Tests.csv), the [Excel model](close/Close.xlsx) and the [SQL query](close/Match.sql). [Run the checks](close/README.md).
 - **[Orillia’s $7 million adjustment](https://jaysonhoran.github.io/offsets/)**. A landfill liability explains why the city and the province show different amounts for the same year. The [SQL query](offsets/screen.sql) compares two checks on 2,565 pairs of municipal returns. [Reproduce the results](offsets/README.md) or read the [one-page reconciliation](offsets/Orillia.pdf).
 - **[Two ledgers agree on $60,000](https://jaysonhoran.github.io/controls/)**. Follow a late message on trade 106, then compare the [query](controls/Reconcile.sql) with its [test cases](controls/check.py). The [offline comparison tool](https://jaysonhoran.github.io/controls/compare/) includes two editable files of fictional trades.

@@ -1,0 +1,189 @@
+{
+  "format": "shortlists-1",
+  "currency": "CAD",
+  "total": 500,
+  "slots": 50,
+  "illustration": true,
+  "cases": [
+    {
+      "id": "P036",
+      "c": 63000,
+      "side": "current",
+      "label": 0
+    },
+    {
+      "id": "P053",
+      "c": 72000,
+      "side": "proposed",
+      "label": 1
+    },
+    {
+      "id": "P037",
+      "c": 46000,
+      "side": "current",
+      "label": 0
+    },
+    {
+      "id": "P051",
+      "c": 39000,
+      "side": "proposed",
+      "label": 1
+    },
+    {
+      "id": "P055",
+      "c": 109000,
+      "side": "proposed",
+      "label": 0
+    },
+    {
+      "id": "P052",
+      "c": 61000,
+      "side": "proposed",
+      "label": 1
+    },
+    {
+      "id": "P038",
+      "c": 22000,
+      "side": "current",
+      "label": 0
+    },
+    {
+      "id": "P039",
+      "c": 79000,
+      "side": "current",
+      "label": 0
+    },
+    {
+      "id": "P058",
+      "c": 80500,
+      "side": "proposed",
+      "label": 1
+    },
+    {
+      "id": "P041",
+      "c": 91500,
+      "side": "current",
+      "label": 0
+    },
+    {
+      "id": "P040",
+      "c": 970000,
+      "side": "current",
+      "label": 1
+    },
+    {
+      "id": "P054",
+      "c": 48000,
+      "side": "proposed",
+      "label": 1
+    },
+    {
+      "id": "P042",
+      "c": 39000,
+      "side": "current",
+      "label": 0
+    },
+    {
+      "id": "P061",
+      "c": 81500,
+      "side": "proposed",
+      "label": 0
+    },
+    {
+      "id": "P063",
+      "c": 73000,
+      "side": "proposed",
+      "label": 1
+    },
+    {
+      "id": "P043",
+      "c": 121500,
+      "side": "current",
+      "label": null
+    },
+    {
+      "id": "P057",
+      "c": 45000,
+      "side": "proposed",
+      "label": null
+    },
+    {
+      "id": "P060",
+      "c": 53000,
+      "side": "proposed",
+      "label": null
+    },
+    {
+      "id": "P044",
+      "c": 56000,
+      "side": "current",
+      "label": null
+    },
+    {
+      "id": "P045",
+      "c": 100500,
+      "side": "current",
+      "label": null
+    },
+    {
+      "id": "P056",
+      "c": 35000,
+      "side": "proposed",
+      "label": null
+    },
+    {
+      "id": "P046",
+      "c": 44000,
+      "side": "current",
+      "label": null
+    },
+    {
+      "id": "P047",
+      "c": 134000,
+      "side": "current",
+      "label": null
+    },
+    {
+      "id": "P064",
+      "c": 27500,
+      "side": "proposed",
+      "label": null
+    },
+    {
+      "id": "P048",
+      "c": 68000,
+      "side": "current",
+      "label": null
+    },
+    {
+      "id": "P049",
+      "c": 297000,
+      "side": "current",
+      "label": null
+    },
+    {
+      "id": "P059",
+      "c": 56000,
+      "side": "proposed",
+      "label": null
+    },
+    {
+      "id": "P062",
+      "c": 44500,
+      "side": "proposed",
+      "label": null
+    },
+    {
+      "id": "P050",
+      "c": 58000,
+      "side": "current",
+      "label": null
+    },
+    {
+      "id": "P065",
+      "c": 99000,
+      "side": "proposed",
+      "label": null
+    }
+  ]
+}
