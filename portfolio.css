@@ -16,6 +16,11 @@ header,footer,.part,.row{justify-content:space-between}
 header{padding:20px 0;border-bottom:1px solid var(--rule)}
 .brand{font-size:20px;letter-spacing:-.03em;text-decoration:none;color:var(--ink);font-weight:650;gap:12px}
 .brand img{width:37px;height:37px}
+.identity{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.profile{font-size:15px;font-weight:600;padding:7px 0;white-space:nowrap}
+@media(max-width:790px){.identity{width:100%;justify-content:space-between;column-gap:8px}}
+@media(max-width:400px){.profile{font-size:14px}.identity .brand{gap:8px}}
+@media print{.profile{display:none}}
 nav,footer,.links{font-size:15px}
 nav a,.links a{font-weight:600}
 nav a{padding:.35rem 0;text-decoration:none}
