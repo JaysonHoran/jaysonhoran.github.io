@@ -44,10 +44,11 @@ p+p{margin-top:13px}
 .feature h2{font-size:clamp(26px,2.55vw,34px);margin:9px 0 19px;text-wrap:pretty}
 .feature table{width:100%;border-collapse:collapse;font-size:16px}
 .feature th{text-align:left;font-weight:400}
-.feature td{text-align:right;font-weight:600}
+.feature td{text-align:right;font-weight:600;white-space:nowrap}
 .feature th,.feature td{border-top:1px solid #ffffff40;padding:7px 0}
 .feature tr:last-child>*{border-top:1px solid #ceead9;font-weight:650}
-.feature tr:nth-child(2) td{color:#ffce93}
+.ledger-links{display:flex;flex-wrap:wrap;gap:8px 19px}
+.ledger-links a:hover{color:white;text-decoration-thickness:2px}
 .feature p{margin:13px 0;font-size:16px}
 .feature a{color:#fff5d5;font-size:16px;font-weight:650}
 .part{border-top:2px solid var(--ink);padding:23px 0 19px;align-items:baseline}
@@ -176,7 +177,7 @@ html:has(#skills[open]){overflow:hidden}
   article,.feature,.part{break-inside:avoid}#freight .step{print-color-adjust:exact;-webkit-print-color-adjust:exact}.part{break-after:avoid}
   .intro{display:block;padding:15px 0}.entries{display:block}
   .feature{margin-top:15px;border:1px solid var(--rule);padding:16px;background:white;color:var(--ink)}
-  .feature .eyebrow,.feature a,.feature tr:nth-child(2) td{color:var(--ink)}
+  .feature .eyebrow,.feature a{color:var(--ink)}
   .feature th,.feature td{border-color:var(--rule)}
 }
 
@@ -224,6 +225,8 @@ main .distinction{font-size:15px;font-weight:600;color:var(--green);margin:8px 0
 .lowest i{background:#ffdbab}
 .selected .entries{border-top:2px solid var(--ink)}
 .selected article{border-top:0;padding-top:24px}
+.selected .ledger-case{grid-column:1/-1;border-bottom:1px solid var(--rule)}
+.ledger-case p{max-width:84ch}
 .selected article h2{font-size:clamp(26px,2.4vw,32px);margin:9px 0 13px}
 .selected .also{border-top:1px solid var(--rule);padding:17px 0 26px;display:flex;gap:10px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .also .paths{margin:0}
@@ -239,6 +242,7 @@ main .distinction{font-size:15px;font-weight:600;color:var(--green);margin:8px 0
  .selected .entries{grid-template-columns:1fr}
  .selected article{padding:22px 0 26px}
  .selected article+article{border-top:1px solid var(--rule)}
+ .selected .ledger-case{border-bottom:0}
  .selected p{max-width:none}
  .worksheet .bars>div{padding:5px 0}
 }
