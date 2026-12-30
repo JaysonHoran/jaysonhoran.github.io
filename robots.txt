@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /ninemonths/template.html
 Sitemap: https://jaysonhoran.github.io/sitemap.xml
+Sitemap: https://jaysonhoran.github.io/bc-capital-ledger/sitemap.xml
