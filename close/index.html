@@ -96,7 +96,19 @@
 <div><div class="eyebrow">Business requirements &nbsp; / &nbsp; User acceptance testing</div>
 <h2>Can a corrected invoice still need an accrual?</h2>
 <p>Yes. Compare T02 with T03. In both, the contractor corrects the bill to 30 visits. Only T03 posts it. Expenses stay at $8,400 while the liability moves from the accrual to payables.</p>
-<p>The tests cover the receipt cutoff, a repeated invoice number, quantity limits, one-cent price differences and posting. Select a test to load its inputs.</p>
+<p>Change one rule to see which tests catch the mistake. The simulation affects only the tests. Select a test in the table to load its inputs under the original policy.</p>
+<div class="live panel" id="experiment">
+<label for="simulation"><b>Rule to test</b></label>
+<select id="simulation">
+<option value="normal">Original policy</option>
+<option value="release">Release the accrual on match</option>
+<option value="receipt">Skip the receipt check</option>
+<option value="duplicate">Allow duplicate invoice IDs</option>
+<option value="tolerance">Allow a 1¢ price difference</option>
+</select>
+<p id="diagnosis" role="status">Run all 12 tests against the original policy or select a change to run them automatically.</p>
+<button id="results" hidden>Download test results (CSV)</button>
+</div>
 <div class="links"><a href="Requirements.pdf">Requirements (PDF)</a><a href="Match.sql" download>SQLite query ↓</a><a href="Tests.csv" download>Expected results (CSV) ↓</a></div>
 </div>
 <div class="live">
@@ -104,7 +116,7 @@
 <table class="suite"><caption class="sr">Expected status and December accrual. Run tests to compare with calculated results.</caption>
 <thead><tr><th scope="col">Test</th><th scope="col">Status</th><th scope="col">Accrual</th><th scope="col">Result</th></tr></thead>
 <tbody id="rows"></tbody></table>
-<p class="note" id="explain">Status and accrual are the expected results. Running the tests compares them with the model and checks the January match.</p>
+<p class="note" id="explain">Status and accrual show the expected results. The CSV compares them with the simulated entries, expense and January status. All amounts are in CAD.</p>
 </div>
 </section>
 <details id="rules"><summary>Policy, responsibilities and assumptions</summary>

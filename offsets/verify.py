@@ -158,6 +158,17 @@ def main():
     db = sqlite3.connect(":memory:")
     db.row_factory = sqlite3.Row
     result = rebuild(db, query)
+    # The smallest cutoff contains the union of all five review lists.
+    data = (HERE / "index.html").read_text(encoding="utf-8")
+    rows = json.JSONDecoder().raw_decode(data.split('id="review-data">', 1)[1])[0]
+    for g in result["screens"]:
+        t = g["threshold"]
+        expected = [dict(id=r["id"], name=r["name"], year=r["year"], prior=r["prior"],
+                         current=r["current"], reported=r["reported"], net=r["net"],
+                         lines=[r[k] for k in LINES]) for r in db.execute(query)
+                    if r["threshold"] == t and r["decision"] != "neither"]
+        actual = [r for r in rows if max(map(abs, [r["net"], *r["lines"]])) > t]
+        require(actual == expected, ("review list", t))
     boundaries(db, query)
     db.close()
     out = HERE / "results.json"

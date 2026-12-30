@@ -4,6 +4,8 @@ Jayson M.S. Horan · [Study](index.html) · [Source files](../balances/sources.c
 
 At a $5 million cutoff, the net test flags 56 pairs of Ontario municipal returns. The individual line test flags all 56 plus Orillia in 2024. Its opening balance was $7,008,235 above the previous close. An adjustment of −$7,008,235 brought it back to that close.
 
+[Review flagged pairs](https://jaysonhoran.github.io/offsets/#review) at any of the five cutoffs. The download lists disagreements first, then cases flagged by both checks. Each group is ordered by the larger of the absolute net difference and the largest absolute component. The CSV reports Canadian dollars. The [JSON summary](results.json) uses cents. A flag is a reason to inspect the statements and notes, not evidence of an error.
+
 ## Reconcile Orillia in Excel
 
 The [Orillia workpaper](Orillia.xlsx) compares three possible opening balances with the city’s reported increase. It also ties the restatement to note 24 and rebuilds the year’s change from the underlying activity. The blue figures are inputs. Source links appear beside the reconciliation.

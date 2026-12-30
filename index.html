@@ -30,7 +30,7 @@
 <div class="identity"><a class="brand" href="./"><img src="mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
 <a class="profile" href="https://www.linkedin.com/in/jayson-horan" rel="me noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
 <nav aria-label="Portfolio">
-<a href="#exercises">Controls</a><a href="#work">Companies</a><a href="#cities">Cities</a><a href="record/">Forecasts</a><a href="about/">About</a>
+<a href="#work">Companies</a><a href="#cities">Cities</a><a href="#exercises">Controls</a><a href="record/">Forecasts</a><a href="about/">About</a>
 </nav></header>
 <main id="main">
 <div class="intro">
@@ -40,7 +40,7 @@
 <p class="distinction">Dean’s List</p>
 <p>I use Excel, SQL and Python to reconcile financial statements, explain budget variances and find errors that slip through when <a href="controls/">the totals agree</a>.</p>
 <nav class="paths" aria-label="Selected work by field"><a href="accounting/">Accounting</a><a href="systems/">Business systems</a><a href="planning/">FP&amp;A</a></nav>
-<div class="links"><a class="btn" id="browse" href="#exercises">View work ↓</a><a href="Jayson-Horan-Selected-Work.pdf">One-page portfolio (PDF)</a></div>
+<div class="links"><a class="btn" id="browse" href="#work">View work ↓</a><a href="Jayson-Horan-Selected-Work.pdf">One-page portfolio (PDF)</a></div>
 </div>
 <aside class="feature" aria-labelledby="feature">
 <div class="eyebrow">Featured project &nbsp; / &nbsp; 2006–2026</div>
@@ -60,7 +60,7 @@
 <li><span>Excel · SQL</span><a href="https://jaysonhoran.github.io/bc-capital-ledger/#analysis">B.C. Capital Ledger</a><a href="BC-Capital-Reconciliation.xlsx" download aria-label="Model (.xlsx) · B.C. Capital Ledger">Model (.xlsx)</a></li>
 <li><span>Excel</span><a href="loblaw/">Loblaw’s retail margin</a><a href="loblaw/Loblaw.xlsx" download aria-label="Model (.xlsx) · Loblaw’s retail margin">Model (.xlsx)</a></li>
 <li><span>Excel</span><a href="offsets/">Orillia’s landfill liability</a><a href="offsets/Orillia.xlsx" download aria-label="Model (.xlsx) · Orillia’s landfill liability">Model (.xlsx)</a></li>
-<li><span><abbr title="User acceptance testing">UAT</abbr></span><a href="close/#tests">Test an invoice hold</a><a href="close/Requirements.pdf" aria-label="Requirements and acceptance tests · Invoice matching">Specification</a></li>
+<li><span><abbr title="User acceptance testing">UAT</abbr></span><a href="close/#tests">Test invoice controls</a><a href="close/Requirements.pdf" aria-label="Requirements and acceptance tests · Invoice matching">Specification</a></li>
 <li><span>SQL</span><a href="controls/">Reconcile two trade ledgers</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql" aria-label="SQL query · Reconcile two trade ledgers">SQL query</a></li>
 <li><span>Power Query</span><a href="toronto/">Toronto’s capital budget</a><a href="toronto/PowerQuery.txt" aria-label="M query · Toronto’s capital budget">M query</a></li>
 <li><span>Power BI · DAX</span><a href="variance/">Rank 38 capital programs</a><a href="variance/Review.dax.txt" aria-label="DAX measures · Rank 38 capital programs">DAX measures</a></li>
@@ -91,33 +91,6 @@
   }
 }
 </script>
-<section id="exercises"><div class="part"><h2>Controls and cash management</h2><p>Four interactive cases with fictional transactions in Canadian dollars.</p></div>
-<div class="entries">
-<article id="closing">
-<div class="cat">Month-end close · Excel and SQL</div>
-<h3><a href="close/">Why accrue $3,600 on a $7,200 invoice?</a></h3>
-<p>A contractor billed for 60 visits. Only 30 were complete and still missing from payables. Correct the bill, post it and run the 12 acceptance tests.</p>
-<div class="links"><a href="close/">Test the invoice →</a><a href="close/Close.xlsx" download aria-label="Excel model · December close">Excel model</a><a href="close/Requirements.pdf">Requirements</a></div>
-</article>
-<article id="shortlists">
-<div class="cat">Duplicate payments · Sampling</div>
-<h3><a href="shortlists/">Choosing which flagged payments to review</a></h3>
-<p>Of 500 flagged payments, only 30 can change the comparison between two lists. See how one late answer can reverse the result even after 29 checks.</p>
-<div class="links"><a href="shortlists/">Compare the lists →</a><a href="shortlists/shortlists.zip" download aria-label="Offline kit · Choosing which flagged payments to review">Offline kit</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/shortlists/Method.md">Method and proof</a></div>
-</article>
-<article id="controls">
-<div class="cat">SQL · Trade reconciliation</div>
-<h3><a href="controls/">Two ledgers agree on $60,000</a></h3>
-<p>Both books show eight active trades. Four differences cancel out and two more affect the terms. Move the cutoff ahead one minute to see which correction comes through.</p>
-<div class="links"><a href="controls/" aria-label="Reconcile the trades · Two ledgers agree on $60,000">Reconcile the trades →</a><a href="controls/Reconcile.sql" download aria-label="SQL query · Two ledgers agree on $60,000">SQL query</a><a href="controls/trades.pdf" aria-label="One-page PDF · Two ledgers agree on $60,000">One-page PDF</a><a href="controls/compare/" aria-label="Offline tool · Two ledgers agree on $60,000">Offline tool</a></div>
-</article>
-<article id="treasury">
-<div class="cat">Cash flow planning · Python</div>
-<h3><a href="treasury/">Which invoices should be paid early?</a></h3>
-<p>Ranking discounts by return saves $2,058. Changing two payment dates saves another $423 while keeping $50,000 in reserve. I tested all 4,096 schedules.</p>
-<div class="links"><a href="treasury/" aria-label="Try a payment schedule · Which invoices should be paid early?">Try a payment schedule →</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py" aria-label="Python check · Which invoices should be paid early?">Python check</a></div>
-</article>
-</div></section>
 <section id="work"><div class="part"><h2>Company reports</h2><p>Revenue, cash flow, sales forecasts and profit margins.</p></div>
 <article id="freight">
 <div><div class="cat">Revenue analysis · DAX</div>
@@ -184,6 +157,18 @@
 <tfoot><tr><th scope="row">Citywide</th><td>+$158.0 million</td></tr></tfoot></table>
 </article>
 <div class="entries">
+<article id="orillia">
+<div class="cat">Financial reporting · Excel and SQL</div>
+<h3><a href="offsets/">Orillia’s $7 million landfill liability</a></h3>
+<p>A $7 million opening difference and an equal adjustment cancel out. I checked 2,565 pairs of municipal returns for amounts a comparison of the totals alone would miss.</p>
+<div class="links"><a href="offsets/">Trace the adjustment →</a><a href="offsets/#review">Review flagged pairs</a><a href="offsets/Orillia.xlsx" download aria-label="Excel model · Orillia’s landfill liability">Excel model</a></div>
+</article>
+<article id="norfolk">
+<div class="cat">Financial reporting · Investment gains</div>
+<h3><a href="remeasurement/">Norfolk County’s $4.11 million gain</a></h3>
+<p>To reconcile the county’s 2022 return, I had to include an investment loss separately. Applying the same rule in 2023 would count a $4.11 million gain twice.</p>
+<div class="links"><a href="remeasurement/">Compare the returns →</a><a href="remeasurement/later.csv" download>Later returns (CSV)</a></div>
+</article>
 <article id="balances">
 <div class="cat">Reconciliation · Excel</div>
 <h3><a href="balances/">Hamilton’s revised opening balance</a></h3>
@@ -197,7 +182,33 @@
 <div class="links"><a href="ontario/" aria-label="Explore the returns · Vaughan’s $359 million surplus">Explore the returns →</a><a href="ontario/Surplus.pdf" aria-label="One-page PDF · Vaughan’s $359 million surplus">One-page PDF</a></div>
 </article>
 </div></section>
-<div class="links" style="margin:0 0 30px"><a href="offsets/">Orillia’s landfill liability →</a><a href="remeasurement/">Norfolk County’s investment gains and losses →</a></div>
+<section id="exercises"><div class="part"><h2>Controls and cash management</h2><p>Four interactive cases with fictional transactions in Canadian dollars.</p></div>
+<div class="entries">
+<article id="closing">
+<div class="cat">Month-end close · Excel and SQL</div>
+<h3><a href="close/">Why accrue $3,600 on a $7,200 invoice?</a></h3>
+<p>A contractor billed for 60 visits. Only 30 accepted visits remained after the first invoice. Correct the bill, then change one rule and see which of 12 acceptance tests catch the mistake.</p>
+<div class="links"><a href="close/">Test the invoice →</a><a href="close/Close.xlsx" download aria-label="Excel model · December close">Excel model</a><a href="close/#tests">Run the tests</a></div>
+</article>
+<article id="shortlists">
+<div class="cat">Duplicate payments · Sampling</div>
+<h3><a href="shortlists/">Choosing which flagged payments to review</a></h3>
+<p>Of 500 flagged payments, only 30 can change the comparison between two lists. See how one late answer can reverse the result even after 29 checks.</p>
+<div class="links"><a href="shortlists/">Compare the lists →</a><a href="shortlists/shortlists.zip" download aria-label="Offline kit · Choosing which flagged payments to review">Offline kit</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/shortlists/Method.md">Method and proof</a></div>
+</article>
+<article id="controls">
+<div class="cat">SQL · Trade reconciliation</div>
+<h3><a href="controls/">Two ledgers agree on $60,000</a></h3>
+<p>Both books show eight active trades. Four differences cancel out and two more affect the terms. Move the cutoff ahead one minute to see which correction comes through.</p>
+<div class="links"><a href="controls/" aria-label="Reconcile the trades · Two ledgers agree on $60,000">Reconcile the trades →</a><a href="controls/Reconcile.sql" download aria-label="SQL query · Two ledgers agree on $60,000">SQL query</a><a href="controls/trades.pdf" aria-label="One-page PDF · Two ledgers agree on $60,000">One-page PDF</a><a href="controls/compare/" aria-label="Offline tool · Two ledgers agree on $60,000">Offline tool</a></div>
+</article>
+<article id="treasury">
+<div class="cat">Cash flow planning · Python</div>
+<h3><a href="treasury/">Which invoices should be paid early?</a></h3>
+<p>Ranking discounts by return saves $2,058. Changing two payment dates saves another $423 while keeping $50,000 in reserve. I tested all 4,096 schedules.</p>
+<div class="links"><a href="treasury/" aria-label="Try a payment schedule · Which invoices should be paid early?">Try a payment schedule →</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py" aria-label="Python check · Which invoices should be paid early?">Python check</a></div>
+</article>
+</div></section>
 <details id="capital-study" style="border-top:1px solid var(--rule);padding:8px 0 18px;font-size:16px">
 <summary style="font-size:19px">B.C. Capital Ledger · Reconciling changes in project costs</summary>
 <div style="max-width:72ch">

@@ -1,15 +1,18 @@
 'use strict';
 // Amounts are integer cents. A match by itself consumes no receipts.
-function matchInvoice(accepted,billed,price,reused,request) {
+function matchInvoice(accepted,billed,price,reused,request,fault='normal') {
   const prior=40, rate=12000, ordered=100;
   const available=accepted-prior;
   const flags=[Number(reused),+(billed>ordered-prior),+(billed>available),+(price!==rate)];
+  if(fault==='duplicate')flags[0]=0;
+  if(fault==='receipt')flags[2]=0;
+  if(fault==='tolerance'&&Math.abs(price-rate)<=1)flags[3]=0;
   const held=flags.some(Boolean);
   const posted=!held && request ? billed : 0;
   const state=held?'Hold':posted?'Posted':'Matched';
   const january=posted?'Posted in December':flags[0]||flags[1]||flags[3]?'Hold':'Matched';
-  return {state,flags,available,invoice:billed*price,newAP:posted*rate,
-    accrual:(available-posted)*rate,expense:accepted*rate,january,posted};
+  return {state,flags,available,invoice:billed*price,newAP:posted*price,
+    accrual:Math.max(0,available-posted-(fault==='release'&&state==='Matched'?billed:0))*rate,expense:accepted*rate,january,posted};
 }
 {
   const el=id=>document.getElementById(id);
@@ -107,19 +110,59 @@ function matchInvoice(accepted,billed,price,reused,request) {
     th.scope='row';th.append(button);row.append(th);
     for(const v of [t[7],cash(t[8]*100),'—'])row.insertCell().textContent=v;
   });
-  el('run').onclick=()=>{
-    let passed=0;
-    cases.forEach((t,i)=>{
-      const r=matchInvoice(...t.slice(2,7));
-      const ok=r.state===t[7]&&r.accrual===t[8]*100&&r.january===t[9]&&480000+r.accrual+r.newAP===r.expense;
+  // Faults are injected only in the test runner. The invoice and journal
+  // above always follow the original purchasing policy.
+  const fault=el('simulation');
+  let evidence=[];
+  function runTests(){
+    const rows=[];
+    const failures=[];
+    const scenario=fault.options[fault.selectedIndex].text;
+    for(const [i,t] of cases.entries()){
+      const [id,name,a,b,p,d,q,state,accrual,jan]=t;
+      const r=matchInvoice(a,b,p,d,q,fault.value);
+      const expectedExpense=a*12000;
+      const expectedAP=expectedExpense-480000-accrual*100;
+      const gap=480000+r.newAP+r.accrual-r.expense;
+      const differences=[];
+      if(r.state!==state)differences.push('December status');
+      if(r.newAP!==expectedAP)differences.push('payables');
+      if(r.accrual!==accrual*100)differences.push('accrual');
+      if(r.expense!==expectedExpense)differences.push('expense');
+      if(r.january!==jan)differences.push('January status');
+      if(gap!==0)differences.push('liability balance');
+      const ok=!differences.length;
       const result=el('rows').rows[i].cells[3];
       result.textContent=ok?'Pass':'Fail';result.classList.toggle('failed',!ok);
-      if(ok)passed++;
-    });
-    put('verdict',passed+' of '+cases.length+' passed');
+      if(!ok)failures.push(id);
+      rows.push([scenario,id,name,a,b,(p/100).toFixed(2),d?'V-411':'V-812',q?'Yes':'No',
+        state,r.state,expectedAP/100,r.newAP/100,accrual,r.accrual/100,expectedExpense/100,r.expense/100,
+        jan,r.january,gap/100,differences.join(' / '),result.textContent]);
+    }
+    evidence=rows;
+    put('verdict',(cases.length-failures.length)+' of '+cases.length+' passed');
+    const why={
+      normal:'The December entries reconcile to accepted work. Each bill also has the expected January status.',
+      receipt:'Without the receipt check, the original bill posts all 60 visits. Only 30 more visits had been accepted. Payables rise by $3,600 too much.',
+      duplicate:'The repeated invoice passes in T08. T12 still fails the price and receipt checks, so the other controls mask this defect.',
+      release:'In T02, matching the bill releases $3,600 before it reaches payables. The recorded liabilities fall $3,600 short of the expense.',
+      tolerance:'A one-cent price difference slips through in either direction. T12 still has other reasons for a hold.'
+    };
+    put('diagnosis',(failures.length?'Failed tests: '+failures.join(', ')+'. ':'')+
+      (fault.value==='normal'&&failures.length?'Review the differences in the results file.':why[fault.value]));
+    el('results').hidden=false;
     put('run','Run again');
+  }
+  el('run').onclick=runTests;
+  fault.onchange=runTests;
+  el('results').onclick=()=>{
+    const header='Scenario,ID,Test,Accepted,Billed,Unit_CAD,Reference,Request_post,Expected_status,Actual_status,Expected_added_AP,Actual_added_AP,Expected_accrual,Actual_accrual,Expected_expense,Actual_expense,Expected_January,Actual_January,Liabilities_less_expense,Exceptions,Result';
+    const lines=evidence.map(row=>row.map(v=>typeof v==='string'?'"'+v.replaceAll('"','""')+'"':v).join(','));
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([[header,...lines].join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+    a.download='Invoice-tests-'+fault.value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   };
   apply(0);
   // Back can restore form values without firing input or change.
-  window.addEventListener('pageshow', update, {once:true});
+  window.addEventListener('pageshow',()=>{update();if(evidence.length||fault.value!=='normal')runTests()});
 }

@@ -34,6 +34,19 @@ python -B verify.py --all
 
 The first command compares the SQL results, CSV and web test cases with an independent calculation. It checks the saved workbook values and repeats the SQL with a split invoice, receipts on either side of the cutoff and a duplicate on another order. The second command tries all 73,200 valid input combinations in SQLite. The scripts do not launch Excel or a browser.
 
+## Which tests catch a change in policy?
+
+[Run the tests](https://jaysonhoran.github.io/close/#tests) and export expected and actual results. Each simulation changes one rule in the browser test runner. The interactive invoice, workbook and SQL retain the original policy. The simulated payable uses the billed price, and the accrual covers any remaining accepted visits at the contract rate. The expense benchmark stays fixed at accepted visits times $120.
+
+| Simulated change | Tests that should fail |
+| --- | --- |
+| Release the accrual on match | T02 |
+| Ignore the receipt cutoff | T01, T04, T10 |
+| Ignore duplicate invoice numbers | T08 |
+| Allow a one-cent difference | T06, T07 |
+
+T12 deliberately violates three rules. Turning off any one of them still leaves a hold. This is why the suite includes isolated failures as well as combined cases.
+
 ## What would stop a posting?
 
 - **Facilities** verifies signed receipts through December 31. Previously posted units consume both receipt and order quantities.
