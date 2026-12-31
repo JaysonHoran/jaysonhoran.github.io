@@ -268,3 +268,5 @@ main .distinction{font-size:15px;font-weight:600;color:var(--green);margin:8px 0
  .byfield .btn,.paths,.selected .also{display:none}
  .selected article{padding:10pt 0}
 }
+
+.selected .related{border-top:1px solid var(--rule);padding:16px 0;margin:0;font-size:16px;max-width:none}

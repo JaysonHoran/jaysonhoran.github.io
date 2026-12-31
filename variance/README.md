@@ -1,4 +1,4 @@
-# Which Toronto programs would I review first?
+# Toronto’s 2025 capital spending variances
 
 [Try the report](https://jaysonhoran.github.io/variance/) · [Power Query](../toronto/PowerQuery.txt) · [DAX](Review.dax.txt) · [Results](results.csv)
 
@@ -10,6 +10,12 @@ After setting aside Transportation Services, I’d ask about Toronto Public Libr
 | Corporate Real Estate Management | $260,221,637 | +$13,058,087 |
 
 The library’s budget rose by $27,634,326. Its unspent balance rose by $1,617,727 relative to the September estimate. I’d check the approval dates and the timing of work before drawing a conclusion about the forecast.
+
+## Set a coverage target
+
+[Choose a target](https://jaysonhoran.github.io/variance/#target) to find the first point at which each ranked list covers the requested share of the total absolute difference. Outside Transportation Services, 80% of $325,571,543 comes to $260,457,234.40. I use whole dollars, so the first qualifying total must reach $260,457,235. That takes 10 programs by absolute variance, 14 by September budget or 18 by absolute change in unspent funds.
+
+The [Excel workbook](../toronto/Toronto.xlsx) compares the first two rankings for these 37 programs. Change Review!C5 to see how the lists differ.
 
 ## Reproduce the comparison
 

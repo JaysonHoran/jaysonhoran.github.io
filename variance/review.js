@@ -25,15 +25,54 @@
   wide.addEventListener('change',spans);
   narrow.addEventListener('change',spans);
   let current = [];
+const target=el('target'), percent=el('percent');
+  function plans(group,gross,sorted){
+    const p=Number(percent.value);
+    const dollars=Math.ceil(p*gross/100);
+    el('required').textContent='Cover at least '+money(dollars)+' across the '+group.length+' programs. Choose a ranking to load the shortest list that meets the target in that order.';
+    for (const button of el('options').querySelectorAll('button')) {
+      const key=button.dataset.rule;
+      let covered=0,n=0;
+      for(const row of sorted(key)){
+        covered+=row.gap;
+        n++;
+        if(covered>=dollars)break;
+      }
+      button.dataset.size=String(n);
+      button.querySelector('b').textContent=n+(n===1?' review':' reviews');
+      button.setAttribute('aria-pressed',String(order.value===key && current.length===n));
+    }
+  }
+  target.hidden=false;
+  function applyTarget(){
+    update();
+    const chosen=el('options').querySelector('button[data-rule="'+order.value+'"]');
+    count.value=chosen.dataset.size;
+    update();
+  }
+  percent.addEventListener('change',applyTarget);
+  el('options').addEventListener('click',e=>{
+    const button=e.target.closest('button');
+    if(!button)return;
+    order.value=button.dataset.rule;
+    count.value=button.dataset.size;
+    update();
+  });
+  function reveal(){
+    if(location.hash==='#target'){target.open=true;applyTarget()}
+  }
+  window.addEventListener('hashchange',reveal);
   function update(){
     const isAll = scope.value==='All';
     const group = rows.filter(r=>isAll || r.name!=='Transportation Services');
     const n = Math.min(Number(count.value)||5,group.length);
     count.lastElementChild.disabled = !isAll;
     count.value=String(n);
-    const rank = k => [...group].sort((a,b)=>b[k]-a[k]||a.name.localeCompare(b.name,'en-CA')).slice(0,n);
+    const sorted = k => [...group].sort((a,b)=>b[k]-a[k]||a.name.localeCompare(b.name,'en-CA'));
+    const rank = k => sorted(k).slice(0,n);
     current = rank(order.value);
     const gross = sum(group,r=>r.gap);
+    plans(group,gross,sorted);
     const selected = sum(current,r=>r.gap);
     const pos = sum(group,r=>Math.max(r.d,0));
     const neg = sum(group,r=>Math.min(r.d,0));
@@ -81,9 +120,14 @@
     a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   });
-  [scope,order,count].forEach(node=>node.addEventListener('change',update));
-  el('reset').addEventListener('click',()=>{scope.value='Other';order.value='gap';count.value='5';update()});
+  for(const node of [scope,order])node.addEventListener('change',()=>{
+    if(target.open && el('options').querySelector('[aria-pressed=true]'))applyTarget();
+    else update();
+  });
+  count.addEventListener('change',update);
+  el('reset').addEventListener('click',()=>{scope.value='Other';order.value='gap';count.value='5';percent.value='80';target.open=false;update()});
   window.addEventListener('pageshow',update);
   update();
+  reveal();
   document.querySelectorAll('.pick,.actions').forEach(x=>x.hidden=false);
 })();

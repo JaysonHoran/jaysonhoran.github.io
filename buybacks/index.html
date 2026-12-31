@@ -80,11 +80,53 @@ h1{max-width:9.5em;line-height:1.02}
 #study-title{scroll-margin-top:1rem}
 #study-title:focus-visible{outline:3px solid #b85b24;outline-offset:4px}
 @media print{.study-skip{display:none}}
+.spanYears{display:grid;grid-template-columns:1fr 1.42fr;gap:5%;align-items:start}
+.spanYears p{margin-top:0;max-width:68ch}
+#six{padding-bottom:10px}
+#six summary{font-size:16px;color:var(--green)}
+#company .plot{margin-bottom:10px}
+#company .figures{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:3px 14px}
+#company .figures h3{font-size:23px;overflow-wrap:anywhere}
+#company .plot b{white-space:nowrap}
+@media screen and (max-width:940px){#company .plot{grid-template-columns:70px minmax(32px,1fr) auto;gap:10px 6px;font-size:12px}}
+@media print{#six #directory,.filters,#company .filters,#screen .filters{display:none}}
+.longview{display:grid;grid-template-columns:auto auto;align-items:baseline;background:#edf2ec;padding:12px 16px;gap:3px 8px;font-size:14px}
+.longview span:first-child,.longview strong{font-weight:600;font-size:17px}
+.longview b,.longview strong{text-align:right}
+.longview b{font-weight:400}
+#companyResult .table{max-height:none}
+#companyResult .table tr.end-firm td{border-bottom:2px solid #81958e}
+#companyResult .actions{margin-top:14px}
+#printHead,#printFoot{display:none}
+@media(max-width:800px){.spanYears{display:block}.longview{padding:10px 12px}#company .figures{display:block}.longview span:first-child,.longview strong{font-size:15px}}
+@media print{
+ .print-report nav,.print-report footer,.print-report main>section:not(#company),.print-report #company>.row,.print-report #company>.tag,.print-report #company .filters,.print-report .note,.print-report .actions,.print-report .figures span,.print-report #company .small a{display:none}
+ .print-report #printHead,.print-report #printFoot{display:block}
+ .print-report #printHead h2{font-size:20pt;margin:5pt 0 9pt}
+ .print-report #printHead,.print-report #printFoot,.print-report #company .small{font-size:9pt;line-height:1.25}
+ .print-report main{padding:0}
+ .print-report #company{padding:9pt 0;border:0}
+ .print-report .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20pt}
+ .print-report #company .figures h3{font-size:12pt}
+ .print-report .plot{font-size:9pt;margin:7pt 0;row-gap:4pt;grid-template-columns:55pt 1fr auto}
+ .print-report .plot i{height:7pt}
+ .print-report .longview{font-size:9pt;line-height:1.22;gap:2pt 7pt;border-block:1px solid #567;padding:5pt 0}
+ .print-report .longview span:first-child,.print-report .longview strong{font-size:10pt}
+ .print-report #companyResult .table{margin:8pt 0;overflow:visible}
+ .print-report #company .figures{display:block}
+ .print-report .plot b{white-space:nowrap}
+ .print-report #companyResult .table th,.print-report #companyResult .table td{position:static}
+ .print-report #companyResult .table th{color:#16332e}
+ .print-report .plot em,.print-report .plot i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .print-report #companyResult .table tr.end-firm td{border-bottom:1.2pt solid #7e918c}
+ .print-report th,.print-report td{font-size:8.5pt;padding:4pt 2pt;position:static;line-height:1.25}
+ .print-report #printFoot{margin-top:8pt;padding-top:7pt;border-top:1px solid #345}
+}
 </style></head>
 <body>
 <a class="study-skip" href="#study-title">Skip to main content</a>
 
-<nav><b><span class="mark">JH</span><a href="../" style="color:inherit;font:inherit;text-decoration:none">← Portfolio · Jayson M.S. Horan</a></b><div><a href="#cases">Examples</a><a href="#company">Companies</a><a href="#screen">Data</a><a href="#methods">Methods</a></div></nav>
+<nav><b><span class="mark">JH</span><a href="../" style="color:inherit;font:inherit;text-decoration:none">← Portfolio · Jayson M.S. Horan</a></b><div><a href="#cases">Examples</a><a href="#six">Six years</a><a href="#company">Companies</a><a href="#screen">Data</a><a href="#methods">Methods</a></div></nav>
 <main>
 <section class="hero">
 <div><span class="tag">Cash flow &nbsp; / &nbsp; December 2026</span>
@@ -108,25 +150,45 @@ h1{max-width:9.5em;line-height:1.02}
 <div class="row"><span class="small">USD billions. Subtract asset purchases first to isolate the effect of buybacks. This cannot tell us how the company financed either payment.</span><button id="chooseCompany">See company history ↓</button></div>
 </section>
 
-<section class="rule nutshell"><h2>Buybacks turned a surplus into a shortfall in 95 reports</h2><p>Of 537 filings from 107 companies with positive buybacks and comparable cash figures, <strong>115</strong> filings (across 64 companies) showed a shortfall. In <strong>95</strong>, the cash from operations covered asset purchases and the buyback took the balance below zero. The other <strong>20</strong> already had a gap.</p><p>Those 20 initial gaps totalled $72.1 billion, or 29.6% of the combined $243.2 billion final shortfall. A ranking by the final balance alone can give the wrong impression of what drove it.</p></section>
-<section class="rule" id="company"><span class="tag">02 &nbsp; / &nbsp; 116 companies &nbsp; · &nbsp; 688 annual filings</span>
+<section class="rule nutshell"><h2>Buybacks turned a surplus into a shortfall in 95 reports</h2><p>Of 537 filings from 107 companies with positive buybacks and comparable cash figures, <strong>115</strong> filings showed a shortfall. In <strong>95</strong>, the cash from operations covered asset purchases and the buyback took the balance below zero. The other <strong>20</strong> already had a gap.</p><p>Those 20 initial gaps totalled $72.1 billion, or 29.6% of the combined $243.2 billion final shortfall. A ranking by the final balance alone can give the wrong impression of what drove it.</p></section>
+<section class="rule" id="six">
+<span class="tag">02 &nbsp; / &nbsp; Six consecutive fiscal years</span>
+<div class="spanYears"><h2>Did the shortfall persist?</h2>
+<div><p>I found 64 companies with comparable figures and buybacks in all six years. <b>35</b> spent more on assets and buybacks than operations brought in at least once. Add up all six years and only <b>four</b> still fell short.</p>
+<p>Meta’s two shortfalls totalled $14.333 billion. Surpluses in the other four years left it $70.908 billion ahead overall. Oracle finished $25.402 billion short.</p></div></div>
+<details id="directory">
+<summary>Compare all 64 companies</summary>
+<p>Oracle, eBay, AutoZone and O’Reilly Automotive had six-year shortfalls. I got the same four when I limited the comparison to the 52 companies that used the primary accounting fields throughout.</p>
+<div class="filters">
+<label>Accounting fields<select id="basis"><option value="">All eligible fields</option><option value="primary">Primary fields only</option></select></label>
+<label>Show companies<select id="balance"><option value="">All companies</option><option value="annual">Short in at least one year</option><option value="net">Short over six years</option></select></label>
+<button id="periodCSV">Download results (CSV)</button></div>
+<div class="small" id="summary" role="status"></div>
+<div id="periodTable"></div>
+<p class="small">Fiscal dates vary by company. Each net amount is the sum of six years of operating cash less asset purchases and buybacks, in nominal dollars. The annual shortfall ranking above counts each gap separately. Here I offset gaps against surpluses at the same company.</p>
+<div class="buttons"><a href="periods.sql" download>SQL query</a><a href="periods.py" download>Python check</a><a href="#definitions">Accounting fields</a></div>
+</details>
+</section>
+<section class="rule" id="company"><span class="tag">03 &nbsp; / &nbsp; 116 companies &nbsp; · &nbsp; 688 annual filings</span>
 <div class="row"><h2 id="name">Company history</h2><div class="buttons"><button data-pick="META">Meta</button><button data-pick="TMUS">T-Mobile</button><button data-pick="MSFT">Microsoft</button><button data-pick="ORCL">Oracle</button></div></div>
 <div class="filters"><label>Find a name or ticker<input type="search" id="find" spellcheck="false" placeholder="e.g. Apple" autocomplete="off"></label><label class="picker">Company<select id="firm"></select></label><label>Compare with<select id="compare"></select></label></div>
+<div id="printHead">Jayson M.S. Horan &nbsp; / &nbsp; Financial analysis<h2>Operating cash, asset purchases and share buybacks</h2></div>
 <div id="companyResult" aria-live="polite"></div>
+<div id="printFoot">Source: Original SEC Form 10-K filings through December 19, 2026. Follow each 10-K link for the figures. A dash indicates missing data. The shortfall count requires comparable figures and positive buybacks. Six-year totals offset shortfalls against surpluses within each company. Fiscal periods vary. This calculation excludes financing, dividends and acquisitions.<br><a href="https://jaysonhoran.github.io/buybacks/">jaysonhoran.github.io/buybacks/</a></div>
 </section>
-<section class="rule" id="screen"><span class="tag">03 &nbsp; / &nbsp; Compare the sample</span><h2>Check the filings</h2>
+<section class="rule" id="screen"><span class="tag">04 &nbsp; / &nbsp; Compare the sample</span><h2>Check the filings</h2>
 <div class="filters"><label>Group<select id="peer"><option value="">All 11 groups</option></select></label><label>Reporting periods<select id="time"><option value="">All available years</option><option value="latest">Latest per company</option><option value="complete">Six eligible reports per company</option></select></label><label>Accounting concepts<select id="method"><option value="">Include fallback tags</option><option value="main">Primary tags only</option></select></label><label>Cash after purchases<select id="scope"><option value="">Any balance</option><option value="positive">Positive only</option></select></label><button id="reset">Reset</button></div>
 <div id="totals" aria-live="polite"></div>
 <div class="row"><label>Show rows<select id="show"><option value="above">All shortfalls</option><option value="cross">Positive balance turned negative</option><option value="prior">Already negative before buybacks</option><option value="within">Within the cash left</option><option value="eligible">All eligible buybacks</option><option value="absent">Missing or zero</option><option value="all">All filings</option></select></label>
 <label>Order<select id="sort"><option value="diff">Largest final shortfall</option><option value="added">Largest increase in shortfall</option><option value="recent">Most recent first</option><option value="symbol">Ticker</option><option value="paid">Largest buyback first</option></select></label><button id="export">Save these rows as CSV</button></div>
 <div class="note"><b>One more check before calling this a payout.</b> T-Mobile’s 2020 report ranks first by the increase in the gap. It repurchased 198,314,426 shares from SoftBank and issued exactly as many in a related offering. The cash calculation counts the $19.536 billion repurchase and leaves out the issue proceeds. <a href="https://www.sec.gov/Archives/edgar/data/1283699/000128369921000039/tmus-20201231.htm" target="_blank" rel="noopener noreferrer">Read the filing ↗</a></div><div id="rows"></div>
 </section>
-<section id="methods" class="rule"><span class="tag">04 &nbsp; / &nbsp; Sources and limits</span><h2>How the figures fit together</h2>
+<section id="methods" class="rule"><span class="tag">05 &nbsp; / &nbsp; Sources and limits</span><h2>How the figures fit together</h2>
 <p>Each of 116 selected companies contributes up to six original 10-Ks. Of the 688 reports, 111 lack one or more matching figures and another 40 have a zero repurchase payment. The remaining 537 cover 107 companies. Each filing counts once, so companies with longer usable histories carry more weight. These percentages describe this sample alone.</p>
 <details><summary>Oracle’s $95 million cash payment and $93 million programme figure</summary><p>Oracle’s cash flow statement shows $95 million in payments for common stock repurchases. The stock repurchase note reports $93 million of shares repurchased under the programme. This ranking uses cash paid. The separate $111 million withheld for employee taxes is excluded. <a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm">Oracle FY2026 annual report ↗</a></p></details>
 <details><summary>Payments included in the buyback figure</summary><p>Start with operating cash. Subtract gross cash purchases of property, plant and equipment, then payments for repurchases of common stock. Compare the last payment with the amount remaining after purchases. Exactly equal amounts count as within. Exclude observations with missing inputs or zero repurchases from the percentage. Keep them in the directory.</p>
 <p>The shortfall is the larger of zero and the negative of the calculated balance. We measure it once after asset purchases and again after deducting buybacks. The increase can be smaller than the buyback when the company starts with a positive balance. Summed shortfalls use nominal dollars across years, with no offset for surpluses elsewhere. Larger transactions carry more weight. “Before” and “after” refer to the order of subtraction, irrespective of transaction dates.</p><p>This calculation ignores dividends, acquisitions, debt flows, issuance, cash on hand and lease financing. It measures the size of two cash outflows relative to operating cash. A negative result says nothing on its own about a company’s liquidity or the merits of a buyback.</p></details>
-<details><summary>Annual reports and accounting definitions</summary><p>The annual sample uses <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC Company Facts</a> for original US GAAP 10-Ks filed by 19 December 2026. Fiscal years span 351–376 days. Fiscal end dates differ. We retain up to six fiscal years per issuer, ending between November 2020 and November 2026. We match metrics on filing accession, period, unit and filing date. Filing links open each SEC filing index. The replication package includes the selected tagged observations.</p>
+<details id="definitions"><summary>Annual reports and accounting definitions</summary><p>The annual sample uses <a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">SEC Company Facts</a> for original US GAAP 10-Ks filed by 19 December 2026. Fiscal years span 351–376 days. Fiscal end dates differ. We retain up to six fiscal years per issuer, ending between November 2020 and November 2026. We match metrics on filing accession, period, unit and filing date. Filing links open each SEC filing index. The replication package includes the selected tagged observations.</p>
 <p>The primary concepts are net operating cash, purchases of property, plant and equipment and payments for repurchases of common stock. The expanded sample allows operating cash from continuing operations or purchases of productive assets. Those alternatives change scope. The CSV contains the exact tags selected for operating cash and purchases. The repurchase tag is PaymentsForRepurchaseOfCommonStock. Blanks indicate missing data. A company may disclose activity under other tags.</p><p>Using the two primary cash and asset concepts alone gives 93 of 431 (21.6%). Using only the latest report per company with all allowed concepts gives 17 of 93 (18.3%). For companies with six eligible filings, the figure is 68 of 384 (17.7%). With filters active, this last test requires six reports to meet the chosen accounting and balance criteria. Periods end on different dates.</p></details><details><summary>Differences in the way companies report asset purchases</summary><p>Using a third category, PaymentsToAcquireOtherProductiveAssets, fills ten blanks. Only two of those filings also report a matching positive buyback amount. Both are Workday filings and both have cash left. The shortfall rate moves from 115 of 537 (21.42%) to 115 of 539 (21.34%). The tables keep the original two categories because the broader category may include different assets.</p><p><a href="other-purchases.csv">Ten amounts and filings</a> &nbsp; <a href="coverage.py">Reproduce the test</a></p></details>
 <div class="buttons" style="margin-top:20px"><button id="annualCSV">All 688 filings ↓</button><a href="README.md">Method and sources</a> &nbsp; <a href="rank.py">Rebuild the ranks</a></div>
 </section></main><div class="jh-nav" role="navigation" aria-label="Explore the portfolio"><a href="../#cash">← Company studies</a><a href="../about/">About Jayson’s work</a><a href="../forecasts/">Next · Testing company sales forecasts →</a></div>
@@ -148,23 +210,84 @@ const link=(url,text)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener nor
 const tbl=(headers,rows,title)=>'<div tabindex="0" class="table" role="region" aria-label="'+esc(title)+'"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const historyOf=k=>annual.filter(t=>t.symbol===k).sort((a,b)=>b.end.localeCompare(a.end));
 const eligible=r=>r.after!=null&&r.paid>0;
+const mainTags=r=>r.cash_tag==='NetCashProvidedByUsedInOperatingActivities'&&r.capex_tag==='PaymentsToAcquirePropertyPlantAndEquipment';
+function combine(symbol){
+ const rows=historyOf(symbol).reverse();
+ if(rows.length!==6||!rows.every(eligible)||new Set(rows.map(r=>r.accession)).size!==6||
+    new Set(rows.map(r=>r.cik)).size!==1||!rows.every((r,i)=>!i||Date.parse(r.start)-Date.parse(rows[i-1].end)===86400000))return null;
+ const sum=fn=>rows.reduce((a,r)=>a+fn(r),0);
+ const cash=sum(r=>r.cash),capex=sum(r=>r.capex),paid=sum(r=>r.paid);
+ const shortfalls=sum(r=>Math.max(0,-r.after)),surpluses=sum(r=>Math.max(0,r.after));
+ const net=cash-capex-paid;
+ if(net!==surpluses-shortfalls)throw Error('Annual amounts do not reconcile for '+symbol);
+ return {symbol,name:firms.get(symbol),first_start:rows[0].start,last_end:rows[5].end,cash,capex,paid,
+  shortfall_years:sum(r=>Number(r.after<0)),shortfalls,surpluses,net,primary_only:Number(rows.every(mainTags)),
+  concept_changed:Number(new Set(rows.map(r=>r.cash_tag+'/'+r.capex_tag)).size>1)};
+}
+const series=names.map(([s])=>combine(s)).filter(Boolean).sort((a,b)=>a.net-b.net||a.symbol.localeCompare(b.symbol));
+const totalsByTicker=new Map(series.map(r=>[r.symbol,r]));
+function periodNote(symbol){
+ const r=totalsByTicker.get(symbol);
+ if(!r)return '<p class="small">Six-year total unavailable. Each year needs comparable figures and a positive buyback.</p>';
+ const warning=r.concept_changed?'The accounting fields change during this period.':r.primary_only?'':'Uses an alternative accounting field throughout.';
+ return '<div class="longview"><span>Six-year net</span><strong class="'+(r.net<0?'negative':'positive')+'">'+money(r.net)+'</strong>'+
+   '<span>Surpluses</span><b>'+money(r.surpluses)+'</b><span>Less shortfalls</span><b>'+money(r.shortfalls)+'</b></div>'+
+   (warning?'<p class="small">'+warning+' <a href="#definitions">See definitions</a></p>':'');
+}
+function directory(){
+ const rows=series.filter(r=>(!$('basis').value||r.primary_only)&&
+   (!$('balance').value||($('balance').value==='annual'?r.shortfall_years>0:r.net<0)));
+ $('summary').textContent=rows.length+' companies · USD millions · select a ticker for its filings';
+ $('periodTable').innerHTML=tbl(['Ticker','Six-year net','Years short','First day','Last day','Surpluses','Shortfalls','Fields'],
+  rows.map(r=>['<button data-period="'+esc(r.symbol)+'" aria-label="View '+esc(r.name)+'">'+esc(r.symbol)+'</button>',value(r.net),r.shortfall_years+' of 6',r.first_start,r.last_end,
+               pretty(r.surpluses),pretty(r.shortfalls),r.primary_only?'Primary':r.concept_changed?'Changed':'Alternative']),'Six-year totals by company');
+ $('periodCSV').onclick=()=>download(rows,'six-years-'+rows.length+'.csv');
+}
+function companyURL(list){
+ const url=new URL('https://jaysonhoran.github.io/buybacks/');
+ url.searchParams.set('company',list[0]);
+ if(list.length===2)url.searchParams.set('compare',list[1]);
+ url.hash='company';
+ return url.href;
+}
+function companyActions(list){
+ $('reportLink').href=companyURL(list);
+ const report=$('printFoot').querySelector('a');
+ report.href=companyURL(list);
+ report.textContent='Open this report at jaysonhoran.github.io/buybacks/';
+ if(list.length>1)$('companyResult').querySelectorAll('tbody tr')[historyOf(list[0]).length-1].classList.add('end-firm');
+ $('printReport').onclick=()=>{
+  const old=document.title;
+  document.title=list.join(' and ')+' - Operating cash and share buybacks';
+  document.body.classList.add('print-report');
+  const end=()=>{document.body.classList.remove('print-report');document.title=old};
+  window.addEventListener('afterprint',end,{once:true});
+  try{window.print()}catch(e){end();throw e}
+ };
+}
+$('basis').onchange=$('balance').onchange=directory;
+$('periodTable').onclick=e=>{
+ const symbol=e.target.dataset.period;
+ if(symbol){$('compare').value='';choose(symbol);$('firm').focus({preventScroll:true})}
+};
+directory();
 const info=(k,max,lo)=>{
  let a=historyOf(k),scale=max-lo,available=a.filter(eligible),over=available.filter(r=>r.after<0);
- return '<div><div class="row"><h3 class="compact">'+esc(k)+'</h3><span class="small">'+esc(a[0].peer)+'</span></div><div class="plot">'+a.map(r=>{
+ return '<div><div class="figures"><h3 class="compact">'+esc(k)+' · '+esc(firms.get(k))+'</h3><span class="small">'+esc(a[0].peer)+'</span></div><div class="plot">'+a.map(r=>{
  const v=r.after||0,origin=100*(-lo)/scale,start=100*(Math.min(0,v)-lo)/scale;
- return '<span>'+r.end+'</span><i class="'+(r.after==null?'none':'')+'"><em class="'+(v<0?'deficit':'')+'" style="width:'+100*Math.abs(v)/scale+'%;left:'+start+'%"></em><span class="limit" style="left:'+origin+'%"></span></i><b class="'+(v<0?'negative':'')+'">'+money(r.after)+'</b>'}).join('')+'</div><p class="small">'+(available.length?'Buybacks exceeded the amount left in <b>'+over.length+' of '+available.length+'</b> eligible reports.':'No filings with both comparable figures and a positive buyback.')+'</p></div>'
+ return '<span>'+r.end+'</span><i class="'+(r.after==null?'none':'')+'"><em class="'+(v<0?'deficit':'')+'" style="width:'+100*Math.abs(v)/scale+'%;left:'+start+'%"></em><span class="limit" style="left:'+origin+'%"></span></i><b class="'+(v<0?'negative':'')+'">'+money(r.after)+'</b>'}).join('')+'</div><p class="small">'+(available.length?'Spending on assets and buybacks exceeded operating cash in <b>'+over.length+' of '+available.length+'</b> eligible reports.':'No filings with both comparable figures and a positive buyback.')+'</p>'+periodNote(k)+'</div>'
 };
 function company(){
- const s=$('firm').value;for(const opt of $('compare').options)opt.disabled=!!s&&opt.value===s; if($('compare').value===s)$('compare').value='';const t=$('compare').value;$('name').textContent=firms.get(s)||'No company matches';
+ const s=$('firm').value;for(const opt of $('compare').options)opt.disabled=!!s&&opt.value===s; if($('compare').value===s)$('compare').value='';const t=$('compare').value;$('name').textContent=s?'Company history':'No company matches';
  if(!s){$('companyResult').innerHTML='<p>Try a shorter name or a ticker.</p>';return}
  const list=t&&t!==s?[s,t]:[s],recs=list.flatMap(historyOf),vs=recs.map(x=>x.after??0),hi=Math.max(0,...vs),lo=Math.min(0,...vs);
  const cols=['Fiscal end','Operating cash','Purchases','Cash left','Buybacks','After both','Filing'];
  let h='<p class="small">Operating cash less asset purchases and buybacks · USD millions · vertical line marks zero</p><div class="'+(list.length===2?'split':'')+'">'+list.map(k=>info(k,hi===lo?1:hi,lo)).join('')+'</div>';
- if(list.includes('ORCL'))h+='<p class="note">Oracle’s 2026 cash flow statement reports $55.663B of capital expenditures and just $95M of buybacks. <a href="#cases">Compare with Meta.</a></p>';
+ if(list.includes('ORCL'))h+='<p class="note">Oracle’s 2026 cash flow statement reports $55.663B of capital expenditures and just $95M of buybacks. <a href="#cases">See the calculation.</a></p>';
  if(list.includes('TMUS'))h+='<p class="note">The 2020 repurchase was paired with an offering for the same number of shares. <a href="#screen">See the transaction below.</a></p>';
  h+=tbl(cols,recs.map(r=>[(list.length>1?r.symbol+' · ':'')+r.end,pretty(r.cash),pretty(r.capex),pretty(r.remainder),pretty(r.paid),value(r.after),link(r.filing,'10-K')]),'Annual cash amounts in millions of US dollars');
- h+='<div class="row"><span class="small">USD millions. A dash means a matching figure was unavailable. Zero buybacks are shown but excluded from the rate.</span><div class="buttons">'+'<button id="saveCompany">Save CSV</button></div></div>';
- $('companyResult').innerHTML=h;$('saveCompany').onclick=()=>download(recs,list.join('-')+'.csv');
+ h+='<div class="row actions"><span class="small">USD millions. A dash marks a missing figure. The shortfall count excludes zero buybacks.</span><div class="buttons">'+'<a id="reportLink" href="#company">Link to this view</a><button id="printReport">Print report</button><button id="saveCompany">Save CSV</button></div></div>';
+ $('companyResult').innerHTML=h;companyActions(list);$('saveCompany').onclick=()=>download(recs,list.join('-')+'.csv');
 }
 function choose(s,move=true){$('find').value='';$('firm').replaceChildren();opts($('firm'),label(names));$('firm').value=s;company();if(move)$('company').scrollIntoView()}
 function search(){
@@ -174,7 +297,7 @@ function search(){
 let shown=[];
 function screenRows(){
  const group=$('peer').value,time=$('time').value,main=$('method').value,scope=$('scope').value;
- const spec=r=>!main||r.cash_tag==='NetCashProvidedByUsedInOperatingActivities'&&r.capex_tag==='PaymentsToAcquirePropertyPlantAndEquipment';
+ const spec=r=>!main||mainTags(r);
  let rows=annual.filter(r=>(!group||r.peer===group)&&(time!=='latest'||r.latest)&&spec(r)&&(!scope||r.remainder>0));
  const tally=new Map();
  for(const r of rows.filter(eligible))tally.set(r.symbol,(tally.get(r.symbol)||0)+1);
@@ -215,7 +338,7 @@ $('reset').onclick=reset;
 
 $('caseSelector').onchange=cases;
 $('chooseCompany').onclick=()=>{ $('compare').value=''; choose($('caseSelector').value) };
-document.addEventListener('click',e=>{if(e.target.dataset.pick)choose(e.target.dataset.pick)});
+document.addEventListener('click',e=>{if(e.target.dataset.pick){$('compare').value='';choose(e.target.dataset.pick)}});
 $('export').onclick=()=>download(shown,'filings.csv');$('annualCSV').onclick=()=>download(annual,'annual.csv');
 const examples={
  ORCL:['2026-05-31','Oracle','Buybacks added $95 million.','Asset purchases alone exceeded operating cash by $23.686 billion. Every dollar of the buyback increased that gap, but the buyback accounted for just 0.4% of the total. The cash flow statement shows $95 million paid. The stock repurchase note reports $93 million under the programme.','https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm'],
@@ -244,7 +367,13 @@ function orderBy(k){
 }
 $('totalgap').onclick=()=>orderBy('gap_after');$('addedgap').onclick=()=>orderBy('gap_added');
 $('allCases').onclick=()=>{reset();$('sort').value=order==='gap_after'?'diff':'added';screenRows()};
-orderBy('gap_after');choose('ORCL',false);reset();cases();
+const args=new URLSearchParams(location.search);
+const initial=firms.has(args.get('company'))?args.get('company'):'ORCL';
+$('compare').value=firms.has(args.get('compare'))?args.get('compare'):args.has('company')?'':'META';
+orderBy('gap_after');choose(initial,false);reset();cases();
+function definitions(){if(location.hash==='#definitions')$('definitions').open=true}
+window.addEventListener('hashchange',definitions);
+definitions();
 // Back can restore form values without firing input or change.
 window.addEventListener('pageshow', () => {
   const firm = $('firm').value;
@@ -255,6 +384,7 @@ window.addEventListener('pageshow', () => {
     $('compare').value = peer;
   }
   company();
+  directory();
   cases();
   screenRows();
 }, {once:true});

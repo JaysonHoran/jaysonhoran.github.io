@@ -29,14 +29,14 @@
 <header id="top">
 <a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
 <nav aria-label="Portfolio">
-<a href="../#exercises">Controls</a><a href="../#work">Companies</a><a href="../#cities">Cities</a><a href="../record/">Forecasts</a><a href="../about/">About</a>
+<a href="../#work">Companies</a><a href="../#cities">Cities</a><a href="../#exercises">Controls</a><a href="../record/">Forecasts</a><a href="../about/">About</a>
 </nav></header>
 <main id="main">
 <div class="intro">
 <div><div class="eyebrow">City of Toronto &nbsp; / &nbsp; 2025 capital budget</div>
 <h1>How did the city spend more and use less of its budget?</h1>
 <p>Toronto spent $158 million more than it forecast in its September report. Its budget went up by $266 million. That left $108 million more unspent than the city expected.</p>
-<div class="links"><a class="btn" href="Toronto.pdf">One-page brief (PDF)</a><a href="#programs">Compare programs ↓</a><a href="#query">Power Query</a></div>
+<div class="links"><a class="btn" href="Toronto.pdf">One-page brief (PDF)</a><a href="#programs">Compare programs ↓</a><a href="Toronto.xlsx" download>Excel workbook</a></div>
 </div>
 <figure class="bars">
 <figcaption>Full-year capital spending <span>CAD</span></figcaption>
@@ -113,7 +113,8 @@
 </div></section>
 <section id="query"><div class="part"><h2>Reproduce the comparison</h2></div>
 <div class="detail">
-<div><h3>Power Query</h3>
+<div><h3>Power Query in Excel</h3>
+<p>Open the <a href="Toronto.xlsx" download>workbook</a> and change the number of reviews in <b>Review!C5</b>. The two lists exclude Transportation Services. The workbook includes both sets of source figures and opens with the results already calculated.</p>
 <p>I matched the 38 program names across both reports. Three changed, including Fire Services, which became Toronto Fire Services. The query stops if a name is unmatched or duplicated, a figure is missing or the totals change.</p>
 <p>In Excel or Power BI, open a blank query and replace the contents of the Advanced Editor with the <a href="PowerQuery.txt">Power Query code</a>. Both sets of figures are included.</p>
 <div class="links"><a href="PowerQuery.txt" download>Download query (.txt)</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/tree/main/toronto">Python checks and instructions ↗</a></div></div>

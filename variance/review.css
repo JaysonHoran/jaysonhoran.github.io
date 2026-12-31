@@ -121,3 +121,16 @@ td.plot:after{content:'';height:100%;position:absolute;top:0;left:50%;border-lef
  .pick select{font-size:10pt;appearance:none;border:none;min-height:0}
  .plot i,.meter{print-color-adjust:exact}
 }
+
+#target{margin:10px 0;border-bottom:1px solid var(--rule)}
+#target summary{padding:8px 0 14px;font-size:16px;color:var(--green);font-weight:600}
+.goal{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;margin:0 0 16px}
+.goal label{font-size:16px;font-weight:600}
+.goal select{font:inherit;padding:6px 10px;margin:4px 0 4px 7px}
+.goal p{font-size:15px;max-width:49ch;margin:6px 0}
+.goal button{width:100%;padding:9px 12px;display:flex;text-align:left;align-items:center;justify-content:space-between;gap:7px;font-size:15px;min-height:43px}
+.goal button+button{margin-top:5px}
+.goal b{white-space:nowrap}
+.goal button[aria-pressed=true]{background:#103f39;color:white}
+@media(max-width:785px){.goal{grid-template-columns:1fr;gap:7px}.goal button{padding:9px}.goal label,.goal button{font-size:14px}}
+@media print{#target{display:none}}

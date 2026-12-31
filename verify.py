@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 ARCHIVE_SHA256 = "7a511b8658795f766e67b562749dd25bad11badfb5c6d4fd82615bdb14a05800"
 CHECKS = {
     "forecasts": ["confirm.py", "calendar_check.py", "ceiling.py"],
-    "buybacks": ["audit.py", "rank.py", "coverage.py"],
+    "buybacks": ["audit.py", "rank.py", "coverage.py", "periods.py"],
     "balances": ["build.py"],
     "ontario": ["verify.py"],
     "ninemonths": ["review.py", "validate.py"],
@@ -76,7 +76,8 @@ def check_nine_month_files():
 def run():
     require(__debug__, "run without -O")
     subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT / "selections.py")], check=True)
-    for script in ("offsets/workpaper.py", "variance/verify.py"):
+    additional = ("offsets/workpaper.py", "variance/verify.py")
+    for script in additional:
         subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT / script)], check=True)
     check_record()
     check_nine_month_files()
@@ -91,7 +92,8 @@ def run():
             for script in scripts:
                 print(f"\n{folder}/{script}", flush=True)
                 subprocess.run([sys.executable, "-B", "-X", "utf8", script], cwd=dest, check=True)
-    print("\nArchive, forecast table and 21 offline checks passed.")
+    total = 1 + len(additional) + sum(map(len, CHECKS.values()))
+    print(f"\nArchive, forecast table and {total} offline checks passed.")
 
 if __name__ == "__main__":
     run()

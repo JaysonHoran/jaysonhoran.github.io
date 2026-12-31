@@ -4,6 +4,22 @@ Jayson M.S. Horan · December 2026
 
 [Read the one-page study](Buybacks.pdf) or [open the interactive tables](index.html). The HTML works on its own, offline. Only the links to original reports need a connection. The issuer histories, comparisons and CSV exports run locally.
 
+## Did the shortfall persist?
+
+I found 64 companies with six consecutive years of comparable figures and positive buybacks. Of the 35 that fell short at least once, four spent more on assets and buybacks than operations brought in over the full six years. Oracle, eBay, AutoZone and O’Reilly Automotive are also the only four with six-year shortfalls among the 52 that used the primary accounting fields throughout.
+
+[Compare Oracle and Meta](https://jaysonhoran.github.io/buybacks/?company=ORCL&compare=META#company) or [inspect all 64 companies](https://jaysonhoran.github.io/buybacks/#six). The annual rankings count each shortfall separately. Here I subtract each company’s total shortfalls from its total surpluses. The two calculations answer different questions.
+
+| USD millions | Oracle · FY 2021 to 2026 | Meta · FY 2020 to 2025 |
+| --- | ---: | ---: |
+| Surpluses | 17,775 | 85,241 |
+| Shortfalls | 43,177 | 14,333 |
+| Six-year net | −25,402 | +70,908 |
+
+Fiscal dates differ. The sums use nominal dollars and omit financing, dividends and acquisitions. A positive total over six years cannot establish that cash was available when a particular payment came due.
+
+From this directory, run `python -B periods.py` to compare the [SQLite query](periods.sql), an independent Python calculation and the [six-year totals](periods.csv). To check a browser download, run `python -B periods.py six-years-64.csv` with all 64 companies selected. Amounts in both CSV files are whole US dollars. The dates mark the first and last days covered. The column `primary_only` identifies companies using the primary fields throughout. A 1 in `concept_changed` flags a change in the operating cash or asset purchase field within the six years.
+
 ## Two rankings
 
 Oracle’s cash flow statement shows $95 million in payments for common stock repurchases. The stock repurchase note reports $93 million of shares repurchased under the programme. This ranking uses cash paid. The separate $111 million withheld for employee taxes is excluded.

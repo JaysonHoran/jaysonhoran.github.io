@@ -4,6 +4,12 @@
 
 Toronto spent $158,038,321 more than forecast. Its budget rose by $266,300,458, leaving $108,262,137 more unspent than expected. The two snapshots reconcile the change in dollars. They don’t establish what the city would have spent under the earlier budget.
 
+## Review in Excel
+
+The [workbook](Toronto.xlsx) opens with five reviews. Change the number in Review!C5 to compare the two lists for any count from 1 to 37. I set Transportation Services aside because its variance alone exceeds the citywide net difference. With five reviews, choosing the largest absolute variances in place of the largest September budgets brings another $12,958,512 into review.
+
+The workbook stores the source rows inside Power Query and includes the calculated results. Refreshing the query reruns the comparison on the same two snapshots. The [online report](https://jaysonhoran.github.io/variance/#target) also includes the option to rank all 38 programs or compare a third rule based on changes in unspent funds.
+
 ## Reproduce the program comparison
 
 1. In Excel or Power BI, create a blank query. Open the Advanced Editor and replace its contents with [PowerQuery.txt](PowerQuery.txt). Both inputs are embedded. No external connection is required.
