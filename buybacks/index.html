@@ -253,7 +253,10 @@ function companyURL(list){
 function companyActions(list){
  $('reportLink').href=companyURL(list);
  const report=$('printFoot').querySelector('a');
- report.href=companyURL(list);
+ // Chromium turns a link to the open page into an internal PDF bookmark.
+ const online=new URL(companyURL(list));
+ if(online.search===location.search)online.searchParams.set('view','report');
+ report.href=online.href;
  report.textContent='Open this report at jaysonhoran.github.io/buybacks/';
  if(list.length>1)$('companyResult').querySelectorAll('tbody tr')[historyOf(list[0]).length-1].classList.add('end-firm');
  $('printReport').onclick=()=>{
