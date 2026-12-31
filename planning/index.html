@@ -35,7 +35,7 @@
 <section class="focus-case" aria-labelledby="question">
 <div>
 <div class="eyebrow">Revenue forecasts · Python and SQL</div>
-<h2 id="question">Which forecast was closest?</h2>
+<h2 id="question">Which sales forecast came closest?</h2>
 <p>Suppose sales beat the midpoint of a company’s forecast by 3%. What if I added 3% to its next midpoint? I tested that rule against five others on 135 historical forecasts. It had the lowest mean absolute percentage error at <b>1.64%</b>.</p>
 <p>Across all nine companies, the top of the guidance range had the lowest total absolute error. It beat the midpoint plus 2% by <b>US$3.1 billion</b>. Without Meta, the midpoint plus 2% led by <b>US$1.3 billion</b>.</p>
 <div class="links"><a href="../forecast-cost/">Compare error costs</a><a href="../record/">Forecast record</a><a href="../forecasts/">Study and data</a></div>
@@ -73,19 +73,21 @@
 </div>
 </section>
 <div class="entries">
-<article class="ledger-case"><div class="eyebrow">Capital planning · Variance analysis</div>
-<h2>What does a ten-year comparison miss?</h2>
-<p>Comparing Budget 2016 with Budget 2026 captures $8.361 billion in net revisions to B.C. project estimates. It misses changes to projects that appeared and disappeared between those dates. Following the same ten years through 41 reports brings net revisions to $16.948 billion.</p>
-<div class="links"><a href="https://jaysonhoran.github.io/bc-capital-ledger/">B.C. Capital Ledger</a><a href="https://jaysonhoran.github.io/bc-capital-ledger/#analysis">Compare methods</a><a href="../BC-Capital-Reconciliation.xlsx">Excel model</a></div></article>
-<article><div class="eyebrow">Revenue analysis · DAX</div>
-<h2>Would the extra $55 per carload last?</h2>
-<p>CN earned $159 million more in freight revenue in 2024 despite handling 46,000 fewer carloads. If each commodity’s ton-miles per carload moved halfway back to 2023 levels, with other inputs fixed, revenue would fall $168.6 million. That would erase the entire gain.</p>
+<article class="exhibit"><div class="eyebrow">Revenue analysis · DAX</div>
+<h2><a href="../freight/#plan">Would the extra $55 per carload last?</a></h2>
+<p>CN earned $159 million more in freight revenue in 2024 despite handling 46,000 fewer carloads. I tested what would happen if each commodity’s ton-miles per carload moved halfway back to 2023 levels with other inputs fixed.</p>
+<figure class="case-chart change"><figcaption>Freight revenue change, CAD millions</figcaption><dl><div><dt>2024 vs. 2023</dt><dd><span aria-hidden="true"><i style="width:44.1667%"></i></span><b>+159.0</b></dd></div><div><dt>Scenario effect</dt><dd><span aria-hidden="true"><i style="width:46.8333%" class="loss"></i></span><b>−168.6</b></dd></div><div><dt>Scenario vs. 2023</dt><dd><span aria-hidden="true"><i style="width:2.6667%" class="loss"></i></span><b>−9.6</b></dd></div></dl></figure>
 <div class="links"><a href="../freight/#plan">Change the assumption</a><a href="../freight/Freight.dax.txt">DAX query</a><a href="../freight/CN.pdf">Brief</a></div></article>
-<article><div class="eyebrow">Budget variance · Power Query and DAX</div>
-<h2>What did a $2.6 million difference hide?</h2>
-<p>Transportation Services spent $160.6 million more than forecast. The other 37 programs came in $2.6 million below. Their individual differences totalled $325.6 million in absolute terms. To cover 80% of that amount, I’d need to review 10 programs by size of variance or 14 by size of budget.</p>
+<article class="exhibit"><div class="eyebrow">Budget variance · Power Query and DAX</div>
+<h2><a href="../variance/#target">What a $2.6 million difference hid</a></h2>
+<p>Outside Transportation Services, Toronto’s other 37 capital programs came in $2.6 million below forecast. The differences totalled $325.6 million in absolute terms. I compared three ways to select programs for review.</p>
+<figure class="case-chart count"><figcaption>Programs needed to cover 80% of the total absolute variance</figcaption><dl><div><dt>By absolute variance</dt><dd><span aria-hidden="true"><i style="width:55.5556%"></i></span><b>10</b></dd></div><div><dt>By September budget</dt><dd><span aria-hidden="true"><i style="width:77.7778%"></i></span><b>14</b></dd></div><div><dt>By change in unspent funds</dt><dd><span aria-hidden="true"><i style="width:100.0000%"></i></span><b>18</b></dd></div></dl></figure>
 <div class="links"><a href="../variance/#target">Set a coverage target</a><a href="../variance/Review.dax.txt">DAX measures</a><a href="../toronto/Toronto.xlsx" download>Excel workbook</a></div></article>
 </div>
+<article class="ledger-case related-case"><div><div class="eyebrow">Capital planning · Variance analysis</div>
+<h2><a href="https://jaysonhoran.github.io/bc-capital-ledger/">Comparing capital estimates across 41 reports</a></h2></div>
+<div><p>Comparing Budget 2016 with Budget 2026 captures $8.361 billion in net revisions to B.C. project estimates. It misses changes to projects that appeared and disappeared between those dates. Following the same ten years through 41 reports brings net revisions to $16.948 billion.</p>
+<div class="links"><a href="https://jaysonhoran.github.io/bc-capital-ledger/">B.C. Capital Ledger</a><a href="https://jaysonhoran.github.io/bc-capital-ledger/#analysis">Compare methods</a><a href="../BC-Capital-Reconciliation.xlsx">Excel model</a></div></div></article>
 <div class="also"><nav class="paths" aria-label="Selected work by field"><a href="../accounting/">Accounting</a><a href="../systems/">Business systems</a></nav>
 <a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/selections.py">Reproduce the figures in Python</a>
 <a href="../#methods">Sources and scope</a></div>

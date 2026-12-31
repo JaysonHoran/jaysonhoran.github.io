@@ -35,7 +35,7 @@
 <section class="focus-case" aria-labelledby="question">
 <div>
 <div class="eyebrow">Toronto · Power Query</div>
-<h2 id="question">How can a join add $6.4 million?</h2>
+<h2 id="question">Three name changes, a $6.4 million difference</h2>
 <p>Toronto spent $158.0 million more than its 2025 capital forecast. An inner join on program names puts that figure at $164.4 million. It drops three programs, including Fire Services, which became Toronto Fire Services.</p><p>The missing programs came in <b>$6,407,278 below forecast</b>. I mapped all three names and set the query to stop if a program appears twice or has no match.</p>
 <div class="links"><a href="../toronto/Toronto.xlsx" download>Excel workbook</a><a href="../toronto/PowerQuery.txt">Power Query</a><a href="../variance/">Review the variances</a></div>
 <details class="calculation"><summary>Check the three matches</summary>
@@ -52,19 +52,21 @@
 </div>
 </section>
 <div class="entries">
-<article class="ledger-case"><div class="eyebrow">Data integration · SQL</div>
-<h2>Matching projects across two provincial datasets</h2>
-<p>A single line in a financial report can cover an entire project while an inventory entry covers just one contract. I documented 362 links between the two sources. I used only the 253 direct matches to compare estimates, keeping duplicate IDs and related work separate.</p>
-<div class="links"><a href="https://jaysonhoran.github.io/bc-capital-ledger/">B.C. Capital Ledger</a><a href="https://jaysonhoran.github.io/bc-capital-ledger/inventory/links.csv">Matching decisions (CSV)</a><a href="https://jaysonhoran.github.io/bc-capital-ledger/inventory/combined.sqlite">SQLite database</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/BC-Capital-Reconciliation.sql">Reconciliation SQL</a></div></article>
-<article><div class="eyebrow">Requirements · Acceptance testing</div>
-<h2>When can Accounting release an accrual?</h2>
-<p>In my fictional three-way match, a corrected invoice passes the price and quantity checks. If it hasn’t posted by December 31, I still need a $3,600 accrual. I wrote 12 acceptance tests. Try releasing the accrual when the invoice matches and see which test catches the missing liability.</p>
+<article class="exhibit"><div class="eyebrow">Requirements · Acceptance testing</div>
+<h2><a href="../close/#tests">When to release a $3,600 accrual</a></h2>
+<p>In this fictional case, releasing the accrual when the invoice matches would leave a $3,600 liability off the books. I wrote 12 acceptance tests to check when the accrual should change.</p>
+<table class="case-table tests"><caption>Three tests of the posting cutoff</caption><thead><tr><th scope="col">Test</th><th scope="col">Invoice status</th><th scope="col">Accrual</th></tr></thead><tbody><tr><th scope="row">T01</th><td>On hold</td><td>$3,600</td></tr><tr><th scope="row">T02</th><td>Matched, unposted</td><td>$3,600</td></tr><tr><th scope="row">T03</th><td>Posted</td><td>$0</td></tr></tbody></table>
 <div class="links"><a href="../close/#tests">Test a rule change</a><a href="../close/Requirements.pdf">Specification</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/close/Match.sql">SQL query</a></div></article>
-<article><div class="eyebrow">Reconciliation · SQL</div>
-<h2>Which version of trade 106 counts?</h2>
-<p>Two fictional trade ledgers agree on $60,000. The query finds six differences. For trade 106, an old message arrived after its correction. Taking the last arrival would create a false $500 difference. I used the highest version available at the cutoff.</p>
+<article class="exhibit"><div class="eyebrow">Reconciliation · SQL</div>
+<h2><a href="../controls/#history">The latest message was out of date</a></h2>
+<p>My query found six differences between two fictional trade ledgers. Trade 106 would have added a seventh if I’d taken the last message to arrive. Using the highest version at the cutoff prevented a false $500 difference.</p>
+<table class="case-table sum"><caption>Trade 106 at the trading desk</caption><thead><tr><th scope="col">Received</th><th scope="col">Version</th><th scope="col">Units</th></tr></thead><tbody><tr><th scope="row">14:10 UTC</th><td>2</td><td>170</td></tr><tr><th scope="row">14:45 UTC</th><td>1</td><td>160</td></tr><tr><th scope="row">At cutoff</th><td>2</td><td>170</td></tr></tbody></table>
 <div class="links"><a href="../controls/#history">Trace the trade</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql">SQL query</a><a href="../controls/compare/">Compare files</a></div></article>
 </div>
+<article class="ledger-case related-case"><div><div class="eyebrow">Data integration · SQL</div>
+<h2><a href="https://jaysonhoran.github.io/bc-capital-ledger/">Matching projects across two provincial datasets</a></h2></div>
+<div><p>A single line in a financial report can cover an entire project while an inventory entry covers just one contract. I documented 362 links between the two sources. I used only the 253 direct matches to compare estimates, keeping duplicate IDs and related work separate.</p>
+<div class="links"><a href="https://jaysonhoran.github.io/bc-capital-ledger/">B.C. Capital Ledger</a><a href="https://jaysonhoran.github.io/bc-capital-ledger/inventory/links.csv">Matching decisions (CSV)</a><a href="https://jaysonhoran.github.io/bc-capital-ledger/inventory/combined.sqlite">SQLite database</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/BC-Capital-Reconciliation.sql">Reconciliation SQL</a></div></div></article>
 <div class="also"><nav class="paths" aria-label="Selected work by field"><a href="../accounting/">Accounting</a><a href="../planning/">FP&amp;A</a></nav>
 <a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/selections.py">Reproduce the figures in Python</a>
 <a href="../#methods">Sources and scope</a></div>

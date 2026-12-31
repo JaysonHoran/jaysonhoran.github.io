@@ -53,19 +53,21 @@
 </div>
 </section>
 <div class="entries">
-<article class="ledger-case"><div class="eyebrow">Reconciliation · Excel</div>
-<h2>What changed in B.C.’s capital estimates?</h2>
-<p>Between Budget 2016 and Budget 2026, the estimated cost of projects on the list rose by $57.871 billion. I traced $16.948 billion to revisions and the other $40.923 billion to projects entering and leaving the list. In the workbook, select a report to see the changes by project.</p>
-<div class="links"><a href="https://jaysonhoran.github.io/bc-capital-ledger/">B.C. Capital Ledger</a><a href="../BC-Capital-Reconciliation.xlsx">Excel model</a><a href="https://jaysonhoran.github.io/bc-capital-ledger/Capital-Ledger.pdf">Research paper</a></div></article>
-<article><div class="eyebrow">Month-end close · Excel</div>
-<h2>What belongs in December’s expenses?</h2>
-<p>By December 31, a contractor has completed 70 visits at $120 each. We’ve posted 40. The next invoice covers 60. In this fictional case, I’d hold the $7,200 bill and accrue the 30 visits missing from payables. December expense comes to $4,800 plus $3,600, or $8,400.</p>
+<article class="exhibit"><div class="eyebrow">Month-end close · Excel and SQL</div>
+<h2><a href="../close/#entries">A $7,200 invoice and a $3,600 accrual</a></h2>
+<p>In this fictional case, a contractor completed 70 visits at $120 each. We’d already posted 40. The next bill covered 60. I’d hold it and accrue the 30 completed visits missing from payables.</p>
+<table class="case-table sum"><caption>December expense in Canadian dollars</caption><thead><tr><th scope="col">Treatment</th><th scope="col">Visits</th><th scope="col">Expense</th></tr></thead><tbody><tr><th scope="row">Posted to payables</th><td>40</td><td>$4,800</td></tr><tr><th scope="row">Accrued at close</th><td>30</td><td>$3,600</td></tr><tr><th scope="row">December total</th><td>70</td><td>$8,400</td></tr></tbody></table>
 <div class="links"><a href="../close/#entries">Journal entries</a><a href="../close/Close.xlsx">Excel model</a><a href="../close/Requirements.pdf">Matching rules</a></div></article>
-<article><div class="eyebrow">Financial statements · Excel</div>
-<h2>Did Loblaw’s retail margin improve?</h2>
-<p>Loblaw’s retail gross margin fell 11.9 basis points in the fourth quarter of 2025. The quarter had an extra week. Using Loblaw’s estimate to remove that week turns the decline into a gain of 10.2 basis points. Assign another $16 million of gross profit to that week and the gain disappears.</p>
+<article class="exhibit"><div class="eyebrow">Financial statements · Excel</div>
+<h2><a href="../loblaw/#testcase">Loblaw’s extra week of sales</a></h2>
+<p>Loblaw’s fourth quarter of 2025 had 13 weeks. A year earlier it had 12. I used Loblaw’s estimate to compare equal periods. Assign another $16 million of gross profit to the extra week and the gain disappears.</p>
+<figure class="case-chart change"><figcaption>Change in retail gross margin, in basis points</figcaption><dl><div><dt>13 vs. 12 weeks</dt><dd><span aria-hidden="true"><i style="width:45.7692%" class="loss"></i></span><b>−11.9</b></dd></div><div><dt>12 vs. 12, estimated</dt><dd><span aria-hidden="true"><i style="width:39.2308%"></i></span><b>+10.2</b></dd></div></dl></figure>
 <div class="links"><a href="../loblaw/#testcase">Test the estimate</a><a href="../loblaw/Loblaw.xlsx">Excel model</a><a href="../loblaw/Loblaw-Q4.pdf">Brief</a></div></article>
 </div>
+<article class="ledger-case related-case"><div><div class="eyebrow">Reconciliation · Excel</div>
+<h2><a href="https://jaysonhoran.github.io/bc-capital-ledger/">Changes in B.C.’s capital estimates</a></h2></div>
+<div><p>Between Budget 2016 and Budget 2026, the estimated cost of projects on the list rose by $57.871 billion. I traced $16.948 billion to revisions and the other $40.923 billion to projects entering and leaving the list. In the workbook, select a report to see the changes by project.</p>
+<div class="links"><a href="https://jaysonhoran.github.io/bc-capital-ledger/">B.C. Capital Ledger</a><a href="../BC-Capital-Reconciliation.xlsx">Excel model</a><a href="https://jaysonhoran.github.io/bc-capital-ledger/Capital-Ledger.pdf">Research paper</a></div></div></article>
 <p class="related">Salesforce’s outstanding share count appeared to rise 2.02% in fiscal 2023. <a href="../shares/#salesforce">Reconciling treasury shares</a> showed it fell 0.81%.</p>
 <div class="also"><nav class="paths" aria-label="Selected work by field"><a href="../systems/">Business systems</a><a href="../planning/">FP&amp;A</a></nav>
 <a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/selections.py">Reproduce the figures in Python</a>

@@ -1,22 +1,21 @@
 # Accounting and information systems
 
-**Jayson M.S. Horan** · [Portfolio](https://jaysonhoran.github.io/) · [One-page overview](Jayson-Horan-Selected-Work.pdf) · [About me](https://jaysonhoran.github.io/about/)
+**Jayson M.S. Horan** · [Portfolio](https://jaysonhoran.github.io/) · [One-page overview](https://jaysonhoran.github.io/Jayson-Horan-Selected-Work.pdf) · [About me](https://jaysonhoran.github.io/about/)
 
 I graduated from UBC Sauder in 2026 with a Bachelor of Commerce in Accounting and Business Technology Management. I made the Dean’s List. This repository contains the data, calculations and tests behind my financial reporting, accounting controls and forecasting work.
 
 ## Selected work
 
-[Accounting and financial reporting](https://jaysonhoran.github.io/accounting/) · [Business systems and controls](https://jaysonhoran.github.io/systems/) · [Financial planning and analysis](https://jaysonhoran.github.io/planning/)
+| Field | Example | One-page PDF |
+| --- | --- | --- |
+| [Accounting](https://jaysonhoran.github.io/accounting/) | Reconciling a $7 million restatement in Orillia’s financial statements | [Accounting](https://jaysonhoran.github.io/accounting/Jayson-Horan-Accounting.pdf) |
+| [Business systems](https://jaysonhoran.github.io/systems/) | Matching 38 Toronto programs across two reports in Power Query | [Systems](https://jaysonhoran.github.io/systems/Jayson-Horan-Business-Systems.pdf) |
+| [Financial planning and analysis](https://jaysonhoran.github.io/planning/) | Comparing six forecasting rules on 135 sales forecasts | [FP&A](https://jaysonhoran.github.io/planning/Jayson-Horan-Financial-Planning.pdf) |
 
-Run `python -B selections.py` to reproduce the Orillia reconciliation, quantify the effect of joining Toronto programs by name and score six revenue estimates with equal forecast weights and equal dollar weights, leaving each company out in turn.
+[Browse by skill](https://jaysonhoran.github.io/#skills) · [Preview six Excel worksheets](https://jaysonhoran.github.io/#skill=excel)
 
 - **[B.C. Capital Ledger](https://jaysonhoran.github.io/bc-capital-ledger/)**. Search 3,760 entries in 85 B.C. financial reports and 76 Major Projects Inventory workbooks. Trace estimates to the original tables and see how I reconciled changes in project costs between Budget 2016 and Budget 2026. [Excel model](https://jaysonhoran.github.io/BC-Capital-Reconciliation.xlsx) · [Research paper](https://jaysonhoran.github.io/bc-capital-ledger/Capital-Ledger.pdf) · [Database and code](https://github.com/JaysonHoran/bc-capital-ledger).
-
-  In the workbook, choose a report in **Projects → C5**. The default comparison shows Site C rising from $10.7 billion to $16 billion. Each amount on **Estimates** links to its source page.
-
-  To reproduce all 40 comparisons, download the [SQLite database](https://jaysonhoran.github.io/bc-capital-ledger/inventory/combined.sqlite) and [SQL query](BC-Capital-Reconciliation.sql) to the same folder. Run `sqlite3 -header -column combined.sqlite ".read BC-Capital-Reconciliation.sql"`. In CAD millions, net revisions total 16,948 and additions less removals total 40,923. The residual measures the change in the gap between each printed total and the sum of its rows.
-
-- **[Choosing which flagged payments to review](https://jaysonhoran.github.io/shortlists/)** Two rules each pick 50 of 500 possible duplicates. A comparison of the 30 cases where they disagree shows how a rule can catch more duplicates worth less money. [Use the offline kit](shortlists/shortlists.zip) or [check the exact bounds](shortlists/Method.md).
+- **[Choosing which flagged payments to review](https://jaysonhoran.github.io/shortlists/)**. Two rules each pick 50 of 500 possible duplicates. A comparison of the 30 cases where they disagree shows how a rule can catch more duplicates worth less money. [Use the offline kit](shortlists/shortlists.zip) or [check the exact bounds](shortlists/Method.md).
 - **[A $7,200 invoice is on hold](https://jaysonhoran.github.io/close/)**. A corrected invoice moves $3,600 from accrued liabilities to payables only when it posts. Follow the [requirements](close/Requirements.pdf) through [twelve acceptance tests](close/Tests.csv), the [Excel model](close/Close.xlsx) and the [SQL query](close/Match.sql). [Run the checks](close/README.md).
 - **[Orillia’s $7 million adjustment](https://jaysonhoran.github.io/offsets/)**. The [Excel reconciliation](offsets/Orillia.xlsx) shows how a landfill liability explains why the city and the province show different amounts for the same year. The [SQL query](offsets/screen.sql) compares two checks on 2,565 pairs of municipal returns. [Reproduce the results](offsets/README.md) or read the [one-page reconciliation](offsets/Orillia.pdf).
 - **[Two ledgers agree on $60,000](https://jaysonhoran.github.io/controls/)**. Follow a late message on trade 106, then compare the [query](controls/Reconcile.sql) with its [test cases](controls/check.py). The [offline comparison tool](https://jaysonhoran.github.io/controls/compare/) includes two editable files of fictional trades.
@@ -56,6 +55,14 @@ python -B verify.py
 ```
 
 The checks compare the original forecast ZIP with the bundled files, recompute the thresholds and test the interactive reports, saved model results and source calculations. They do not fetch fresh filings. Source documents, assumptions and exclusions are linked from the studies. Keep the original line endings when verifying the record.
+
+Run `python -B selections.py` to reproduce the Orillia reconciliation, quantify the effect of joining Toronto programs by name and score six revenue estimates with equal forecast weights and equal dollar weights, leaving each company out in turn.
+
+### B.C. capital reconciliation
+
+In the workbook, choose a report in **Projects → C5**. The default comparison shows Site C rising from $10.7 billion to $16 billion. Each amount on **Estimates** links to its source page.
+
+To reproduce all 40 comparisons, download the [SQLite database](https://jaysonhoran.github.io/bc-capital-ledger/inventory/combined.sqlite) and [SQL query](BC-Capital-Reconciliation.sql) to the same folder. Run `sqlite3 -header -column combined.sqlite ".read BC-Capital-Reconciliation.sql"`. In CAD millions, net revisions total 16,948 and additions less removals total 40,923. The residual measures the change in the gap between each printed total and the sum of its rows.
 
 Independent work by Jayson M.S. Horan. Third-party data and documents retain their original terms.
 

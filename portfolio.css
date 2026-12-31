@@ -55,9 +55,9 @@ p+p{margin-top:13px}
 .part p{font-size:16px;color:var(--muted)}
 .entries{display:grid;grid-template-columns:1fr 1fr;gap:0 6%}
 @media(min-width:691px){
- #exercises article{display:flex;flex-direction:column}
- #exercises article p{margin-bottom:16px}
- #exercises article .links{margin-top:auto;gap:5px 15px}
+ #exercises .practice article{display:flex;flex-direction:column}
+ #exercises .practice article p{margin-bottom:16px}
+ #exercises .practice article .links{margin-top:auto;gap:5px 15px}
 }
 article{min-width:0;border-top:1px solid var(--rule);padding:24px 0 33px}
 article h3{margin:8px 0 12px}
@@ -521,3 +521,156 @@ html:has(#skills[open]){overflow:hidden}
  .personal{display:block}.personal figure{margin-top:15px;break-inside:avoid;print-color-adjust:exact}
  .about{padding:15px 0}.profiles a{break-inside:avoid}
 }
+
+/* December close */
+#closing{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding-bottom:26px}
+#closing .expense{min-width:0;font-size:15px}
+.expense figcaption,.expense dl,.expense dl div{display:flex;justify-content:space-between;align-items:baseline;gap:4px 13px}
+.expense figcaption{font-weight:600;font-size:17px;line-height:1.25}
+.expense figcaption strong{color:var(--green);font:normal 26px/1 var(--serif)}
+#invoice-stages:not([hidden]){display:flex;gap:0;border:1px solid #86a99e;border-radius:4px;margin-top:15px;background:#fff}
+#invoice-stages button{flex:1;padding:6px 3px;border:none;min-height:39px;font-weight:600;background:none;font-size:15px}
+#invoice-stages button+button{border-left:1px solid #9ab3aa;border-radius:0}
+#invoice-stages button:first-child{border-radius:3px 0 0 3px}
+#invoice-stages button:last-child{border-radius:0 3px 3px 0}
+#invoice-stages button[aria-pressed=true]{background:var(--green);text-decoration:none;color:white}
+#invoice-stages button:focus-visible{z-index:1}
+.allocation{height:11px;background:#b54d27;margin:17px 0 6px}
+.allocation i{display:block;background:#137261;height:100%;width:57.142857%}
+.posted .allocation i{width:100%}
+.expense dl{margin:0}
+.expense dl div{flex:1;justify-content:flex-start;gap:4px 8px;flex-wrap:wrap}
+.expense dl div+div{justify-content:flex-end;text-align:right}
+.expense dd{margin:0;font-weight:650}
+.expense dt:before{content:"";background:#137261;width:.59em;height:.59em;display:inline-block;margin-right:6px}
+.expense dl>div+div dt:before{background:#b54d27}
+#closing .expense p{font-size:15px;color:var(--muted);margin:12px 0 0;line-height:1.45;min-height:2.9em}
+.home #exercises .practice{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3.6%}
+#exercises .practice h3{font-size:clamp(24px,2.15vw,28px)}
+#exercises .practice article .links{gap:4px 14px}
+@media screen and (min-width:856px) and (max-width:1110px){
+ #exercises .practice .cat{font-size:11px;letter-spacing:.065em}
+ #exercises .practice p{font-size:16px}
+ #exercises .practice article .links{font-size:14px;column-gap:12px}
+ .expense dl div{flex-direction:column}
+ .expense dl div+div{align-items:flex-end}
+}
+@media(max-width:855px){
+ .home #exercises .practice{display:block}
+ #closing{grid-template-columns:1fr;gap:21px}
+ #exercises .practice h3{font-size:26px}
+ #closing .expense dl{font-size:14px}
+}
+@media(max-width:470px){
+ .expense dl div{flex-direction:column}
+ .expense dl div+div{align-items:flex-end}
+ #invoice-stages button{font-size:14px;min-height:42px}
+ #closing .expense p{min-height:4.35em}
+}
+@media(max-width:365px){
+ #closing .expense dl{font-size:13px}
+ #closing .expense dl div{width:47%}
+ #closing .expense dl{gap:4px}
+ #closing .expense p{min-height:5.8em}
+}
+/* Selected cases */
+.selected .exhibit h2 a,.selected .related-case h2 a{color:inherit;text-decoration:none}
+.selected .exhibit h2 a:hover,.selected .related-case h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:var(--green)}
+.selected .entries .exhibit figure,.selected .entries .exhibit table{margin-top:auto}
+.selected .entries .exhibit .links{margin-top:14px;gap:4px 19px}
+.exhibit figcaption,.case-table caption{font-size:15px;font-weight:650;text-align:left;line-height:1.38;color:var(--green);padding-bottom:9px}
+.case-chart,.case-table{color:var(--ink);width:100%;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}
+.case-table{border-collapse:collapse}
+.case-table :is(th,td){text-align:right;font-weight:400;border-block:1px solid var(--rule);padding:7px 5px}
+.case-table th:first-child{text-align:left;padding-left:0}
+.case-table :is(th,td):last-child{padding-right:0;white-space:nowrap}
+.case-table thead th{font-size:14px;color:var(--muted);font-weight:600}
+.case-table.sum tbody tr:last-child>*{font-weight:650;color:var(--green)}
+.case-table.tests :nth-child(2){text-align:left}
+.case-table.tests td:last-child{font-weight:600}
+.case-chart dl{margin:0;border-block:1px solid var(--rule)}
+.case-chart dl div,.case-chart dd{display:grid;align-items:center;column-gap:12px}
+.case-chart dl div{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);min-height:46px}
+.case-chart.change dl div:first-child:nth-last-child(2),.case-chart.change dl div:first-child:nth-last-child(2)+div{min-height:69px}
+.case-chart dd{margin:0;height:100%;grid-template-columns:1fr 58px;text-align:right}
+.case-chart span{height:100%;position:relative}
+.case-chart .loss{background:#b54d27}
+.case-chart i{position:absolute;top:calc(50% - 6px);height:12px;background:#137261;left:0}
+.case-chart.change span:before{content:"";height:100%;position:absolute;left:50%;border-left:1px solid #728b83}
+.case-chart.change i{left:50%}
+.case-chart.change i.loss{left:auto;right:50%}
+.case-chart.count dl div{grid-template-columns:48% 1fr}
+.case-chart.count dd{grid-template-columns:1fr 24px}
+.case-chart.count i{background:#68988c}
+.case-chart.count dl div:first-child i{background:var(--green)}
+.case-chart.count dl div:first-child{font-weight:600}
+.selected .related-case{border-top:1px solid var(--rule);border-bottom:0;display:grid;grid-template-columns:32% 1fr;gap:5%;padding:26px 0;align-items:start}
+.selected .related-case .links{margin-top:12px;column-gap:17px}
+.selected .related-case h2{font-size:clamp(25px,2.15vw,30px);margin-bottom:0}
+@media screen and (min-width:821px) and (max-width:1020px){
+ .selected .entries .exhibit .links{gap:4px 14px;font-size:14px}
+ .case-chart,.case-table{font-size:14px}
+ .case-chart.count dl div{grid-template-columns:47% 1fr}
+ .case-chart dd{grid-template-columns:1fr 51px;column-gap:6px}
+}
+@media(max-width:820px){
+ .selected .related-case{display:block;padding:22px 0}
+ .selected .related-case h2{margin-bottom:12px}
+ .case-chart.change dl div:first-child:nth-last-child(2),.case-chart.change dl div:first-child:nth-last-child(2)+div{min-height:50px}
+}
+@media(max-width:480px){
+ .case-chart,.case-table{font-size:14px}
+ .case-table :is(th,td){padding:8px 2px}
+ .case-chart dl div{grid-template-columns:41% 1fr}
+ .case-chart dl div,.case-chart dd{column-gap:6px}
+ .case-chart dd{grid-template-columns:1fr 50px}
+ .case-chart dt{padding-block:5px}
+ .selected .entries .exhibit .links{gap:4px 15px}
+}
+@media print{
+ #closing,.selected .related-case{display:block}
+ #closing .expense{margin-top:12pt}
+ .case-table,.case-chart,.expense{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}
+ #invoice-stages:not([hidden]){display:none}
+ .selected .related-case h2{font-size:18pt;margin-bottom:9pt}
+ .selected .exhibit p{margin-bottom:10pt}
+}
+
+/* The original worksheet is loaded only when its preview is opened. */
+#samples li>div+div{align-items:center;gap:clamp(12px,2vw,18px)}
+#samples button,#sheet-preview button{background:none;border:0;font:inherit;color:var(--green);padding:4px 0;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#88a99e}
+#samples button{min-height:35px}
+#samples button:hover,#sheet-preview button:hover{color:var(--accent);text-decoration-color:currentColor}
+#skills.show-sheet{width:min(1090px,96vw);max-width:96vw;max-height:95vh;max-height:95dvh;margin-top:2.5vh;margin-top:2.5dvh;background:white;overflow:hidden}
+#sheet-preview:not([hidden]){display:flex;flex-direction:column;min-height:0;max-height:95vh;max-height:95dvh}
+.sheet-head{background:var(--paper);border-bottom:1px solid var(--rule);padding:2px 25px 5px;font-size:15px;font-weight:600}
+.sheet-head h2{font-size:clamp(22px,3.6vw,34px);margin:1px 0 2px}
+.sheet-head .row{gap:4px 18px}
+#sheet-preview .row:first-child button{text-decoration:none}
+#sheet-preview .row:first-child button:hover{text-decoration:underline}
+.sheet-tools{justify-content:flex-start}
+.sheet-tools>span:first-child{color:var(--muted);font-weight:450}
+#sheet-file{margin-left:auto}
+#sheet-window{overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;min-height:0}
+#sheet-window:focus-visible{outline-offset:-3px}
+#sheet-image{display:block;width:100%;cursor:zoom-in}
+.enlarged #sheet-image{width:max(1110px,150%);max-width:none;cursor:zoom-out}
+#sheet-caption{margin:0;max-width:none;font-size:16px;line-height:1.44;padding:12px 25px 15px;border-top:1px solid var(--rule);background:var(--light);color:var(--ink)}
+@media(max-width:670px){
+  #samples li>div+div{gap:clamp(10px,5vw,22px)}
+  .sheet-head{padding:3px 14px;font-size:14px}
+  .sheet-head .row{gap:0 10px}
+  #sheet-caption{font-size:15px;padding:12px 14px}
+  #sheet-window{scrollbar-gutter:auto}
+  #sheet-preview:not([hidden]){min-height:min(570px,89vh);min-height:min(570px,89dvh)}
+  #sheet-window{flex:1;display:grid;align-items:center;justify-items:start;grid-template-columns:100%}
+}
+@media(max-width:375px){.sheet-tools>span:first-child{display:none}}
+@media(max-height:450px),(max-height:565px) and (orientation:landscape){
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;gap:0 12px;flex-wrap:wrap;padding:3px 13px}
+  .sheet-head h2,.sheet-tools>span:first-child,#sheet-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #sheet-preview:not([hidden]){min-height:0}
+}
+@media(min-width:731px){.fields{align-items:start}}
+@media screen and (min-width:856px){#exercises .practice h3{min-height:2.24em}}
+.skip:not(:focus){clip-path:inset(50%)}
