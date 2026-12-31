@@ -24,9 +24,9 @@
 <link rel="stylesheet" href="portfolio.css">
 <noscript><style>article details{display:none}</style></noscript>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header id="top">
+<header id="top" class="masthead">
 <div class="identity"><a class="brand" href="./"><img src="mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
 <a class="profile" href="https://www.linkedin.com/in/jayson-horan" rel="me noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
 <nav aria-label="Portfolio">
@@ -34,14 +34,20 @@
 </nav></header>
 <main id="main">
 <div class="intro">
-<div>
+<div class="lead">
 <h1>Accounting and information systems</h1>
-<p>I graduated from UBC Sauder in 2026 with a Bachelor of Commerce in Accounting and Business Technology Management.</p>
-<p class="distinction">Dean’s List</p>
 <p>I use Excel, SQL and Python to reconcile financial statements, explain budget variances and find errors that slip through when <a href="controls/">the totals agree</a>.</p>
-<nav class="paths" aria-label="Selected work by field"><a href="accounting/">Accounting</a><a href="systems/">Business systems</a><a href="planning/">FP&amp;A</a></nav>
-<div class="links"><a class="btn" id="browse" href="#work">View work ↓</a><a href="Jayson-Horan-Selected-Work.pdf">One-page portfolio (PDF)</a></div>
+<div class="education">
+<div><strong>UBC Sauder</strong><span>BCom 2026</span><span>Dean’s List</span></div>
+<p>Accounting and Business Technology Management</p>
 </div>
+<div class="links"><a class="btn" id="browse" href="#work">View work ↓</a><a href="Jayson-Horan-Selected-Work.pdf"><span class="long">One-page portfolio</span><span class="short">Portfolio</span> <span>(PDF)</span></a></div>
+</div>
+<nav class="fields" aria-label="Selected work by field">
+<a href="accounting/"><b>Accounting <span aria-hidden="true">→</span></b><span>Financial reporting and month-end close</span></a>
+<a href="systems/"><b>Business systems <span aria-hidden="true">→</span></b><span>Data integration and acceptance testing</span></a>
+<a href="planning/"><b>FP&amp;A <span aria-hidden="true">→</span></b><span>Forecasting and variance analysis</span></a>
+</nav>
 <aside class="feature" aria-labelledby="feature">
 <div class="eyebrow">Featured project &nbsp; / &nbsp; 2006–2026</div>
 <h2 id="feature"><a style="font:inherit" href="https://jaysonhoran.github.io/bc-capital-ledger/">B.C. Capital Ledger ↗</a></h2>
@@ -55,20 +61,37 @@
 <div class="ledger-links"><a href="https://jaysonhoran.github.io/bc-capital-ledger/">Search projects →</a><a href="https://jaysonhoran.github.io/bc-capital-ledger/inventory/combined.sqlite" aria-label="Download the B.C. Capital Ledger database (SQLite)">Database</a><a href="https://github.com/JaysonHoran/bc-capital-ledger">Source code</a></div>
 </aside></div>
 <dialog id="skills" aria-labelledby="by-skill">
-<div class="row"><h2 id="by-skill">Work by skill</h2><form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form></div>
-<ul>
-<li><span>Excel · SQL</span><a href="https://jaysonhoran.github.io/bc-capital-ledger/#analysis">B.C. Capital Ledger</a><a href="BC-Capital-Reconciliation.xlsx" download aria-label="Model (.xlsx) · B.C. Capital Ledger">Model (.xlsx)</a></li>
-<li><span>Excel</span><a href="loblaw/">Loblaw’s retail margin</a><a href="loblaw/Loblaw.xlsx" download aria-label="Model (.xlsx) · Loblaw’s retail margin">Model (.xlsx)</a></li>
-<li><span>Excel</span><a href="offsets/">Orillia’s landfill liability</a><a href="offsets/Orillia.xlsx" download aria-label="Model (.xlsx) · Orillia’s landfill liability">Model (.xlsx)</a></li>
-<li><span><abbr title="User acceptance testing">UAT</abbr></span><a href="close/#tests">Test invoice controls</a><a href="close/Requirements.pdf" aria-label="Requirements and acceptance tests · Invoice matching">Specification</a></li>
-<li><span>SQL</span><a href="controls/">Reconcile two trade ledgers</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql" aria-label="SQL query · Reconcile two trade ledgers">SQL query</a></li>
-<li><span>Power Query</span><a href="toronto/">Toronto’s capital budget</a><a href="toronto/Toronto.xlsx" download aria-label="Excel workbook · Toronto’s capital budget">Model (.xlsx)</a></li>
-<li><span>Power BI · DAX</span><a href="variance/">Rank 38 capital programs</a><a href="variance/Review.dax.txt" aria-label="DAX measures · Rank 38 capital programs">DAX query</a></li>
-<li><span>DAX</span><a href="freight/">CN’s freight revenue</a><a href="freight/Freight.dax.txt" aria-label="DAX query · CN’s freight revenue">DAX query</a></li>
-<li><span>Python</span><a href="treasury/">Schedule invoice payments</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py" aria-label="Python code · Schedule invoice payments">Python code</a></li>
-<li><span>Sampling</span><a href="shortlists/">Check 50 of 500 payments</a><a href="shortlists/shortlists.zip" download aria-label="Offline kit · Review lists">Offline kit</a></li>
-<li><span>SQL · Python</span><a href="forecasts/">Test sales forecasts</a><a href="record/" aria-label="Forecast record · Test sales forecasts">Forecast record</a></li>
-<li><span>Planning</span><a href="forecast-cost/">When to trust the midpoint</a><a href="forecast-cost/forecast-cost.zip" download aria-label="Study files · Forecast cost">Study files</a></li>
+<div class="directory-head">
+<div class="row"><h2 id="by-skill" tabindex="-1" autofocus>Browse by skill</h2><form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">×</span></button></form></div>
+<div class="find-work">
+<label><span>Skill</span><select id="skill">
+<option value="">All skills</option>
+<option>Excel</option><option>SQL</option><option>Python</option><option>Power Query</option><option>Power BI</option><option>DAX</option><option>Financial reporting</option><option>Forecasting</option><option>Controls</option><option>Sampling</option><option value="UAT">Testing (UAT)</option>
+</select></label>
+<label><span>Search</span><input type="search" id="keyword" autocomplete="off" placeholder="Company or topic"></label>
+</div>
+<div class="index-status"><span role="status" id="matches"></span><button type="button" id="clear" hidden>Clear filters</button></div>
+</div>
+<ul id="samples" tabindex="0" aria-label="Work samples">
+<li data-tags="Excel|SQL" data-terms="database bc capital projects database british columbia"><div><a href="https://jaysonhoran.github.io/bc-capital-ledger/#analysis">B.C. Capital Ledger</a><span>Excel · SQL</span></div><div><a href="BC-Capital-Reconciliation.xlsx" download aria-label="Workbook · B.C. Capital Ledger">Workbook</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/BC-Capital-Reconciliation.sql" aria-label="SQL · B.C. Capital Ledger">SQL</a></div></li>
+<li data-tags="Excel|Power Query" data-terms="fp&amp;a financial planning analysis btm mis business systems forecast variance municipal matching joins programs"><div><a href="toronto/">Toronto’s capital budget</a><span>Excel · Power Query</span></div><div><a href="toronto/Toronto.xlsx" download aria-label="Workbook · Toronto’s capital budget">Workbook</a><a href="toronto/PowerQuery.txt" aria-label="M query · Toronto’s capital budget">M query</a></div></li>
+<li data-tags="Excel|SQL|Financial reporting" data-terms="accounting database ontario municipal offsetting balances adjustments reconciliation financial reporting"><div><a href="offsets/">Orillia’s landfill liability</a><span>Excel · SQL · Financial reporting</span></div><div><a href="offsets/Orillia.xlsx" download aria-label="Workbook · Orillia’s landfill liability">Workbook</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/offsets/screen.sql" aria-label="SQL · Orillia’s landfill liability">SQL</a></div></li>
+<li data-tags="Excel|SQL|Financial reporting|Controls" data-terms="accounting btm mis business systems database accrual accounting accounts payable visit expenses three way controls"><div><a href="close/">Month-end close and invoice matching</a><span>Excel · SQL · Financial reporting · Controls</span></div><div><a href="close/Close.xlsx" download aria-label="Workbook · Month-end close and invoice matching">Workbook</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/close/Match.sql" aria-label="SQL · Month-end close and invoice matching">SQL</a></div></li>
+<li data-tags="Controls|UAT" data-terms="btm mis business systems user acceptance testing requirements purchase order invoice accounts payable duplicate"><div><a href="close/#tests">Invoice controls and acceptance tests</a><span>Controls · UAT</span></div><div><a href="close/Requirements.pdf" aria-label="Specification · Invoice controls and acceptance tests">Specification</a><a href="close/Tests.csv" download aria-label="Tests · Invoice controls and acceptance tests">Tests</a></div></li>
+<li data-tags="Excel|Financial reporting" data-terms="accounting financial reporting gross profit extra week"><div><a href="loblaw/">Loblaw’s retail margin</a><span>Excel · Financial reporting</span></div><div><a href="loblaw/Loblaw.xlsx" download aria-label="Workbook · Loblaw’s retail margin">Workbook</a><a href="loblaw/Loblaw-Q4.pdf" aria-label="PDF · Loblaw’s retail margin">PDF</a></div></li>
+<li data-tags="Excel|Financial reporting" data-terms="accounting ontario municipal net financial assets restatement reconciliation"><div><a href="balances/">Hamilton’s revised opening balance</a><span>Excel · Financial reporting</span></div><div><a href="balances/Bridge.xlsx" download aria-label="Workbook · Hamilton’s revised opening balance">Workbook</a><a href="balances/Balances.pdf" aria-label="PDF · Hamilton’s revised opening balance">PDF</a></div></li>
+<li data-tags="Power BI|DAX" data-terms="fp&amp;a financial planning analysis fp&amp;a planning municipal capital budget forecasts programs"><div><a href="variance/">Ranking Toronto’s spending variances</a><span>DAX query for Power BI</span></div><div><a href="variance/Review.dax.txt" aria-label="DAX · Ranking Toronto’s spending variances">DAX</a><a href="variance/results.csv" download aria-label="Results · Ranking Toronto’s spending variances">Results</a></div></li>
+<li data-tags="Power BI|DAX" data-terms="fp&amp;a financial planning analysis canadian national railway variance fp&amp;a ton miles carloads"><div><a href="freight/">CN’s freight revenue</a><span>DAX query for Power BI</span></div><div><a href="freight/Freight.dax.txt" aria-label="DAX · CN’s freight revenue">DAX</a><a href="freight/CN.pdf" aria-label="PDF · CN’s freight revenue">PDF</a></div></li>
+<li data-tags="SQL|Python|Financial reporting" data-terms="accounting database oracle meta financial statements accounting cash flow operating assets sec"><div><a href="buybacks/">Share buybacks and cash shortfalls</a><span>SQL · Python · Financial reporting</span></div><div><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/buybacks/periods.sql" aria-label="SQL · Share buybacks and cash shortfalls">SQL</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/buybacks/periods.py" aria-label="Python · Share buybacks and cash shortfalls">Python</a></div></li>
+<li data-tags="SQL|Python|Forecasting" data-terms="fp&amp;a financial planning analysis database revenue guidance fp&amp;a midpoint intel meta amazon accuracy nvidia AMD five below lululemon marvell cloudflare tsmc"><div><a href="forecasts/">Testing company sales forecasts</a><span>SQL · Python · Forecasting</span></div><div><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/forecasts/study.sql" aria-label="SQL · Testing company sales forecasts">SQL</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/forecasts/build.py" aria-label="Python · Testing company sales forecasts">Python</a><a href="record/" aria-label="Record · Testing company sales forecasts">Record</a></div></li>
+<li data-tags="Python|Forecasting" data-terms="fp&amp;a financial planning analysis planning revenue error costs fp&amp;a"><div><a href="forecast-cost/" aria-label="Error costs · When to trust the midpoint">Error costs</a><span>Python · Forecasting</span></div><div><a href="forecast-cost/forecast-cost.zip" download aria-label="Study files · When to trust the midpoint">Study files</a></div></li>
+<li data-tags="Python" data-terms="fp&amp;a financial planning analysis cash flow discounts treasury cash management accounts payable"><div><a href="treasury/">Scheduling invoice payments</a><span>Python</span></div><div><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py" aria-label="Python · Scheduling invoice payments">Python</a></div></li>
+<li data-tags="SQL|Controls" data-terms="btm mis business systems database trades exceptions matching"><div><a href="controls/">Reconciling two trade ledgers</a><span>SQL · Controls</span></div><div><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql" aria-label="SQL · Reconciling two trade ledgers">SQL</a><a href="controls/compare/" aria-label="Offline tool · Reconciling two trade ledgers">Offline tool</a></div></li>
+<li data-tags="Controls|Sampling" data-terms="btm mis business systems sampling controls duplicates review audit"><div><a href="shortlists/">Reviewing possible duplicate payments</a><span>Controls · Sampling</span></div><div><a href="shortlists/shortlists.zip" download aria-label="Offline kit · Reviewing possible duplicate payments">Offline kit</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/shortlists/Method.md" aria-label="Method · Reviewing possible duplicate payments">Method</a></div></li>
+<li data-tags="Financial reporting" data-terms="accounting salesforce broadcom lam research treasury shares buybacks cash flow boeing sec"><div><a href="shares/">Reconciling shares outstanding</a><span>Financial reporting</span></div><div><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/shares/README.md" aria-label="Analysis · Reconciling shares outstanding">Analysis</a></div></li>
+<li data-tags="Financial reporting|Python" data-terms="accounting cash flow nestle interim"><div><a href="ninemonths/">Starbucks and a one-time payment</a><span>Financial reporting · Python</span></div><div><a href="ninemonths/Brief.pdf" aria-label="PDF · Starbucks and a one-time payment">PDF</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/ninemonths/review.py" aria-label="Python · Starbucks and a one-time payment">Python</a></div></li>
+<li data-tags="Financial reporting" data-terms="accounting remeasurement municipal ontario investments reconciliation"><div><a href="remeasurement/">Norfolk County’s investment gain</a><span>Financial reporting</span></div><div><a href="remeasurement/later.csv" download aria-label="Results · Norfolk County’s investment gain">Results</a></div></li>
+<li data-tags="Financial reporting" data-terms="accounting ontario municipal infrastructure"><div><a href="ontario/">Vaughan’s surplus and net financial assets</a><span>Financial reporting</span></div><div><a href="ontario/Surplus.pdf" aria-label="PDF · Vaughan’s surplus and net financial assets">PDF</a><a href="ontario/returns.csv" download aria-label="Returns · Vaughan’s surplus and net financial assets">Returns</a></div></li>
 </ul>
 </dialog>
 <script>
@@ -80,13 +103,75 @@
     btn.className = 'btn skills-btn';
     btn.setAttribute('aria-haspopup','dialog');
     btn.setAttribute('aria-controls','skills');
-    btn.textContent = 'Browse by skill';
+    btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7.4" cy="7.4" r="5.6"/><path d="m11.6 11.6 5 5"/></svg>Browse by skill';
     link.replaceWith(btn);
-    btn.addEventListener('click',()=>box.showModal());
+    const skill = document.getElementById('skill');
+    const query = document.getElementById('keyword');
+    const list = document.getElementById('samples');
+    const clear = document.getElementById('clear');
+    const norm = s=>s.normalize('NFKD').toLowerCase().replace(/\bfp\s*&\s*a\b/g,'fpa').replace(/\bpower\s*bi\b/g,'power bi').replace(/[\u0300-\u036f'’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const rows = [...list.children].map(node=>({
+      node, tags:node.dataset.tags.split('|'),
+      search:norm([node.dataset.terms,...Array.from(node.querySelectorAll('a,span'),a=>a.textContent)].join(' '))
+    }));
+    function filter(){
+      const words=norm(query.value).split(' ');
+      let count=0;
+      for(const row of rows){
+        const visible=(!skill.value||row.tags.includes(skill.value)) && words.every(w=>row.search.includes(w));
+        row.node.hidden=!visible;
+        if(visible)count++;
+      }
+      list.scrollTop=0;
+      box.scrollTop=0;
+      clear.hidden=!query.value&&!skill.value;
+      document.getElementById('matches').textContent=count===0?'No matches':count+(count===1?' work sample':' work samples');
+    }
+    query.addEventListener('input',filter);
+    // Only the selected skill belongs in a shared address. Searches stay local.
+    const targets=new Map([...skill.options].filter(o=>o.value).map(o=>[
+      '#skill='+o.value.toLowerCase().replaceAll(' ','-'),o.value
+    ]));
+    const selected=()=>targets.get(location.hash.toLowerCase());
+    let previous=selected()?'':location.hash;
+    function address(hash){
+      if(location.hash===hash||!/^https?:$/.test(location.protocol))return;
+      try{history.replaceState(history.state,'',location.pathname+location.search+hash)}catch{}
+    }
+    function chooseSkill(){
+      filter();
+      const key=[...targets].find(([,value])=>value===skill.value);
+      address(key?key[0]:previous);
+    }
+    function visit(){
+      const value=selected();
+      if(value){
+        skill.value=value;
+        query.value='';
+        filter();
+        if(!box.open)box.showModal();
+      }else{
+        previous=location.hash;
+        if(box.open)box.close();
+      }
+    }
+    skill.addEventListener('change',chooseSkill);
+    clear.addEventListener('click',()=>{skill.value='';query.value='';chooseSkill();skill.focus()});
+    btn.addEventListener('click',()=>{previous=location.hash;chooseSkill();box.showModal()});
+    box.addEventListener('close',()=>{
+      if(box.open)return;
+      if(selected())address(previous);
+      if(document.activeElement===document.body)btn.focus({preventScroll:true});
+    });
+    window.addEventListener('hashchange',visit);
+    if(selected()){
+      box.querySelector('.directory-head').insertAdjacentHTML('afterbegin','<div class="eyebrow">Jayson M.S. Horan</div>');
+      document.getElementById('by-skill').textContent='Selected work';
+      visit();
+    }
     box.addEventListener('click',e=>{
-      const rect = box.getBoundingClientRect();
-      if(e.target === box && (e.clientX < rect.left || e.clientX > rect.right ||
-          e.clientY < rect.top || e.clientY > rect.bottom)) box.close();
+      const rect=box.getBoundingClientRect();
+      if(e.target===box&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))box.close();
     });
   }
 }
@@ -127,7 +212,7 @@
 <div class="cat">Forecasting · SQL and Python</div>
 <h3><a href="forecasts/">Testing company sales forecasts</a></h3>
 <p>I adjusted each company’s sales forecast using its previous four quarters of results. The adjusted figure beat the midpoint in 104 of 135 comparisons. I recorded ten new forecasts in advance.</p>
-<div class="links"><a href="forecasts/" aria-label="Read the study · Testing company sales forecasts">Read the study →</a><a href="forecasts/Analysis.pdf" aria-label="One-page PDF · Testing company sales forecasts">One-page PDF</a><a href="record/" aria-label="Forecast record · Testing company sales forecasts">Forecast record</a><a href="forecast-cost/">When to trust the midpoint</a></div>
+<div class="links"><a href="forecasts/" aria-label="Read the study · Testing company sales forecasts">Read the study →</a><a href="forecasts/Analysis.pdf" aria-label="One-page PDF · Testing company sales forecasts">PDF</a><a href="record/" aria-label="Forecast record · Testing company sales forecasts">Forecast record</a><a href="forecast-cost/" aria-label="Error costs · When to trust the midpoint">Error costs</a></div>
 <details><summary>Look up a sales forecast</summary><div class="panel"><div class="row"><label class="kicker" for="pick">US$ millions</label><select id="pick" aria-label="Choose company"></select></div><div aria-live="polite" id="facts"></div>
 <a href="forecasts/#locked" id="filing" target="_blank" rel="noopener noreferrer">Company announcement ↗</a>
 <p class="micro">Recorded 24 December 2026. The test compares the adjusted estimate with the midpoint across nine companies, giving each equal weight. NVIDIA is scored separately.</p>
@@ -151,10 +236,16 @@
 <h3><a href="toronto/">Toronto spent $158&nbsp;million more than forecast</a></h3>
 <p>It still finished $1.09 billion under budget. I matched 38 programs across two reports and traced $39.5 million of the difference to bridge rehabilitation.</p>
 <div class="links"><a href="toronto/">Compare programs →</a><a href="toronto/Toronto.pdf" aria-label="One-page PDF · Toronto’s capital spending">One-page PDF</a><a href="variance/">Rank variances</a><a href="toronto/Toronto.xlsx" download aria-label="Excel workbook · Toronto’s capital budget">Excel workbook</a></div></div>
-<table><caption>2025 capital spending compared with forecast</caption>
-<tbody><tr><th scope="row">Transportation Services</th><td>+$160.6 million</td></tr>
-<tr><th scope="row">Other 37 programs combined</th><td>−$2.6 million</td></tr></tbody>
-<tfoot><tr><th scope="row">Citywide</th><td>+$158.0 million</td></tr></tfoot></table>
+<figure class="variance-chart">
+<figcaption>2025 capital spending vs. forecast <span>CAD millions</span></figcaption>
+<dl>
+<div class="bar"><dt>Transportation Services</dt><dd><span aria-hidden="true"><i style="width:48.946%"></i></span><strong>+160.6</strong></dd></div>
+<div class="bar"><dt>Others above forecast</dt><dd><span aria-hidden="true"><i style="width:49.215%"></i></span><strong>+161.5</strong></dd></div>
+<div class="bar down"><dt>Others below forecast</dt><dd><span aria-hidden="true"><i style="width:50.000%"></i></span><strong>−164.1</strong></dd></div>
+<div class="bar"><dt>Citywide</dt><dd><span aria-hidden="true"><i style="width:48.161%"></i></span><strong>+158.0</strong></dd></div>
+</dl>
+<p>The other 37 programs together came in $2.6 million below forecast.</p>
+</figure>
 </article>
 <div class="entries">
 <article id="orillia">
