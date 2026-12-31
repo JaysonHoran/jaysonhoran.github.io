@@ -20,6 +20,8 @@
 <meta property="og:url" content="https://jaysonhoran.github.io/systems/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Business systems and controls", "description": "See how joining two reports by name can distort a budget variance by $6.4 million, test invoice matching rules and trace an out-of-order trade correction in SQL.", "url": "https://jaysonhoran.github.io/systems/", "inLanguage": "en-CA", "image": "https://jaysonhoran.github.io/previews/systems.png", "author": {"@type": "Person", "name": "Jayson M.S. Horan", "url": "https://jaysonhoran.github.io/about/"}, "associatedMedia": {"@type": "DigitalDocument", "url": "https://jaysonhoran.github.io/systems/Jayson-Horan-Business-Systems.pdf", "encodingFormat": "application/pdf"}}</script>
 <link rel="stylesheet" href="../portfolio.css">
+<link rel="stylesheet" href="../workbooks.css">
+<script src="../workbooks.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +39,7 @@
 <div class="eyebrow">Toronto · Power Query</div>
 <h2 id="question">Three name changes, a $6.4 million difference</h2>
 <p>Toronto spent $158.0 million more than its 2025 capital forecast. An inner join on program names puts that figure at $164.4 million. It drops three programs, including Fire Services, which became Toronto Fire Services.</p><p>The missing programs came in <b>$6,407,278 below forecast</b>. I mapped all three names and set the query to stop if a program appears twice or has no match.</p>
-<div class="links"><a href="../toronto/#checks">Test the controls →</a><a href="../toronto/Toronto.xlsx" download>Excel workbook</a><a href="../toronto/PowerQuery.txt">Power Query</a><a href="../variance/">Review the variances</a></div>
+<div class="links"><a href="../toronto/#checks">Test the controls →</a><a data-model="toronto" data-print="../previews/excel-toronto.png" href="../toronto/Toronto.xlsx" download>Excel workbook</a><a href="../toronto/PowerQuery.txt">Power Query</a><a href="../variance/">Review the variances</a></div>
 <details class="calculation"><summary>Check the three matches</summary>
 <table aria-label="Programs with different names and their actual spending less forecast in Canadian dollars">
 <thead><tr><th scope="col">September</th><th scope="col">Year end</th><th scope="col">Variance</th></tr></thead>
@@ -93,4 +95,4 @@ refresh();
 document.querySelector('.choose').hidden=false;
 }
 </script>
-<footer><span>Jayson M.S. Horan · Independent work</span><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></footer><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>
+<footer class="site-end"><span><a href="../about/" aria-label="About Jayson M.S. Horan">Jayson M.S. Horan</a> · Independent work</span><div><a href="https://www.linkedin.com/in/jayson-horan" rel="me noreferrer">LinkedIn ↗</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer><script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script></body></html>

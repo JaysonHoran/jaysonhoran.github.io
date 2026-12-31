@@ -21,6 +21,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Toronto’s 2025 capital spending variances", "description": "Compare Toronto’s 2025 capital forecasts with spending across 38 programs. Rank the variances, trace the amounts to city reports and export a review list.", "url": "https://jaysonhoran.github.io/variance/", "inLanguage": "en-CA", "image": "https://jaysonhoran.github.io/previews/variance.png", "author": {"@type": "Person", "name": "Jayson M.S. Horan", "url": "https://jaysonhoran.github.io/about/"}}</script>
 <link rel="stylesheet" href="../portfolio.css">
 <link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="../workbooks.css">
+<script src="../workbooks.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -98,7 +100,7 @@
 <div id="model">
 <h2>Reproduce the report</h2>
 <p>I matched 38 programs in Power Query and compared three rankings in DAX. The workbook compares the first two rankings for the 37 programs outside Transportation Services.</p>
-<div class="links"><a href="../toronto/Toronto.xlsx" download>Excel workbook</a><a href="../toronto/PowerQuery.txt">Power Query</a><a href="Review.dax.txt">DAX measures</a><a href="results.csv" download>75 results (CSV)</a></div>
+<div class="links"><a data-model="toronto" data-print="../previews/excel-toronto.png" href="../toronto/Toronto.xlsx" download>Excel workbook</a><a href="../toronto/PowerQuery.txt">Power Query</a><a href="Review.dax.txt">DAX measures</a><a href="results.csv" download>75 results (CSV)</a></div>
 <details><summary>Run the model in Power BI Desktop</summary>
 <p>Paste the Power Query code into a blank query’s Advanced Editor. Name the query <b>Capital</b> and apply the changes. In DAX query view, paste the DAX file and run it. I tested the query against Excel’s Data Model.</p>
 <p>Each output row represents one review limit and one group of programs. Compare each row with the saved results. Adding the rows would count the same programs repeatedly.</p>

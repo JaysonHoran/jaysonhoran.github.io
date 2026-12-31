@@ -23,6 +23,8 @@
 <link rel="stylesheet" href="../portfolio.css">
 <link rel="stylesheet" href="review.css">
 <noscript><style>.choice,.ranking{display:none}.explore{display:block}</style></noscript>
+<link rel="stylesheet" href="../workbooks.css">
+<script src="../workbooks.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +38,7 @@
 <div><div class="eyebrow">City of Toronto &nbsp; / &nbsp; 2025 capital budget</div>
 <h1>How did the city spend more and use less of its budget?</h1>
 <p>Toronto spent $158 million more than it forecast in its September report. Its budget went up by $266 million. That left $108 million more unspent than the city expected.</p>
-<div class="links"><a class="btn" href="Toronto.pdf">One-page brief (PDF)</a><a href="#programs">Compare programs ↓</a><a href="Toronto.xlsx" download>Excel workbook</a></div>
+<div class="links"><a class="btn" href="Toronto.pdf">One-page brief (PDF)</a><a href="#programs">Compare programs ↓</a><a data-model="toronto" data-print="../previews/excel-toronto.png" href="Toronto.xlsx" download>Excel workbook</a></div>
 </div>
 <figure class="bars">
 <figcaption>Full-year capital spending <span>CAD</span></figcaption>
@@ -172,7 +174,7 @@
 </details></section>
 </main>
 
-<footer><span>Jayson M.S. Horan · Independent work</span><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<footer class="site-end"><span><a href="../about/" aria-label="About Jayson M.S. Horan">Jayson M.S. Horan</a> · Independent work</span><div><a href="https://www.linkedin.com/in/jayson-horan" rel="me noreferrer">LinkedIn ↗</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
 <script type="application/json" id="figures">[["GRAND TOTAL",6429542422,5445346119,6695842880,5603384440,2,2],["Transportation Services",672639525,587983298,779379067,748598316,1,1],["Housing Secretariat",624376554,533163016,716149762,599265813,1,1],["Toronto Transit Commission",1724446060,1638502278,1710672259,1586689533,2,2],["Toronto Water",1224212122,857877230,1222407982,831721979,2,2],["Toronto Public Library",62450171,58984512,90084497,85001111,2,2],["Parks and Recreation",425826667,384638175,448458867,409176591,1,1],["Fleet Services",163263654,161879264,177310314,177310184,1,1],["Waterfront Revitalization Initiative",148795305,104658957,148980862,90779378,1,1],["Corporate Real Estate Management",260221637,228958766,259875424,242016853,1,1],["Environment, Climate and Forestry",24439532,15732402,24439532,3866013,1,1],["Toronto Police Service",126771615,103127322,130591272,91358902,2,2],["Transit Expansion",173481332,92694411,173481332,81968039,1,1],["Exhibition Place",113214108,112214108,114571126,104909968,2,2],["Toronto & Region Conservation Authority",29085327,29085327,29085327,22971509,2,2],["Technology Services",86695159,82744301,92709644,88199249,1,1],["Seniors Services and Long-Term Care",18125425,11456260,23711542,16640856,1,1],["Financial Operations and Control",43797934,32227709,43797934,27968212,1,1],["Toronto Shelter and Support Services",157244850,127256586,160939722,130845189,1,1],["Toronto Zoo",50684418,48110978,50684418,44636242,2,2],["Toronto Paramedic Services",30004680,23704680,30004680,20671221,1,1],["Children's Services",11664094,11124523,11664094,8118174,1,1],["Toronto Parking Authority",55903125,49898476,55903125,47142656,2,2],["Economic Development and Culture",37907043,18330412,38457102,15766623,1,1],["Toronto Fire Services",27097501,12244300,27097501,9961465,1,1],["Solid Waste Management Services",75039311,71996642,75039311,73442198,2,2],["City Planning",8629346,5847795,8629345,4408108,1,1],["Spadina Subway Extension",7296231,6229580,5754312,5441967,2,2],["Scarborough Subway Extension",16720363,14523000,15380637,15064848,2,2],["Toronto Cyber Security",7921600,5582412,7921600,5236040,1,1],["City Clerk's Office",4739527,3173351,4739527,2882752,2,2],["Toronto Public Health",7414934,5697257,7414934,5550522,2,2],["Office of the Chief Financial Officer and Treasurer",3259676,2159393,3259676,2294447,1,1],["Corporate Initiatives",1008660,720000,1008660,694029,2,2],["Customer Experience",3400000,1976000,4472557,1952557,1,1],["Accountability Offices",730000,500000,730000,494734,2,2],["Transit Studies*",282539,251000,282539,245766,2,2],["Sankofa Square",152397,92397,152397,92397,2,2],["Toronto Employment & Social Services",600000,0,600000,0,1,1]]</script>
 <script src="compare.js"></script>
 <script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script>

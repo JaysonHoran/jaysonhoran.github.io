@@ -23,6 +23,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="close.css">
 <noscript><style>.live{display:none!important}</style></noscript>
+<link rel="stylesheet" href="../workbooks.css">
+<script src="../workbooks.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +38,7 @@
 <div><div class="eyebrow">Three-way matching &nbsp; / &nbsp; Fictional case in CAD</div>
 <h1>How much of a $7,200 invoice belongs in December?</h1></div>
 <div><p>We ordered 100 maintenance visits at $120 each. By December 31, Facilities had signed off on 70. Accounting had already posted an invoice for 40. The contractor billed us for another 60.</p>
-<div class="links"><a class="btn" href="Close.xlsx" download>Excel model ↓</a><a href="Requirements.pdf">One-page specification</a><a href="#tests">Acceptance tests</a></div></div>
+<div class="links"><a data-model="close" data-print="../previews/excel-close.png" class="btn" href="Close.xlsx" download>Excel model ↓</a><a href="Requirements.pdf">One-page specification</a><a href="#tests">Acceptance tests</a></div></div>
 </div>
 <section id="match" aria-label="December 31 invoice review" tabindex="-1">
 <div class="presets live" role="group" aria-label="Compare three versions of the same order">
@@ -145,7 +147,7 @@
 ]</script>
 
 </main>
-<footer><span>Jayson M.S. Horan · Independent work</span><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+<footer class="site-end"><span><a href="../about/" aria-label="About Jayson M.S. Horan">Jayson M.S. Horan</a> · Independent work</span><div><a href="https://www.linkedin.com/in/jayson-horan" rel="me noreferrer">LinkedIn ↗</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io">Data and code on GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
 <script src="close.js"></script>
 <script>if(location.protocol==='file:')for(const a of document.links)if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'</script>
 </body></html>
