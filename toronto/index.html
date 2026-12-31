@@ -27,9 +27,9 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header id="top" class="masthead">
-<a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
+<span class="project-path"><a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a><a href="../systems/" class="field-home" aria-label="Business systems · Selected work">Business systems <span aria-hidden="true">→</span></a></span>
 <nav aria-label="Portfolio">
-<a href="../#work">Companies</a><a href="../#cities">Cities</a><a href="../#exercises">Controls</a><a href="../record/">Forecasts</a><a href="../about/">About</a>
+<a href="../#work">Companies</a><a href="../#cities">Cities</a><a href="../#exercises">Controls</a><a href="../forecasts/">Forecasts</a><a href="../about/">About</a>
 </nav></header>
 <main id="main">
 <div class="intro">
@@ -111,6 +111,41 @@
 <p>I’d match each budget revision to the project’s approval and construction schedule before using the $158 million difference to adjust another forecast.</p>
 <div class="links"><a href="../variance/">Choose which programs to review →</a></div></div>
 </div></section>
+<section id="checks" aria-labelledby="checks-title">
+<div class="part"><h2 id="checks-title">Two errors the total won’t catch</h2></div>
+<div class="check-layout">
+<div>
+<p>I tested what would happen if I moved $1 million from Transportation Services to Toronto Water in a copy of the year-end report. The totals still agree. Both programs are wrong.</p>
+<div id="try-check" hidden>
+<label for="change">Test a change to the year-end data</label>
+<select id="change">
+<option value="transfer">Move $1 million between programs</option>
+<option value="total">Raise one amount by $1</option>
+<option value="blank">Remove an amount</option>
+<option value="duplicate">Repeat a program name</option>
+<option value="unknown">Use an unrecognised name</option>
+<option value="original">Use the original figures</option>
+</select>
+</div>
+<p class="check-source">This simulation repeats the checks in my <a href="PowerQuery.txt">Power Query</a> and compares each entry with the <a href="programs.csv" download>original rows</a>. The changes apply only to this example.</p>
+</div>
+<div class="check-report" aria-live="polite" aria-atomic="true">
+<table><caption id="trial-caption">Year-end spending · CAD</caption>
+<thead><tr><th scope="col">Program</th><th scope="col">Original</th><th scope="col">Test copy</th></tr></thead>
+<tbody id="trial-rows">
+<tr><th scope="row">Transportation Services</th><td>$748,598,316</td><td>$747,598,316</td></tr>
+<tr><th scope="row">Toronto Water</th><td>$831,721,979</td><td>$832,721,979</td></tr>
+<tr><th scope="row">All 38 programs</th><td>$5,603,384,441</td><td>$5,603,384,441</td></tr>
+</tbody></table>
+<dl><div><dt>Power Query checks</dt><dd id="trial-query">Pass</dd></div><div><dt>Compared with source</dt><dd class="issue" id="trial-source">2 differences</dd></div></dl>
+<p id="trial-note">The total hasn’t moved by a dollar. Comparing the two amounts with the source catches both changes.</p>
+</div></div>
+<details><summary>Which checks would stop the report?</summary>
+<p>My query expects 38 distinct programs in each report. Each name must have a match, and each budget and spending amount must be a whole number of dollars. I check both totals against the sums of the published rows.</p>
+<p>I tested a duplicate name, an unmatched name, a missing amount and a one-dollar change in Excel. The query stopped in all four cases. The transfer shows why I also compare each input with the source in <a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/toronto/verify.py">Python</a>.</p>
+<p>The 38 published spending amounts add up to $1 more than the printed citywide total. The test preserves that difference. An exact copy can still contain an error in the original report.</p>
+</details>
+</section>
 <section id="query"><div class="part"><h2>Reproduce the comparison</h2></div>
 <div class="detail">
 <div><h3>Power Query in Excel</h3>

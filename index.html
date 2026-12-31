@@ -30,13 +30,13 @@
 <div class="identity"><a class="brand" href="./"><img src="mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
 <a class="profile" href="https://www.linkedin.com/in/jayson-horan" rel="me noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
 <nav aria-label="Portfolio">
-<a href="#work">Companies</a><a href="#cities">Cities</a><a href="#exercises">Controls</a><a href="record/">Forecasts</a><a href="about/">About</a>
+<a href="#work">Companies</a><a href="#cities">Cities</a><a href="#exercises">Controls</a><a href="forecasts/">Forecasts</a><a href="about/">About</a>
 </nav></header>
 <main id="main">
 <div class="intro">
 <div class="lead">
 <h1>Accounting and information systems</h1>
-<p>I use Excel, SQL and Python to reconcile financial statements, explain budget variances and find errors that slip through when <a href="controls/">the totals agree</a>.</p>
+<p>I use <span data-work>Excel</span>, <span data-work>SQL</span> and <span data-work>Python</span> to reconcile financial statements, explain budget variances and find errors that slip through when <a href="controls/">the totals agree</a>.</p>
 <div class="education">
 <div><strong>UBC Sauder</strong><span>BCom 2026</span><span>Dean’s List</span></div>
 <p>Accounting and Business Technology Management</p>
@@ -72,27 +72,239 @@
 </div>
 <div class="index-status"><span role="status" id="matches"></span><button type="button" id="clear" hidden>Clear filters</button></div>
 </div>
-<ul id="samples" tabindex="0" aria-label="Work samples">
-<li data-tags="Excel|SQL" data-terms="database bc capital projects database british columbia"><div><a href="https://jaysonhoran.github.io/bc-capital-ledger/#analysis">B.C. Capital Ledger</a><span>Excel · SQL</span></div><div><button type="button" data-sheet="previews/excel-bc.png" data-tab="Summary" data-caption="Revisions to continuing projects account for $16.95 billion of the $57.87 billion increase in estimated costs between Budget 2016 and Budget 2026.">Preview</button><a href="BC-Capital-Reconciliation.xlsx" download aria-label="Workbook · B.C. Capital Ledger">Workbook</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/BC-Capital-Reconciliation.sql" aria-label="SQL · B.C. Capital Ledger">SQL</a></div></li>
-<li data-tags="Excel|Power Query" data-terms="fp&amp;a financial planning analysis btm mis business systems forecast variance municipal matching joins programs"><div><a href="toronto/">Toronto’s capital budget</a><span>Excel · Power Query</span></div><div><button type="button" data-sheet="previews/excel-toronto.png" data-tab="Review" data-caption="With five places on the list, ranking programs by the size of the variance covers $13 million more than ranking them by budget. Only one program changes.">Preview</button><a href="toronto/Toronto.xlsx" download aria-label="Workbook · Toronto’s capital budget">Workbook</a><a href="toronto/PowerQuery.txt" aria-label="M query · Toronto’s capital budget">M query</a></div></li>
-<li data-tags="Excel|SQL|Financial reporting" data-terms="accounting database ontario municipal offsetting balances adjustments reconciliation financial reporting"><div><a href="offsets/">Orillia’s landfill liability</a><span>Excel · SQL · Financial reporting</span></div><div><button type="button" data-sheet="previews/excel-orillia.png" data-tab="Orillia" data-caption="Starting from the original 2023 balance understates the 2024 increase in net financial assets by $7 million. Deducting the adjustment twice overstates it by the same amount.">Preview</button><a href="offsets/Orillia.xlsx" download aria-label="Workbook · Orillia’s landfill liability">Workbook</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/offsets/screen.sql" aria-label="SQL · Orillia’s landfill liability">SQL</a></div></li>
-<li data-tags="Excel|SQL|Financial reporting|Controls" data-terms="accounting btm mis business systems database accrual accounting accounts payable visit expenses three way controls"><div><a href="close/">Month-end close and invoice matching</a><span>Excel · SQL · Financial reporting · Controls</span></div><div><button type="button" data-sheet="previews/excel-close.png" data-tab="Close" data-caption="The invoice covers 60 visits. Signed receipts support only 30 more. In this example I’d hold the $7,200 invoice and accrue $3,600.">Preview</button><a href="close/Close.xlsx" download aria-label="Workbook · Month-end close and invoice matching">Workbook</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/close/Match.sql" aria-label="SQL · Month-end close and invoice matching">SQL</a></div></li>
-<li data-tags="Controls|UAT" data-terms="btm mis business systems user acceptance testing requirements purchase order invoice accounts payable duplicate"><div><a href="close/#tests">Invoice controls and acceptance tests</a><span>Controls · UAT</span></div><div><a href="close/Requirements.pdf" aria-label="Specification · Invoice controls and acceptance tests">Specification</a><a href="close/Tests.csv" download aria-label="Tests · Invoice controls and acceptance tests">Tests</a></div></li>
-<li data-tags="Excel|Financial reporting" data-terms="accounting financial reporting gross profit extra week"><div><a href="loblaw/">Loblaw’s retail margin</a><span>Excel · Financial reporting</span></div><div><button type="button" data-sheet="previews/excel-loblaw.png" data-tab="Margin" data-caption="Reported retail gross margin fell 11.9 basis points. Taking out Loblaw’s estimate for the extra week turns that decline into a 10.2 basis point gain.">Preview</button><a href="loblaw/Loblaw.xlsx" download aria-label="Workbook · Loblaw’s retail margin">Workbook</a><a href="loblaw/Loblaw-Q4.pdf" aria-label="PDF · Loblaw’s retail margin">PDF</a></div></li>
-<li data-tags="Excel|Financial reporting" data-terms="accounting ontario municipal net financial assets restatement reconciliation"><div><a href="balances/">Hamilton’s revised opening balance</a><span>Excel · Financial reporting</span></div><div><button type="button" data-sheet="previews/excel-bridge.png" data-tab="Bridge" data-caption="Hamilton reported a $51.7 million increase in net financial assets in 2023. Comparing the two year-end balances shows a $206.1 million decrease. The opening balance explains the difference.">Preview</button><a href="balances/Bridge.xlsx" download aria-label="Workbook · Hamilton’s revised opening balance">Workbook</a><a href="balances/Balances.pdf" aria-label="PDF · Hamilton’s revised opening balance">PDF</a></div></li>
-<li data-tags="Power BI|DAX" data-terms="fp&amp;a financial planning analysis fp&amp;a planning municipal capital budget forecasts programs"><div><a href="variance/">Ranking Toronto’s spending variances</a><span>DAX query for Power BI</span></div><div><a href="variance/Review.dax.txt" aria-label="DAX · Ranking Toronto’s spending variances">DAX</a><a href="variance/results.csv" download aria-label="Results · Ranking Toronto’s spending variances">Results</a></div></li>
-<li data-tags="Power BI|DAX" data-terms="fp&amp;a financial planning analysis canadian national railway variance fp&amp;a ton miles carloads"><div><a href="freight/">CN’s freight revenue</a><span>DAX query for Power BI</span></div><div><a href="freight/Freight.dax.txt" aria-label="DAX · CN’s freight revenue">DAX</a><a href="freight/CN.pdf" aria-label="PDF · CN’s freight revenue">PDF</a></div></li>
-<li data-tags="SQL|Python|Financial reporting" data-terms="accounting database oracle meta financial statements accounting cash flow operating assets sec"><div><a href="buybacks/">Share buybacks and cash shortfalls</a><span>SQL · Python · Financial reporting</span></div><div><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/buybacks/periods.sql" aria-label="SQL · Share buybacks and cash shortfalls">SQL</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/buybacks/periods.py" aria-label="Python · Share buybacks and cash shortfalls">Python</a></div></li>
-<li data-tags="SQL|Python|Forecasting" data-terms="fp&amp;a financial planning analysis database revenue guidance fp&amp;a midpoint intel meta amazon accuracy nvidia AMD five below lululemon marvell cloudflare tsmc"><div><a href="forecasts/">Testing company sales forecasts</a><span>SQL · Python · Forecasting</span></div><div><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/forecasts/study.sql" aria-label="SQL · Testing company sales forecasts">SQL</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/forecasts/build.py" aria-label="Python · Testing company sales forecasts">Python</a><a href="record/" aria-label="Record · Testing company sales forecasts">Record</a></div></li>
-<li data-tags="Python|Forecasting" data-terms="fp&amp;a financial planning analysis planning revenue error costs fp&amp;a"><div><a href="forecast-cost/" aria-label="Error costs · When to trust the midpoint">Error costs</a><span>Python · Forecasting</span></div><div><a href="forecast-cost/forecast-cost.zip" download aria-label="Study files · When to trust the midpoint">Study files</a></div></li>
-<li data-tags="Python" data-terms="fp&amp;a financial planning analysis cash flow discounts treasury cash management accounts payable"><div><a href="treasury/">Scheduling invoice payments</a><span>Python</span></div><div><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py" aria-label="Python · Scheduling invoice payments">Python</a></div></li>
-<li data-tags="SQL|Controls" data-terms="btm mis business systems database trades exceptions matching"><div><a href="controls/">Reconciling two trade ledgers</a><span>SQL · Controls</span></div><div><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql" aria-label="SQL · Reconciling two trade ledgers">SQL</a><a href="controls/compare/" aria-label="Offline tool · Reconciling two trade ledgers">Offline tool</a></div></li>
-<li data-tags="Controls|Sampling" data-terms="btm mis business systems sampling controls duplicates review audit"><div><a href="shortlists/">Reviewing possible duplicate payments</a><span>Controls · Sampling</span></div><div><a href="shortlists/shortlists.zip" download aria-label="Offline kit · Reviewing possible duplicate payments">Offline kit</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/shortlists/Method.md" aria-label="Method · Reviewing possible duplicate payments">Method</a></div></li>
-<li data-tags="Financial reporting" data-terms="accounting salesforce broadcom lam research treasury shares buybacks cash flow boeing sec"><div><a href="shares/">Reconciling shares outstanding</a><span>Financial reporting</span></div><div><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/shares/README.md" aria-label="Analysis · Reconciling shares outstanding">Analysis</a></div></li>
-<li data-tags="Financial reporting|Python" data-terms="accounting cash flow nestle interim"><div><a href="ninemonths/">Starbucks and a one-time payment</a><span>Financial reporting · Python</span></div><div><a href="ninemonths/Brief.pdf" aria-label="PDF · Starbucks and a one-time payment">PDF</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/ninemonths/review.py" aria-label="Python · Starbucks and a one-time payment">Python</a></div></li>
-<li data-tags="Financial reporting" data-terms="accounting remeasurement municipal ontario investments reconciliation"><div><a href="remeasurement/">Norfolk County’s investment gain</a><span>Financial reporting</span></div><div><a href="remeasurement/later.csv" download aria-label="Results · Norfolk County’s investment gain">Results</a></div></li>
-<li data-tags="Financial reporting" data-terms="accounting ontario municipal infrastructure"><div><a href="ontario/">Vaughan’s surplus and net financial assets</a><span>Financial reporting</span></div><div><a href="ontario/Surplus.pdf" aria-label="PDF · Vaughan’s surplus and net financial assets">PDF</a><a href="ontario/returns.csv" download aria-label="Returns · Vaughan’s surplus and net financial assets">Returns</a></div></li>
+<div class="sample-browser" hidden><ul id="samples" aria-label="Work samples">
+<li data-key="freight" data-tags="Power BI|DAX" data-terms="fp&amp;a financial planning analysis canadian national railway variance ton miles carloads transportation freight commodity mix revenue bridge cn’s" data-heading="Company reports">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-freight" aria-expanded="false"><span>CN’s freight revenue<small> DAX query for Power BI</small></span></button>
+<a class="quick-open" href="freight/" aria-label="Open CN’s freight revenue" title="Open CN’s freight revenue"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-freight" hidden>
+<div class="eyebrow">CN · 2024</div>
+<h3><a href="freight/">More revenue on fewer carloads</a></h3>
+<p>CN moved 46,000 fewer carloads and earned $159 million more. Its rate per ton-mile fell. The largest gain came from carrying heavier loads, moving them farther or both.</p>
+<figure class="graphed"><figcaption>Change in freight revenue · CAD millions</figcaption><dl><div class="axis"><dt>Carloads</dt><dd><i aria-hidden="true"><b class="negative" style="left:30.4496%;width:19.5504%"></b></i><span>−137.4</span></dd></div><div class="axis"><dt>Commodity mix</dt><dd><i aria-hidden="true"><b style="left:50.0000%;width:6.5595%"></b></i><span>+46.1</span></dd></div><div class="axis"><dt>Ton-miles per carload</dt><dd><i aria-hidden="true"><b style="left:50.0000%;width:50.0000%"></b></i><span>+351.4</span></dd></div><div class="axis"><dt>Revenue per ton-mile</dt><dd><i aria-hidden="true"><b class="negative" style="left:35.6147%;width:14.3853%"></b></i><span>−101.1</span></dd></div><div class="axis"><dt>Total change</dt><dd><i aria-hidden="true"><b style="left:50.0000%;width:22.6238%"></b></i><span>+159.0</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="freight/">Explore the figures →</a><a aria-label="DAX · CN’s freight revenue" href="freight/Freight.dax.txt">DAX</a><a aria-label="PDF · CN’s freight revenue" href="freight/CN.pdf">PDF</a></div>
+</div></li>
+<li data-key="buybacks" data-tags="SQL|Python|Financial reporting" data-terms="accounting database oracle meta financial statements cash flow operating assets sec rankings repurchases capital purchases share buybacks and shortfalls">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-buybacks" aria-expanded="false"><span>Buybacks and cash shortfalls<small> SQL · Python · Financial reporting</small></span></button>
+<a class="quick-open" href="buybacks/" aria-label="Open Buybacks and cash shortfalls" title="Open Buybacks and cash shortfalls"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-buybacks" hidden>
+<div class="eyebrow">Oracle · Fiscal 2026</div>
+<h3><a href="buybacks/">How much did buybacks add to the shortfall?</a></h3>
+<p>Oracle ranked first among 115 companies by total cash shortfall and 100th by the amount buybacks added. Asset purchases alone exceeded operating cash flow by nearly US$24 billion.</p>
+<figure class="sum"><figcaption>Cash flow · US$ millions</figcaption><dl><div><dt>Operating cash flow</dt><dd><span>31,977</span></dd></div><div><dt>Purchases of capital assets</dt><dd><span>−55,663</span></dd></div><div><dt>Share buybacks</dt><dd><span>−95</span></dd></div><div><dt>Cash after both outflows</dt><dd><span>−23,781</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="buybacks/">Compare companies →</a><a aria-label="SQL · Share buybacks and cash shortfalls" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/buybacks/periods.sql">SQL</a><a aria-label="Python · Share buybacks and cash shortfalls" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/buybacks/periods.py">Python</a></div>
+</div></li>
+<li data-key="shares" data-tags="Financial reporting" data-terms="accounting salesforce broadcom lam research treasury shares buybacks cash flow boeing sec issued retired tax withholding reconciling outstanding">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-shares" aria-expanded="false"><span>Shares outstanding<small> Financial reporting</small></span></button>
+<a class="quick-open" href="shares/" aria-label="Open Shares outstanding" title="Open Shares outstanding"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-shares" hidden>
+<div class="eyebrow">Broadcom · Fiscal 2026</div>
+<h3><a href="shares/">US$8.45 billion in buybacks, 43 million more shares</a></h3>
+<p>I reconciled the opening and closing share counts. Broadcom issued nearly three shares for every one it retired.</p>
+<figure class="graphed"><figcaption>Change in shares outstanding · millions</figcaption><dl><div class="axis"><dt>Issued</dt><dd><i aria-hidden="true"><b style="left:50.0000%;width:50.0000%"></b></i><span>+74</span></dd></div><div class="axis"><dt>Retired</dt><dd><i aria-hidden="true"><b class="negative" style="left:33.1081%;width:16.8919%"></b></i><span>−25</span></dd></div><div class="axis"><dt>Withheld for taxes</dt><dd><i aria-hidden="true"><b class="negative" style="left:45.9459%;width:4.0541%"></b></i><span>−6</span></dd></div><div class="axis"><dt>Net increase</dt><dd><i aria-hidden="true"><b style="left:50.0000%;width:29.0541%"></b></i><span>+43</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="shares/">Trace the share count →</a><a aria-label="Analysis · Reconciling shares outstanding" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/shares/README.md">Analysis</a></div>
+</div></li>
+<li data-key="forecasts" data-tags="SQL|Python|Forecasting" data-terms="fp&amp;a financial planning analysis database revenue guidance midpoint intel meta amazon accuracy nvidia amd five below lululemon marvell cloudflare tsmc quarterly sales forecast error ratios median testing company forecasts">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-forecasts" aria-expanded="false"><span>Company sales forecasts<small> SQL · Python · Forecasting</small></span></button>
+<a class="quick-open" href="forecasts/" aria-label="Open Company sales forecasts" title="Open Company sales forecasts"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-forecasts" hidden>
+<div class="eyebrow">Revenue guidance · Nine companies</div>
+<h3><a href="forecasts/">An estimate closer to sales in 104 of 135 quarters</a></h3>
+<p>I adjusted each company’s midpoint using the previous four quarters. A simple 2% increase came close on average. I recorded ten new forecasts before the companies reported their results.</p>
+<figure class="graphed"><figcaption>Mean absolute percentage error</figcaption><dl><div><dt>Company midpoint</dt><dd><i aria-hidden="true"><b style="left:0.0000%;width:100.0000%"></b></i><span>2.81%</span></dd></div><div><dt>Midpoint + 2%</dt><dd><i aria-hidden="true"><b style="left:0.0000%;width:60.8541%"></b></i><span>1.71%</span></dd></div><div><dt>Four prior quarters</dt><dd><i aria-hidden="true"><b style="left:0.0000%;width:59.7865%"></b></i><span>1.68%</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="forecasts/">See the forecasts →</a><a aria-label="SQL · Testing company sales forecasts" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/forecasts/study.sql">SQL</a><a aria-label="Python · Testing company sales forecasts" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/forecasts/build.py">Python</a><a aria-label="Record · Testing company sales forecasts" href="record/">Record</a></div>
+</div></li>
+<li data-key="forecast-cost" data-tags="Python|Forecasting" data-terms="fp&amp;a financial planning analysis revenue error costs estimates midpoint alternative scenarios">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-forecast-cost" aria-expanded="false"><span>The cost of a forecast error<small> Python · Forecasting</small></span></button>
+<a class="quick-open" href="forecast-cost/" aria-label="Open The cost of a forecast error" title="Open The cost of a forecast error"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-forecast-cost" hidden>
+<div class="eyebrow">Revenue planning · 135 forecasts</div>
+<h3><a href="forecast-cost/">When is the midpoint the better plan?</a></h3>
+<p>I compared six rules. The midpoint ranked fifth when misses in either direction cost the same. It ranked first when overestimating cost four times as much as underestimating.</p>
+<figure class="table"><figcaption>Best of six rules by cost of overestimating</figcaption><dl><div><dt>Equal cost</dt><dd><span>Last quarter’s ratio</span></dd></div><div><dt>Twice as costly</dt><dd><span>Midpoint + 2%</span></dd></div><div><dt>Four times as costly</dt><dd><span>Midpoint</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="forecast-cost/">Change the penalty →</a><a aria-label="Study files · When to trust the midpoint" download="" href="forecast-cost/forecast-cost.zip">Study files</a></div>
+</div></li>
+<li data-key="loblaw" data-tags="Excel|Financial reporting" data-terms="accounting financial reporting gross profit extra week loblaw’s retail margin">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-loblaw" aria-expanded="false"><span>Loblaw’s retail margin<small> Excel · Financial reporting</small></span></button>
+<a class="quick-open" href="loblaw/" aria-label="Open Loblaw’s retail margin" title="Open Loblaw’s retail margin"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-loblaw" hidden>
+<div class="eyebrow">Loblaw · Fourth quarter 2025</div>
+<h3><a href="loblaw/">One extra week reversed the comparison</a></h3>
+<p>Retail gross margin fell when Loblaw compared 13 weeks with 12. Subtracting the company’s estimate for the extra week turns the decline into a gain.</p>
+<figure class="graphed"><figcaption>Change in retail gross margin · basis points</figcaption><dl><div class="axis"><dt>As reported</dt><dd><i aria-hidden="true"><b class="negative" style="left:0.0000%;width:50.0000%"></b></i><span>−11.9</span></dd></div><div class="axis"><dt>Equal weeks, estimated</dt><dd><i aria-hidden="true"><b style="left:50.0000%;width:42.8571%"></b></i><span>+10.2</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="loblaw/">Test the estimate →</a><button data-caption="Reported retail gross margin fell 11.9 basis points. Taking out Loblaw’s estimate for the extra week turns that decline into a 10.2 basis point gain." data-sheet="previews/excel-loblaw.png" data-tab="Margin" type="button">Preview Excel</button><a aria-label="Workbook · Loblaw’s retail margin" download="" href="loblaw/Loblaw.xlsx">Workbook ↓</a><a aria-label="PDF · Loblaw’s retail margin" href="loblaw/Loblaw-Q4.pdf">PDF</a></div>
+</div></li>
+<li data-key="ninemonths" data-tags="Financial reporting|Python" data-terms="accounting cash flow nestle interim starbucks and a one-time payment">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-ninemonths" aria-expanded="false"><span>Starbucks and a one-time payment<small> Financial reporting · Python</small></span></button>
+<a class="quick-open" href="ninemonths/" aria-label="Open Starbucks and a one-time payment" title="Open Starbucks and a one-time payment"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-ninemonths" hidden>
+<div class="eyebrow">Starbucks · Fiscal 2019</div>
+<h3><a href="ninemonths/">Ahead after nine months, behind at year-end</a></h3>
+<p>Starbucks received about US$7 billion from Nestlé in the final quarter of 2018. I checked how often a nine-month comparison pointed the wrong way across 734 company-years.</p>
+<figure class="graphed"><figcaption>Year-over-year change in cash after asset purchases · US$ millions</figcaption><dl><div class="axis"><dt>First nine months</dt><dd><i aria-hidden="true"><b style="left:50.0000%;width:4.1772%"></b></i><span>+561.5</span></dd></div><div class="axis"><dt>Full year</dt><dd><i aria-hidden="true"><b class="negative" style="left:0.0000%;width:50.0000%"></b></i><span>−6,721.0</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="ninemonths/">Compare periods →</a><a aria-label="PDF · Starbucks and a one-time payment" href="ninemonths/Brief.pdf">PDF</a><a aria-label="Python · Starbucks and a one-time payment" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/ninemonths/review.py">Python</a></div>
+</div></li>
+<li data-key="bc" data-tags="Excel|SQL" data-terms="database bc capital projects british columbia budget archive provincial infrastructure public private reconciliation b.c. ledger" data-heading="Public finances">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-bc" aria-expanded="false"><span>B.C. Capital Ledger<small> Excel · SQL</small></span></button>
+<a class="quick-open" href="https://jaysonhoran.github.io/bc-capital-ledger/" aria-label="Open B.C. Capital Ledger" title="Open B.C. Capital Ledger"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-bc" hidden>
+<div class="eyebrow">British Columbia · 2006–2026</div>
+<h3><a href="https://jaysonhoran.github.io/bc-capital-ledger/">Twenty years of major capital projects</a></h3>
+<p>I built a searchable archive from two provincial reporting series. Follow a project from one report to the next and check each estimate against the original publication.</p>
+<figure class="table"><figcaption>B.C. Capital Ledger</figcaption><dl><div><dt>Provincial publications</dt><dd><span>161</span></dd></div><div><dt>Project entries</dt><dd><span>3,760</span></dd></div><div><dt>Historical records</dt><dd><span>78,758</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="https://jaysonhoran.github.io/bc-capital-ledger/">Search the archive →</a><button data-caption="Revisions to continuing projects account for $16.95 billion of the $57.87 billion increase in estimated costs between Budget 2016 and Budget 2026." data-sheet="previews/excel-bc.png" data-tab="Summary" type="button">Preview Excel</button><a aria-label="Workbook · B.C. Capital Ledger" download="" href="BC-Capital-Reconciliation.xlsx">Workbook ↓</a><a aria-label="SQL · B.C. Capital Ledger" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/BC-Capital-Reconciliation.sql">SQL</a><a href="https://jaysonhoran.github.io/bc-capital-ledger/#analysis">Analysis</a></div>
+</div></li>
+<li data-key="toronto" data-tags="Excel|Power Query|Controls" data-terms="fp&amp;a financial planning analysis btm mis business systems forecast variance municipal matching joins programs merge controls etl data quality validation refresh transformation error handling names transportation services fire water toronto’s capital budget">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-toronto" aria-expanded="false"><span>Toronto’s capital budget<small> Excel · Power Query · Controls</small></span></button>
+<a class="quick-open" href="toronto/" aria-label="Open Toronto’s capital budget" title="Open Toronto’s capital budget"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-toronto" hidden>
+<div class="eyebrow">Toronto · 2025 capital spending</div>
+<h3><a href="toronto/">Three changed names, a $6.4 million difference</a></h3>
+<p>Matching program names exactly drops three programs that together came in $6.4 million below forecast. I mapped the changes and checked all 38 matches against the source reports.</p>
+<figure class="sum"><figcaption>Spending above forecast · CAD</figcaption><dl><div><dt>35 exact matches</dt><dd><span>$164,445,601</span></dd></div><div><dt>3 omitted programs</dt><dd><span>−$6,407,278</span></dd></div><div><dt>All 38 program rows</dt><dd><span>$158,038,323</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="toronto/">Compare programs →</a><button data-caption="With five places on the list, ranking programs by the size of the variance covers $13 million more than ranking them by budget. Only one program changes." data-sheet="previews/excel-toronto.png" data-tab="Review" type="button">Preview Excel</button><a aria-label="Workbook · Toronto’s capital budget" download="" href="toronto/Toronto.xlsx">Workbook ↓</a><a aria-label="M query · Toronto’s capital budget" href="toronto/PowerQuery.txt">M query</a><a href="toronto/#checks">Test controls</a></div>
+</div></li>
+<li data-key="variance" data-tags="Power BI|DAX" data-terms="fp&amp;a financial planning analysis municipal capital budget forecasts programs prioritization review ranking transportation services target coverage toronto’s spending variances">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-variance" aria-expanded="false"><span>Ranking Toronto’s variances<small> DAX query for Power BI</small></span></button>
+<a class="quick-open" href="variance/" aria-label="Open Ranking Toronto’s variances" title="Open Ranking Toronto’s variances"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-variance" hidden>
+<div class="eyebrow">Toronto · 2025 capital spending</div>
+<h3><a href="variance/">Where to start a budget review</a></h3>
+<p>I set Transportation Services aside. The other 37 programs finished $2.6 million below forecast in total, but the individual differences added up to $325.6 million in absolute terms.</p>
+<figure class="graphed"><figcaption>Reviews to cover 80% of the absolute variance</figcaption><dl><div><dt>By size of variance</dt><dd><i aria-hidden="true"><b style="left:0.0000%;width:55.5556%"></b></i><span>10</span></dd></div><div><dt>By September budget</dt><dd><i aria-hidden="true"><b style="left:0.0000%;width:77.7778%"></b></i><span>14</span></dd></div><div><dt>By change in unspent funds</dt><dd><i aria-hidden="true"><b style="left:0.0000%;width:100.0000%"></b></i><span>18</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="variance/">Rank the programs →</a><a aria-label="DAX · Ranking Toronto’s spending variances" href="variance/Review.dax.txt">DAX</a><a aria-label="Results · Ranking Toronto’s spending variances" download="" href="variance/results.csv">Results</a></div>
+</div></li>
+<li data-key="offsets" data-tags="Excel|SQL|Financial reporting" data-terms="accounting database ontario municipal offsetting balances adjustments reconciliation financial reporting statements controls adjustment landfill closure liability restatement accumulated surplus orillia’s">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-offsets" aria-expanded="false"><span>Orillia’s landfill liability<small> Excel · SQL · Financial reporting</small></span></button>
+<a class="quick-open" href="offsets/" aria-label="Open Orillia’s landfill liability" title="Open Orillia’s landfill liability"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-offsets" hidden>
+<div class="eyebrow">Orillia · 2023 financial statements</div>
+<h3><a href="offsets/">One liability, two closing balances</a></h3>
+<p>I traced a $7 million difference to a landfill closure obligation. Ontario’s figures already include it. Deducting it twice would inflate the following year’s increase by $7 million.</p>
+<figure class="sum"><figcaption>Net financial assets · CAD</figcaption><dl><div><dt>Originally reported</dt><dd><span>$150,335,583</span></dd></div><div><dt>Landfill closure adjustment</dt><dd><span>−$7,008,235</span></dd></div><div><dt>Restated balance</dt><dd><span>$143,327,348</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="offsets/">Trace the adjustment →</a><button data-caption="Starting from the original 2023 balance understates the 2024 increase in net financial assets by $7 million. Deducting the adjustment twice overstates it by the same amount." data-sheet="previews/excel-orillia.png" data-tab="Orillia" type="button">Preview Excel</button><a aria-label="Workbook · Orillia’s landfill liability" download="" href="offsets/Orillia.xlsx">Workbook ↓</a><a aria-label="SQL · Orillia’s landfill liability" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/offsets/screen.sql">SQL</a></div>
+</div></li>
+<li data-key="balances" data-tags="Excel|Financial reporting" data-terms="accounting ontario municipal net financial assets restatement reconciliation hamilton’s revised opening balance">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-balances" aria-expanded="false"><span>Hamilton’s revised opening balance<small> Excel · Financial reporting</small></span></button>
+<a class="quick-open" href="balances/" aria-label="Open Hamilton’s revised opening balance" title="Open Hamilton’s revised opening balance"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-balances" hidden>
+<div class="eyebrow">Hamilton · 2023 financial statements</div>
+<h3><a href="balances/">Did net financial assets rise or fall?</a></h3>
+<p>Hamilton revised its opening balance. Comparing year ends gives the opposite answer to measuring the change during the year. I checked 2,565 pairs of municipal returns for differences like this.</p>
+<figure class="graphed"><figcaption>Change in net financial assets · CAD millions</figcaption><dl><div class="axis"><dt>Original opening balance</dt><dd><i aria-hidden="true"><b class="negative" style="left:0.0000%;width:50.0000%"></b></i><span>−206.13</span></dd></div><div class="axis"><dt>Revised opening balance</dt><dd><i aria-hidden="true"><b style="left:50.0000%;width:12.5406%"></b></i><span>+51.70</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="balances/">Trace the balances →</a><button data-caption="Hamilton reported a $51.7 million increase in net financial assets in 2023. Comparing the two year-end balances shows a $206.1 million decrease. The opening balance explains the difference." data-sheet="previews/excel-bridge.png" data-tab="Bridge" type="button">Preview Excel</button><a aria-label="Workbook · Hamilton’s revised opening balance" download="" href="balances/Bridge.xlsx">Workbook ↓</a><a aria-label="PDF · Hamilton’s revised opening balance" href="balances/Balances.pdf">PDF</a></div>
+</div></li>
+<li data-key="remeasurement" data-tags="Financial reporting" data-terms="accounting remeasurement municipal ontario investments reconciliation norfolk county’s investment gain">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-remeasurement" aria-expanded="false"><span>Norfolk County’s investment gain<small> Financial reporting</small></span></button>
+<a class="quick-open" href="remeasurement/" aria-label="Open Norfolk County’s investment gain" title="Open Norfolk County’s investment gain"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-remeasurement" hidden>
+<div class="eyebrow">Norfolk County · Financial reporting</div>
+<h3><a href="remeasurement/">When does adding a gain count it twice?</a></h3>
+<p>In 2022 the provincial subtotal excluded the investment loss. In 2023 the gain was already in the subtotal. I checked the calculation in both years before applying it to other municipalities.</p>
+<figure class="table"><figcaption>Investment remeasurements · CAD millions</figcaption><dl><div><dt>2022 · outside the subtotal</dt><dd><span>−$7.82</span></dd></div><div><dt>2023 · already included</dt><dd><span>+$4.11</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="remeasurement/">Compare the returns →</a><a aria-label="Results · Norfolk County’s investment gain" download="" href="remeasurement/later.csv">Results</a></div>
+</div></li>
+<li data-key="ontario" data-tags="Financial reporting" data-terms="accounting ontario municipal infrastructure contributions capital assets vaughan’s surplus and net financial">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-ontario" aria-expanded="false"><span>Vaughan’s surplus and net financial assets<small> Financial reporting</small></span></button>
+<a class="quick-open" href="ontario/" aria-label="Open Vaughan’s surplus and net financial assets" title="Open Vaughan’s surplus and net financial assets"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-ontario" hidden>
+<div class="eyebrow">Vaughan · 2022 financial statements</div>
+<h3><a href="ontario/">A surplus and a drop in net financial assets</a></h3>
+<p>Vaughan counted $285.4 million of contributed assets as revenue. A road handed over by a developer is useful, but the city can’t use it to pay a bill.</p>
+<figure class="graphed"><figcaption>Two measures of the year · CAD millions</figcaption><dl><div class="axis"><dt>Annual surplus</dt><dd><i aria-hidden="true"><b style="left:50.0000%;width:50.0000%"></b></i><span>+358.7</span></dd></div><div class="axis"><dt>Net financial assets, change</dt><dd><i aria-hidden="true"><b class="negative" style="left:45.6091%;width:4.3909%"></b></i><span>−31.5</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="ontario/">Follow the calculations →</a><a aria-label="PDF · Vaughan’s surplus and net financial assets" href="ontario/Surplus.pdf">PDF</a><a aria-label="Returns · Vaughan’s surplus and net financial assets" download="" href="ontario/returns.csv">Returns</a></div>
+</div></li>
+<li data-key="close" data-tags="Excel|SQL|Financial reporting|Controls" data-terms="accounting btm mis business systems database accrual accounts payable visit expenses three way controls match grni purchase order liability accruals cutoff posting year end month-end close and invoice matching" data-heading="Controls and cash management">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-close" aria-expanded="false"><span>Invoice matching at month-end<small> Excel · SQL · Financial reporting · Controls</small></span></button>
+<a class="quick-open" href="close/" aria-label="Open Invoice matching at month-end" title="Open Invoice matching at month-end"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-close" hidden>
+<div class="eyebrow">Month-end close · Fictional case</div>
+<h3><a href="close/">A $7,200 invoice on hold</a></h3>
+<p>The contractor billed for 60 visits. Signed receipts supported only 30 more. I’d hold the invoice and accrue the work completed at $120 per visit.</p>
+<figure class="sum"><figcaption>December expense · CAD</figcaption><dl><div><dt>40 visits already posted</dt><dd><span>$4,800</span></dd></div><div><dt>30 visits accrued</dt><dd><span>$3,600</span></dd></div><div><dt>70 visits completed</dt><dd><span>$8,400</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="close/">Test the invoice →</a><button data-caption="The invoice covers 60 visits. Signed receipts support only 30 more. In this example I’d hold the $7,200 invoice and accrue $3,600." data-sheet="previews/excel-close.png" data-tab="Close" type="button">Preview Excel</button><a aria-label="Workbook · Month-end close and invoice matching" download="" href="close/Close.xlsx">Workbook ↓</a><a aria-label="SQL · Month-end close and invoice matching" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/close/Match.sql">SQL</a></div>
+</div></li>
+<li data-key="acceptance" data-tags="Controls|UAT" data-terms="btm mis business systems user acceptance testing requirements purchase order invoice accounts payable duplicate uat policy cutoff posting accrual release controls and tests">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-acceptance" aria-expanded="false"><span>Invoice acceptance tests<small> Controls · UAT</small></span></button>
+<a class="quick-open" href="close/#tests" aria-label="Open Invoice acceptance tests" title="Open Invoice acceptance tests"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-acceptance" hidden>
+<div class="eyebrow">Acceptance testing · Fictional case</div>
+<h3><a href="close/#tests">A match can still leave a liability off the books</a></h3>
+<p>I wrote 12 tests for invoice posting. A corrected invoice can pass all the matching rules and still be unposted. Releasing the accrual at that point would omit a $3,600 liability.</p>
+<figure class="table"><figcaption>Required accrual at December 31 · CAD</figcaption><dl><div><dt>T01 · Invoice on hold</dt><dd><span>$3,600</span></dd></div><div><dt>T02 · Matched, unposted</dt><dd><span>$3,600</span></dd></div><div><dt>T03 · Posted</dt><dd><span>$0</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="close/#tests">Run the tests →</a><a aria-label="Specification · Invoice controls and acceptance tests" href="close/Requirements.pdf">Specification</a><a aria-label="Tests · Invoice controls and acceptance tests" download="" href="close/Tests.csv">Tests (CSV)</a></div>
+</div></li>
+<li data-key="controls" data-tags="SQL|Controls" data-terms="btm mis business systems database trades exceptions matching ledger trade cutoff versions transaction reconciliation data integrity counterparty settlement delivery reconciling two ledgers">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-controls" aria-expanded="false"><span>Trade reconciliation<small> SQL · Controls</small></span></button>
+<a class="quick-open" href="controls/" aria-label="Open Trade reconciliation" title="Open Trade reconciliation"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-controls" hidden>
+<div class="eyebrow">Trade reconciliation · Fictional case</div>
+<h3><a href="controls/">The totals agree. Six trades don’t.</a></h3>
+<p>The trading desk and the ledger each show eight trades worth $60,000. Four differences in value cancel out. Two other trades disagree on the counterparty or delivery date.</p>
+<figure class="sum"><figcaption>At 16:00 UTC · CAD</figcaption><dl><div><dt>Trading desk</dt><dd><span>$60,000</span></dd></div><div><dt>Ledger</dt><dd><span>$60,000</span></dd></div><div><dt>Net difference</dt><dd><span>$0</span></dd></div><div><dt>Sum of absolute differences</dt><dd><span>$12,000</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="controls/">Reconcile the trades →</a><a aria-label="SQL · Reconciling two trade ledgers" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql">SQL</a><a aria-label="Offline tool · Reconciling two trade ledgers" href="controls/compare/">Compare files</a></div>
+</div></li>
+<li data-key="shortlists" data-tags="Controls|Sampling" data-terms="btm mis business systems sampling controls duplicates review audit accounts payable ranking reviewing possible duplicate payments">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-shortlists" aria-expanded="false"><span>Flagging duplicate payments<small> Controls · Sampling</small></span></button>
+<a class="quick-open" href="shortlists/" aria-label="Open Flagging duplicate payments" title="Open Flagging duplicate payments"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-shortlists" hidden>
+<div class="eyebrow">Accounts payable · Fictional case</div>
+<h3><a href="shortlists/">More duplicates, less money</a></h3>
+<p>Two rules each flag 50 payments out of 500. The lists have 35 payments in common. Checking only the 30 disagreements tells us which rule catches more duplicates and which finds more dollars.</p>
+<figure class="table"><figcaption>Proposed rule vs. current rule · all 30 checked</figcaption><dl><div><dt>Additional duplicates</dt><dd><span>+7</span></dd></div><div><dt>Change in face value</dt><dd><span>−$8,670</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="shortlists/">Compare the lists →</a><a aria-label="Offline kit · Reviewing possible duplicate payments" download="" href="shortlists/shortlists.zip">Offline kit</a><a aria-label="Method · Reviewing possible duplicate payments" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/shortlists/Method.md">Method</a></div>
+</div></li>
+<li data-key="treasury" data-tags="Python" data-terms="fp&amp;a financial planning analysis cash flow discounts treasury management accounts payable working capital liquidity optimization supplier vendor reserves scheduling invoice payments">
+<div class="pick-line">
+<button type="button" class="pick-sample" aria-controls="read-treasury" aria-expanded="false"><span>Early payment discounts<small> Python</small></span></button>
+<a class="quick-open" href="treasury/" aria-label="Open Early payment discounts" title="Open Early payment discounts"><span aria-hidden="true">↗</span></a>
+</div>
+<div class="sample-page" id="read-treasury" hidden>
+<div class="eyebrow">Cash management · Fictional case</div>
+<h3><a href="treasury/">Two changes saved another $423</a></h3>
+<p>I tested all 4,096 ways to choose which invoices to pay early. The best schedule kept at least $50,000 in cash every week and earned more than ranking discounts by return.</p>
+<figure class="sum"><figcaption>Early payment discounts · CAD</figcaption><dl><div><dt>Ranked by return</dt><dd><span>$2,058</span></dd></div><div><dt>Gain from changing two dates</dt><dd><span>+$423</span></dd></div><div><dt>Best feasible schedule</dt><dd><span>$2,481</span></dd></div></dl></figure>
+<div class="sample-links"><a class="btn" href="treasury/">Try a payment schedule →</a><a aria-label="Python · Scheduling invoice payments" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py">Python</a></div>
+</div></li>
 </ul>
+<div id="reading" role="region" aria-label="Selected example" aria-live="polite" tabindex="0"></div>
+</div>
+<div id="no-samples" hidden><p>Try another company, topic or skill.</p><button type="button" id="retry">Show all work samples</button></div>
 <div id="sheet-preview" hidden>
 <div class="sheet-head">
 <div class="row">
@@ -122,24 +334,93 @@
     const list = document.getElementById('samples');
     const clear = document.getElementById('clear');
     const norm = s=>s.normalize('NFKD').toLowerCase().replace(/\bfp\s*&\s*a\b/g,'fpa').replace(/\bpower\s*bi\b/g,'power bi').replace(/[\u0300-\u036f'’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-    const rows = [...list.children].map(node=>({
-      node, tags:node.dataset.tags.split('|'),
-      search:norm([node.dataset.terms,...Array.from(node.querySelectorAll('a,span'),a=>a.textContent)].join(' '))
+    const body=box.querySelector('.sample-browser');
+    const reading=box.querySelector('#reading');
+    const small=window.matchMedia('(max-width:780px)');
+    const empty=box.querySelector('#no-samples');
+    const rows=[...list.children].map(node=>({
+      node, tags:node.dataset.tags.split('|'), key:node.dataset.key,
+      pick:node.querySelector('.pick-sample'), page:node.querySelector('.sample-page'),
+      search:norm([node.dataset.terms,node.dataset.tags,node.querySelector('.pick-sample').textContent,
+        node.querySelector('.sample-page .eyebrow').textContent].join(' '))
     }));
+    let shown=[], current=null;
+    const leads={'Excel':'offsets','SQL':'controls','Python':'forecasts','Power BI':'variance','DAX':'variance',
+      'Power Query':'toronto','Financial reporting':'offsets','Forecasting':'forecasts','Controls':'close'};
+    // Keep each project and its downloads together. Only the layout changes on a phone.
+    function show(row,scroll=false){
+      if(current){
+        current.pick.setAttribute('aria-expanded','false');
+        current.page.hidden=true;
+        current.node.append(current.page);
+      }
+      current=row;
+      if(!row)return;
+      if(!small.matches)reading.append(row.page);
+      row.pick.setAttribute('aria-expanded','true');
+      row.page.hidden=false;
+      reading.scrollTop=0;
+      if(scroll&&small.matches)list.scrollTop+=row.node.getBoundingClientRect().top-list.getBoundingClientRect().top;
+      else if(scroll)row.pick.scrollIntoView({block:'nearest'});
+    }
+    for(const row of rows){
+      row.pick.addEventListener('click',()=>show(small.matches&&row===current?null:row,true));
+      row.pick.addEventListener('keydown',e=>{
+        if(e.key==='ArrowRight'){
+          e.preventDefault();
+          show(row,true);
+          row.page.querySelector('.btn').focus();
+          return;
+        }
+        const i=shown.indexOf(row);
+        const dest={ArrowUp:i-1,ArrowDown:i+1,Home:0,End:shown.length-1}[e.key];
+        if(dest===undefined||e.altKey||e.ctrlKey||e.metaKey)return;
+        e.preventDefault();
+        const next=shown[Math.max(0,Math.min(dest,shown.length-1))];
+        next.pick.focus({preventScroll:true});
+        show(next,true);
+      });
+      row.page.addEventListener('keydown',e=>{
+        if(e.key==='ArrowLeft'){e.preventDefault();row.pick.focus()}
+      });
+    }
+    small.addEventListener('change',()=>{
+      const row=current||shown[0];
+      if(row)show(row,box.open);
+    });
     function filter(){
-      const words=norm(query.value).split(' ');
-      let count=0;
-      for(const row of rows){
+      const words=norm(query.value).trim().split(' ');
+      shown=[];
+      const lead=leads[skill.value];
+      const filtered=!!(query.value||skill.value);
+      show(null);
+      const order=lead?rows.filter(r=>r.key===lead).concat(rows.filter(r=>r.key!==lead)):rows;
+      for(const row of order){
         const visible=(!skill.value||row.tags.includes(skill.value)) && words.every(w=>row.search.includes(w));
         row.node.hidden=!visible;
-        if(visible)count++;
+        if(visible)shown.push(row);
+        list.append(row.node);
       }
-      list.scrollTop=0;
-      box.scrollTop=0;
-      clear.hidden=!query.value&&!skill.value;
-      document.getElementById('matches').textContent=count===0?'No matches':count+(count===1?' work sample':' work samples');
+      list.classList.toggle('grouped',!filtered);
+      const n=shown.length;
+      body.hidden=n===0;empty.hidden=!!n;
+      body.classList.toggle('single',n===1);
+      show((!small.matches||n===1||(skill.value&&!query.value&&innerHeight>=660))?shown[0]:null);
+      list.scrollTop=box.scrollTop=0;
+      clear.hidden=!filtered;
+      document.getElementById('matches').textContent=n===0?'No matches':n+(n===1?' work sample':' work samples');
     }
     query.addEventListener('input',filter);
+    query.addEventListener('keydown',e=>{
+      if((e.key==='ArrowDown'||e.key==='Enter')&&shown[0]){
+        e.preventDefault();
+        show(shown[0],true);
+        shown[0].pick.focus({preventScroll:true});
+      }
+    });
+    box.querySelector('#retry').addEventListener('click',()=>{
+      query.value='';skill.value='';chooseSkill();query.focus();
+    });
     // Only the selected skill belongs in a shared address. Searches stay local.
     const targets=new Map([...skill.options].filter(o=>o.value).map(o=>[
       '#skill='+o.value.toLowerCase().replaceAll(' ','-'),o.value
@@ -164,7 +445,7 @@
     const image=preview.querySelector('#sheet-image');
     const caption=preview.querySelector('#sheet-caption');
     const zoom=preview.querySelector('#zoom-sheet');
-    let trigger=null, offset=0, outerOffset=0;
+    let trigger=null, offset=0, pageOffset=0, outerOffset=0;
     function scale(large){
       frame.classList.toggle('enlarged',large);
       zoom.textContent=large?'Fit to width':'Zoom in';
@@ -180,25 +461,27 @@
     function restore(focus){
       if(!trigger)return;
       preview.hidden=true;
-      head.hidden=list.hidden=false;
+      head.hidden=body.hidden=false;
       box.classList.remove('show-sheet');
       box.setAttribute('aria-labelledby','by-skill');
       image.removeAttribute('src');
       file.replaceChildren();
       list.scrollTop=offset;
+      reading.scrollTop=pageOffset;
       box.scrollTop=outerOffset;
       if(focus)trigger.focus({preventScroll:true});
       trigger=null;
     }
-    for(const button of list.querySelectorAll('[data-sheet]')){
+    for(const button of box.querySelectorAll('[data-sheet]')){
       const row=button.closest('li');
-      const name=row.querySelector('a').textContent;
+      const name=row.querySelector('.pick-sample span').firstChild.textContent;
       button.setAttribute('aria-label','Preview Excel worksheet · '+name);
       button.addEventListener('click',()=>{
         trigger=button;
         offset=list.scrollTop;
+        pageOffset=reading.scrollTop;
         outerOffset=box.scrollTop;
-        const copy=row.querySelector('a[download]').cloneNode(true);
+        const copy=button.nextElementSibling.cloneNode(true);
         copy.textContent='Download Excel';
         copy.setAttribute('aria-label','Download Excel workbook · '+name);
         file.replaceChildren(copy);
@@ -206,7 +489,7 @@
         caption.textContent=button.dataset.caption;
         image.alt=name+' · '+button.dataset.tab+' worksheet, original settings';
         image.src=button.dataset.sheet;
-        head.hidden=list.hidden=true;
+        head.hidden=body.hidden=true;
         box.classList.add('show-sheet');
         box.setAttribute('aria-labelledby','sheet-title');
         preview.hidden=false;
@@ -239,6 +522,25 @@
         previous=location.hash;
         if(box.open)box.close();
       }
+    }
+    // Keep the introductory sentence as plain text when dialogs are unavailable.
+    for(const term of document.querySelectorAll('[data-work]')){
+      const tool=term.textContent;
+      const link=document.createElement('a');
+      link.href='#skill='+tool.toLowerCase();
+      link.textContent=tool;
+      link.className='skill-link';
+      link.setAttribute('aria-label',tool+' work samples');
+      link.setAttribute('aria-haspopup','dialog');
+      link.addEventListener('click',event=>{
+        if(event.ctrlKey||event.shiftKey||event.metaKey||event.altKey||event.button!==0)return;
+        event.preventDefault();
+        previous=location.hash;
+        skill.value=tool;query.value='';
+        chooseSkill();
+        box.showModal();
+      });
+      term.replaceWith(link);
     }
     skill.addEventListener('change',chooseSkill);
     clear.addEventListener('click',()=>{skill.value='';query.value='';chooseSkill();skill.focus()});

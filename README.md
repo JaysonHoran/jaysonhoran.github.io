@@ -9,7 +9,7 @@ I graduated from UBC Sauder in 2026 with a Bachelor of Commerce in Accounting an
 | Field | Example | One-page PDF |
 | --- | --- | --- |
 | [Accounting](https://jaysonhoran.github.io/accounting/) | Reconciling a $7 million restatement in Orillia’s financial statements | [Accounting](https://jaysonhoran.github.io/accounting/Jayson-Horan-Accounting.pdf) |
-| [Business systems](https://jaysonhoran.github.io/systems/) | Matching 38 Toronto programs across two reports in Power Query | [Systems](https://jaysonhoran.github.io/systems/Jayson-Horan-Business-Systems.pdf) |
+| [Business systems](https://jaysonhoran.github.io/systems/) | [Testing a Power Query comparison of 38 Toronto programs](https://jaysonhoran.github.io/toronto/#checks) | [Systems](https://jaysonhoran.github.io/systems/Jayson-Horan-Business-Systems.pdf) |
 | [Financial planning and analysis](https://jaysonhoran.github.io/planning/) | Comparing six forecasting rules on 135 sales forecasts | [FP&A](https://jaysonhoran.github.io/planning/Jayson-Horan-Financial-Planning.pdf) |
 
 [Browse by skill](https://jaysonhoran.github.io/#skills) · [Preview six Excel worksheets](https://jaysonhoran.github.io/#skill=excel)

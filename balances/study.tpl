@@ -40,10 +40,30 @@ nav{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center}header b{font-s
 @media print{.study-head .study-home{font-size:13pt}.study-home svg{width:24px;height:24px}}
 
 @media screen{header.study-head{border-top:0;border-bottom:1px solid #bfcec8;margin:0 0 28px;padding:20px 0}}
-</style></head><body>
+</style><style>
+@media screen{
+ .project-path{display:inline-flex;align-items:center;text-align:left;gap:0;white-space:nowrap;text-transform:none}
+ .project-path>a:first-child{flex-wrap:nowrap}
+ .project-path a.field-home{display:inline-block;box-sizing:border-box;background:none;border:0;border-radius:0;border-left:1px solid #abc0b7;color:#0c594f;font:600 15px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:0;text-decoration:none;margin:0 0 0 18px;padding:1px 0 1px 18px}
+ .project-path a.field-home:hover{text-decoration:underline;text-underline-offset:5px}
+}
+@media screen and (max-width:880px){
+ .project-path a.field-home{font-size:14px;padding-left:13px;margin-left:13px}
+}
+@media screen and (max-width:540px){
+ .project-path{width:100%;justify-content:space-between}
+ .project-path a.field-home{margin:0;padding:9px 0 9px 5px;border:none;font-size:clamp(12px,3.6vw,14px)}
+ .project-path a.field-home span{display:none}
+}
+@media screen and (max-width:366px){
+ .project-path a:first-child{font-size:16px;gap:6px}
+}
+@media print{.project-path a.field-home{display:none}}
+</style>
+</head><body>
 <a class="study-skip" href="#study-title">Skip to main content</a>
 <main>
-<section><header class="study-head"><a href="../" class="study-home" aria-label="Jayson M.S. Horan · Back to portfolio" title="Back to portfolio"><svg width="37" height="37" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="11" fill="#12463e"/><path fill="#edfaf2" d="M9 14h17v26q0 12-12 12H8v-6h6q5 0 5-6V20H9zM32 14h7v15h10V14h7v37h-7V35H39v16h-7z"/></svg>Jayson M.S. Horan</a><nav class="web" aria-label="Study links"><a href="#browse">Find a municipality</a><a href="Bridge.xlsx">Excel model ↓</a><a href="Balances.pdf">Two-page brief ↗</a></nav><span class="print">Ontario municipal finance &nbsp; / &nbsp; December 2026</span></header>
+<section><header class="study-head"><span class="project-path"><a href="../" class="study-home" aria-label="Jayson M.S. Horan · Back to portfolio" title="Back to portfolio"><svg width="37" height="37" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="11" fill="#12463e"/><path fill="#edfaf2" d="M9 14h17v26q0 12-12 12H8v-6h6q5 0 5-6V20H9zM32 14h7v15h10V14h7v37h-7V35H39v16h-7z"/></svg>Jayson M.S. Horan</a><a href="../accounting/" class="field-home" aria-label="Accounting · Selected work">Accounting <span aria-hidden="true">→</span></a></span><nav class="web" aria-label="Study links"><a href="#browse">Find a municipality</a><a href="Bridge.xlsx">Excel model ↓</a><a href="Balances.pdf">Two-page brief ↗</a></nav><span class="print">Ontario municipal finance &nbsp; / &nbsp; December 2026</span></header>
 <div class="tag">Ontario municipal finance &nbsp; · &nbsp; 2019–2025 &nbsp; · &nbsp; Canadian dollars</div>
 <h1 id="study-title" tabindex="-1">Hamilton’s revised opening balance</h1>
 <p class="lead">Hamilton revised how much it owed at the start of 2023. If you use the old starting figure, the city’s financial assets minus its liabilities appear to have <b>fallen $206.1 million</b>. Using the revised figure, they <b>rose $51.7 million</b>.</p>

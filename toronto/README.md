@@ -22,6 +22,8 @@ I used the individual rows in Appendix 1 because the city regrouped several prog
 
 ## Test the controls
 
+[Try the six cases in the browser](https://jaysonhoran.github.io/toronto/#checks). Moving $1 million from Transportation Services to Toronto Water in a test copy leaves the total unchanged. A comparison with the source rows catches both differences. The browser simulates the checks on the published data. The Excel steps below run the actual query.
+
 In a copy of the query, change one entry in the December source table at a time. Undo each change before the next test.
 
 | Change | Expected result |
