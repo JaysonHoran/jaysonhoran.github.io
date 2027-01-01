@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code and results · Jayson M.S. Horan</title>
+<meta name="author" content="Jayson M.S. Horan">
+<meta name="description" content="Follow an invoice through posting, reconcile two trade ledgers or trace Toronto’s capital spending. Nine worked examples in SQL, Power Query, DAX and Python by Jayson M.S. Horan.">
+<link rel="canonical" href="https://jaysonhoran.github.io/code/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Code and results · Jayson M.S. Horan">
+<meta property="og:site_name" content="Jayson M.S. Horan">
+<meta property="og:description" content="Follow an invoice through posting, reconcile two trade ledgers or trace Toronto’s capital spending. Nine worked examples in SQL, Power Query, DAX and Python by Jayson M.S. Horan.">
+<meta property="og:url" content="https://jaysonhoran.github.io/code/">
+<meta property="og:image" content="https://jaysonhoran.github.io/previews/code.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jayson M.S. Horan. Code and results. SQL, Power Query, DAX and Python for accounting and financial analysis.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../portfolio.css">
+<link rel="stylesheet" href="reader.css">
+<script src="reader.js" defer></script>
+</head>
+<body class="codebook">
+<a class="skip" href="#examples">Skip to examples</a>
+<header id="top" class="masthead">
+<div class="identity"><a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
+<a class="profile" href="https://www.linkedin.com/in/jayson-horan" rel="me noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
+<nav aria-label="Portfolio"><a href="../">Portfolio</a><a href="../#skills">Browse by skill</a><a href="../about/">About</a></nav>
+</header>
+<main id="main">
+<div class="rail">
+<h1>Code and results</h1>
+<nav class="catalogue" aria-label="Projects"><div><div class="group">Accounting controls</div><a href="#trades" data-study="trades">Trade reconciliation<span>SQL</span></a><a href="#invoice" data-study="invoice">Invoice matching<span>SQL</span></a><a href="#returns" data-study="returns">Municipal returns<span>SQL</span></a></div><div><div class="group">Planning and analysis</div><a href="#toronto" data-study="toronto">Program matching<span>Power Query</span></a><a href="#variance" data-study="variance">Budget variances<span>DAX</span></a><a href="#cash" data-study="cash">Payment timing<span>Python</span></a></div><div><div class="group">Company reports</div><a href="#buybacks" data-study="buybacks">Cash and buybacks<span>SQL</span></a><a href="#sales" data-study="sales">Sales forecasts<span>SQL</span></a><a href="#freight" data-study="freight">Freight revenue<span>DAX</span></a></div></nav>
+<label class="switcher" hidden><span>Project</span><select id="which"><optgroup label="Accounting controls"><option value="trades">Trade reconciliation · SQL</option><option value="invoice">Invoice matching · SQL</option><option value="returns">Municipal returns · SQL</option></optgroup><optgroup label="Planning and analysis"><option value="toronto">Program matching · Power Query</option><option value="variance">Budget variances · DAX</option><option value="cash">Payment timing · Python</option></optgroup><optgroup label="Company reports"><option value="buybacks">Cash and buybacks · SQL</option><option value="sales">Sales forecasts · SQL</option><option value="freight">Freight revenue · DAX</option></optgroup></select></label>
+</div>
+<div id="examples" tabindex="-1">
+<section class="study" id="trades" aria-label="Trade reconciliation">
+<div class="eyebrow">SQL &nbsp; / &nbsp; Fictional trades · CAD</div>
+<h2 tabindex="-1">How can two $60,000 ledgers disagree?</h2>
+<nav aria-label="Trade reconciliation examples" class="choices"><a href="#trades" data-choice="trades">Trade terms</a><a href="#trades-version" data-choice="trades-version">Version order</a><a href="#trades-cutoff" data-choice="trades-cutoff">Cutoff</a></nav>
+<div class="example" data-fragment="trades">
+<div class="finding">
+<div class="interpretation"><h3>Six trades need a closer look</h3><p>The differences on four trades total $12,000 before netting and $0 after. Two other trades match in dollars. The books disagree on the counterparty for trade 103 and the delivery date for trade 109.</p></div>
+<table><thead><tr><th scope="col">At 16:00 UTC</th><th scope="col">Desk</th><th scope="col">Ledger</th></tr></thead><tbody><tr><th scope="row">Active trades</th><td>8</td><td>8</td></tr><tr><th scope="row">Trade 103</th><td>Bay</td><td>North</td></tr><tr><th scope="row">Trade 109</th><td>Jan 8</td><td>Jan 9</td></tr><tr><th scope="row">Book total</th><td>$60,000</td><td>$60,000</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>controls/Reconcile.sql · Lines 80–86</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql#L80-L86">View on GitHub ↗</a></div>
+<pre aria-label="controls/Reconcile.sql · Lines 80–86"><code><span class="line" data-n="80"><span class="indent"> </span> <span class="word">ELSE</span> <span class="call">COALESCE</span>(<span class="call">NULLIF</span>(<span class="call">RTRIM</span>(</span>
+<span class="line" data-n="81"><span class="indent"> </span>  <span class="word">CASE</span> <span class="word">WHEN</span> desk_party&lt;&gt;ledger_party <span class="word">THEN</span> <span class="literal">'Party '</span> <span class="word">ELSE</span> <span class="literal">''</span> <span class="word">END</span> ||</span>
+<span class="line" data-n="82"><span class="indent"> </span>  <span class="word">CASE</span> <span class="word">WHEN</span> desk_day&lt;&gt;ledger_day <span class="word">THEN</span> <span class="literal">'Delivery '</span> <span class="word">ELSE</span> <span class="literal">''</span> <span class="word">END</span> ||</span>
+<span class="line" data-n="83"><span class="indent"> </span>  <span class="word">CASE</span> <span class="word">WHEN</span> desk_units&lt;&gt;ledger_units <span class="word">THEN</span> <span class="literal">'Units '</span> <span class="word">ELSE</span> <span class="literal">''</span> <span class="word">END</span> ||</span>
+<span class="line" data-n="84"><span class="indent"> </span>  <span class="word">CASE</span> <span class="word">WHEN</span> desk_price&lt;&gt;ledger_price <span class="word">THEN</span> <span class="literal">'Price '</span> <span class="word">ELSE</span> <span class="literal">''</span> <span class="word">END</span>),<span class="literal">''</span>),</span>
+<span class="line" data-n="85"><span class="indent"> </span>  <span class="literal">'Matched'</span>)</span>
+<span class="line" data-n="86"><span class="indent"> </span><span class="word">END</span> <span class="word">AS</span> result</span></code></pre>
+</div></div>
+<div class="example" id="trades-version" data-fragment="trades-version">
+<div class="finding">
+<div class="interpretation"><h3>The older version arrived last</h3><p>The ledger shows 170 units for trade 106. Using the last message to arrive would create a false $500 difference at $50 per unit. I take the highest version available in each book at the cutoff.</p></div>
+<table><thead><tr><th scope="col">Trade 106</th><th scope="col">Version</th><th scope="col">Units</th></tr></thead><tbody><tr><th scope="row">Desk · 14:10</th><td>2</td><td>170</td></tr><tr><th scope="row">Desk · 14:45</th><td>1</td><td>160</td></tr><tr><th scope="row">Ledger · 14:25</th><td>2</td><td>170</td></tr><tr><th scope="row">Desk at cutoff</th><td>2</td><td>170</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>controls/Reconcile.sql · Lines 34–40</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql#L34-L40">View on GitHub ↗</a></div>
+<pre aria-label="controls/Reconcile.sql · Lines 34–40"><code><span class="line" data-n="34">visible <span class="word">AS</span> (</span>
+<span class="line" data-n="35"> <span class="word">SELECT</span> *, <span class="call">MAX</span>(ver) <span class="word">OVER</span> (<span class="word">PARTITION</span> <span class="word">BY</span> book,id) <span class="word">AS</span> latest</span>
+<span class="line" data-n="36"> <span class="word">FROM</span> events,cutoff <span class="word">WHERE</span> received&lt;=t</span>
+<span class="line" data-n="37">),</span>
+<span class="line" data-n="38">heads <span class="word">AS</span> (</span>
+<span class="line" data-n="39"> <span class="word">SELECT</span> book,id,ver,<span class="call">COUNT</span>(*) <span class="word">AS</span> copies</span>
+<span class="line" data-n="40"> <span class="word">FROM</span> visible <span class="word">WHERE</span> ver=latest <span class="word">GROUP</span> <span class="word">BY</span> book,id,ver</span></code></pre>
+</div></div>
+<div class="example" id="trades-cutoff" data-fragment="trades-cutoff">
+<div class="finding">
+<div class="interpretation"><h3>One minute changes the result</h3><p>The ledger corrected the delivery date on trade 109 at 16:01 UTC. I ran the same query at both cutoffs. Using the correction at 16:00 would hide an exception that was still open.</p></div>
+<table><thead><tr><th scope="col">Trade 109</th><th scope="col">16:00</th><th scope="col">16:01</th></tr></thead><tbody><tr><th scope="row">Desk date</th><td>Jan 8</td><td>Jan 8</td></tr><tr><th scope="row">Ledger date</th><td>Jan 9</td><td>Jan 8</td></tr><tr><th scope="row">Open exceptions</th><td>6</td><td>5</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>controls/Reconcile.sql · Lines 34–37</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql#L34-L37">View on GitHub ↗</a></div>
+<pre aria-label="controls/Reconcile.sql · Lines 34–37"><code><span class="line" data-n="34">visible <span class="word">AS</span> (</span>
+<span class="line" data-n="35"> <span class="word">SELECT</span> *, <span class="call">MAX</span>(ver) <span class="word">OVER</span> (<span class="word">PARTITION</span> <span class="word">BY</span> book,id) <span class="word">AS</span> latest</span>
+<span class="line" data-n="36"> <span class="word">FROM</span> events,cutoff <span class="word">WHERE</span> received&lt;=t</span>
+<span class="line" data-n="37">),</span></code></pre>
+</div></div>
+<div class="actions">
+<a class="project" href="../controls/">Open the project →</a>
+<a href="../controls/Reconcile.sql" download>Download SQL ↓</a>
+</div></section>
+<section class="study" id="invoice" aria-label="Invoice matching">
+<div class="eyebrow">SQL &nbsp; / &nbsp; Fictional purchase order · CAD</div>
+<h2 tabindex="-1">When can I release a $3,600 accrual?</h2>
+<nav aria-label="Invoice matching examples" class="choices"><a href="#invoice" data-choice="invoice">Invoice hold</a><a href="#invoice-posting" data-choice="invoice-posting">Posting</a><a href="#invoice-partial" data-choice="invoice-partial">Partial bill</a></nav>
+<div class="example" data-fragment="invoice">
+<div class="finding">
+<div class="interpretation"><h3>Only 30 visits remain to be billed</h3><p>The supplier billed us for 60 visits at $120 each. We signed off on 70 in December and already posted 40. I hold the invoice and accrue the cost of the 30 visits still missing from payables.</p></div>
+<table><thead><tr><th scope="col">Test T01</th><th scope="col">Visits</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Accepted</th><td>70</td><td>$8,400</td></tr><tr><th scope="row">Already posted</th><td>40</td><td>$4,800</td></tr><tr><th scope="row">New invoice</th><td>60</td><td>$7,200</td></tr><tr><th scope="row">Accrual</th><td>30</td><td>$3,600</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>close/Match.sql · Lines 59–65</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/close/Match.sql#L59-L65">View on GitHub ↗</a></div>
+<pre aria-label="close/Match.sql · Lines 59–65"><code><span class="line" data-n="59">flags <span class="word">AS</span> (</span>
+<span class="line" data-n="60">    <span class="word">SELECT</span> *,</span>
+<span class="line" data-n="61">           billed &gt; ordered-prior <span class="word">AS</span> over_order,</span>
+<span class="line" data-n="62">           billed &gt; signed-prior <span class="word">AS</span> short_receipt,</span>
+<span class="line" data-n="63">           price &lt;&gt; rate <span class="word">AS</span> wrong_price</span>
+<span class="line" data-n="64">    <span class="word">FROM</span> terms</span>
+<span class="line" data-n="65">),</span></code></pre>
+</div></div>
+<div class="example" id="invoice-posting" data-fragment="invoice-posting">
+<div class="finding">
+<div class="interpretation"><h3>The liability stays until posting</h3><p>The supplier billed 60 visits. Correcting the bill to the 30 visits we still owe clears the hold. I keep the accrual until the payable posts. The expense stays at $8,400 either way.</p></div>
+<table><thead><tr><th scope="col">December</th><th scope="col">Matched</th><th scope="col">Posted</th></tr></thead><tbody><tr><th scope="row">Test</th><td>T02</td><td>T03</td></tr><tr><th scope="row">New payable</th><td>$0</td><td>$3,600</td></tr><tr><th scope="row">Accrual</th><td>$3,600</td><td>$0</td></tr><tr><th scope="row">Expense</th><td>$8,400</td><td>$8,400</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>close/Match.sql · Lines 72–80</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/close/Match.sql#L72-L80">View on GitHub ↗</a></div>
+<pre aria-label="close/Match.sql · Lines 72–80"><code><span class="line" data-n="72">lines <span class="word">AS</span> (</span>
+<span class="line" data-n="73">    <span class="word">SELECT</span> *, <span class="word">CASE</span> <span class="word">WHEN</span> status=<span class="literal">'Posted'</span> <span class="word">THEN</span> billed <span class="word">ELSE</span> <span class="number">0</span> <span class="word">END</span> <span class="word">AS</span> new_units</span>
+<span class="line" data-n="74">    <span class="word">FROM</span> decision</span>
+<span class="line" data-n="75">)</span>
+<span class="line" data-n="76"><span class="word">SELECT</span> test, status, duplicate_ref, over_order, short_receipt, wrong_price,</span>
+<span class="line" data-n="77">       signed-prior <span class="word">AS</span> available, billed*price <span class="word">AS</span> invoice_cents,</span>
+<span class="line" data-n="78">       new_units*rate <span class="word">AS</span> new_ap_cents,</span>
+<span class="line" data-n="79">       (signed-prior-new_units)*rate <span class="word">AS</span> accrual_cents,</span>
+<span class="line" data-n="80">       signed*rate <span class="word">AS</span> expense_cents,</span></code></pre>
+</div></div>
+<div class="example" id="invoice-partial" data-fragment="invoice-partial">
+<div class="finding">
+<div class="interpretation"><h3>Ten visits still need an accrual</h3><p>A corrected invoice for 20 visits passes the checks. If posting it cleared the entire accrual, December expenses would be $1,200 too low.</p></div>
+<table><thead><tr><th scope="col">Test T05</th><th scope="col">Visits</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Unbilled at start</th><td>30</td><td>$3,600</td></tr><tr><th scope="row">Posted now</th><td>20</td><td>$2,400</td></tr><tr><th scope="row">Still unbilled</th><td>10</td><td>$1,200</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>close/Match.sql · Lines 76–80</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/close/Match.sql#L76-L80">View on GitHub ↗</a></div>
+<pre aria-label="close/Match.sql · Lines 76–80"><code><span class="line" data-n="76"><span class="word">SELECT</span> test, status, duplicate_ref, over_order, short_receipt, wrong_price,</span>
+<span class="line" data-n="77">       signed-prior <span class="word">AS</span> available, billed*price <span class="word">AS</span> invoice_cents,</span>
+<span class="line" data-n="78">       new_units*rate <span class="word">AS</span> new_ap_cents,</span>
+<span class="line" data-n="79">       (signed-prior-new_units)*rate <span class="word">AS</span> accrual_cents,</span>
+<span class="line" data-n="80">       signed*rate <span class="word">AS</span> expense_cents,</span></code></pre>
+</div></div>
+<div class="actions">
+<a class="project" href="../close/">Open the project →</a>
+<a href="../close/Match.sql" download>Download SQL ↓</a>
+</div></section>
+<section class="study" id="returns" aria-label="Municipal returns">
+<div class="eyebrow">SQL &nbsp; / &nbsp; Ontario · 2019–2025 · CAD</div>
+<h2 tabindex="-1">What does a zero difference hide?</h2>
+<nav aria-label="Municipal returns examples" class="choices"><a href="#returns" data-choice="returns">Orillia</a><a href="#returns-muskoka" data-choice="returns-muskoka">Muskoka</a><a href="#returns-screen" data-choice="returns-screen">All returns</a></nav>
+<div class="example" data-fragment="returns">
+<div class="finding">
+<div class="interpretation"><h3>Two $7 million entries cancel</h3><p>Orillia’s 2024 opening figure exceeded the prior closing balance by $7,008,235. An equal adjustment reversed the difference. A check on the net amount alone would miss both entries.</p></div>
+<table><thead><tr><th scope="col">Orillia · 2024</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Opening less prior close</th><td>+$7,008,235</td></tr><tr><th scope="row">Adjustment</th><td>−$7,008,235</td></tr><tr><th scope="row">Net difference</th><td>$0</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>offsets/screen.sql · Lines 20–25</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/offsets/screen.sql#L20-L25">View on GitHub ↗</a></div>
+<pre aria-label="offsets/screen.sql · Lines 20–25"><code><span class="line" data-n="20">bridge <span class="word">AS</span> (</span>
+<span class="line" data-n="21">    <span class="word">SELECT</span> *,</span>
+<span class="line" data-n="22">           endpoints - reported <span class="word">AS</span> net,</span>
+<span class="line" data-n="23">           <span class="call">max</span>(<span class="call">abs</span>(carry), <span class="call">abs</span>(adjustment), <span class="call">abs</span>(oci), <span class="call">abs</span>(prior_gap), <span class="call">abs</span>(current_gap)) <span class="word">AS</span> largest_line</span>
+<span class="line" data-n="24">    <span class="word">FROM</span> pairs</span>
+<span class="line" data-n="25">),</span></code></pre>
+</div></div>
+<div class="example" id="returns-muskoka" data-fragment="returns-muskoka">
+<div class="finding">
+<div class="interpretation"><h3>A line-by-line check can miss the total</h3><p>In the District of Muskoka’s 2023 return, neither line exceeded $15 million. Together they explain why the year-end comparison and the reported change differ by more than $18 million.</p></div>
+<table><thead><tr><th scope="col">Muskoka · 2023</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Opening less prior close</th><td>−$4,186,322</td></tr><tr><th scope="row">Adjustment</th><td>−$13,900,964</td></tr><tr><th scope="row">Net difference</th><td>−$18,087,286</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>offsets/screen.sql · Lines 27–34</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/offsets/screen.sql#L27-L34">View on GitHub ↗</a></div>
+<pre aria-label="offsets/screen.sql · Lines 27–34"><code><span class="line" data-n="27"><span class="indent">    </span><span class="word">SELECT</span> threshold, bridge.*,</span>
+<span class="line" data-n="28"><span class="indent">    </span>       <span class="word">CASE</span></span>
+<span class="line" data-n="29"><span class="indent">    </span>           <span class="word">WHEN</span> <span class="call">abs</span>(net) &gt; threshold <span class="word">AND</span> largest_line &gt; threshold <span class="word">THEN</span> <span class="literal">'both'</span></span>
+<span class="line" data-n="30"><span class="indent">    </span>           <span class="word">WHEN</span> <span class="call">abs</span>(net) &gt; threshold <span class="word">THEN</span> <span class="literal">'netOnly'</span></span>
+<span class="line" data-n="31"><span class="indent">    </span>           <span class="word">WHEN</span> largest_line &gt; threshold <span class="word">THEN</span> <span class="literal">'lineOnly'</span></span>
+<span class="line" data-n="32"><span class="indent">    </span>           <span class="word">ELSE</span> <span class="literal">'neither'</span></span>
+<span class="line" data-n="33"><span class="indent">    </span>       <span class="word">END</span> <span class="word">AS</span> decision</span>
+<span class="line" data-n="34"><span class="indent">    </span><span class="word">FROM</span> bridge <span class="word">CROSS</span> <span class="word">JOIN</span> thresholds</span></code></pre>
+</div></div>
+<div class="example" id="returns-screen" data-fragment="returns-screen">
+<div class="finding">
+<div class="interpretation"><h3>Each test found something the other missed</h3><p>I compared 2,565 pairs of consecutive returns. I flagged a pair when an individual line or the net difference exceeded the threshold in absolute value. Each flag calls for a review.</p></div>
+<table><thead><tr><th scope="col">Pairs flagged</th><th scope="col">$5m</th><th scope="col">$15m</th></tr></thead><tbody><tr><th scope="row">Both tests</th><td>56</td><td>24</td></tr><tr><th scope="row">Line only</th><td>1</td><td>0</td></tr><tr><th scope="row">Net only</th><td>0</td><td>1</td></tr><tr><th scope="row">Either test</th><td>57</td><td>25</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>offsets/screen.sql · Lines 29–37</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/offsets/screen.sql#L29-L37">View on GitHub ↗</a></div>
+<pre aria-label="offsets/screen.sql · Lines 29–37"><code><span class="line" data-n="29">               <span class="word">WHEN</span> <span class="call">abs</span>(net) &gt; threshold <span class="word">AND</span> largest_line &gt; threshold <span class="word">THEN</span> <span class="literal">'both'</span></span>
+<span class="line" data-n="30">               <span class="word">WHEN</span> <span class="call">abs</span>(net) &gt; threshold <span class="word">THEN</span> <span class="literal">'netOnly'</span></span>
+<span class="line" data-n="31">               <span class="word">WHEN</span> largest_line &gt; threshold <span class="word">THEN</span> <span class="literal">'lineOnly'</span></span>
+<span class="line" data-n="32">               <span class="word">ELSE</span> <span class="literal">'neither'</span></span>
+<span class="line" data-n="33">           <span class="word">END</span> <span class="word">AS</span> decision</span>
+<span class="line" data-n="34">    <span class="word">FROM</span> bridge <span class="word">CROSS</span> <span class="word">JOIN</span> thresholds</span>
+<span class="line" data-n="35">)</span>
+<span class="line" data-n="36"><span class="word">SELECT</span> *, <span class="call">count</span>(*) <span class="word">OVER</span> (<span class="word">PARTITION</span> <span class="word">BY</span> threshold, decision) <span class="word">AS</span> decision_count</span>
+<span class="line" data-n="37"><span class="word">FROM</span> screen</span></code></pre>
+</div></div>
+<div class="actions">
+<a class="project" href="../offsets/">Open the project →</a>
+<a href="../offsets/screen.sql" download>Download SQL ↓</a>
+</div></section>
+<section class="study" id="toronto" aria-label="Program matching">
+<div class="eyebrow">Power Query &nbsp; / &nbsp; Toronto · 2025 · CAD</div>
+<h2 tabindex="-1">What did three renamed programs change?</h2>
+<nav aria-label="Program matching examples" class="choices"><a href="#toronto" data-choice="toronto">Names</a><a href="#toronto-join" data-choice="toronto-join">Join checks</a><a href="#toronto-bridge" data-choice="toronto-bridge">Spending</a></nav>
+<div class="example" data-fragment="toronto">
+<div class="finding">
+<div class="interpretation"><h3>An exact match overstates the variance</h3><p>Fire Services became Toronto Fire Services. Two other labels changed too. Together the three programs spent $6,407,278 less than forecast. I mapped the names before comparing the reports.</p></div>
+<table><thead><tr><th scope="col">Program rows</th><th scope="col">Count</th><th scope="col">Over forecast</th></tr></thead><tbody><tr><th scope="row">Exact names</th><td>35</td><td>$164,445,601</td></tr><tr><th scope="row">After mapping</th><td>38</td><td>$158,038,323</td></tr><tr><th scope="row">Overstatement</th><td></td><td>$6,407,278</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>toronto/PowerQuery.txt · Lines 8–14</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/toronto/PowerQuery.txt#L8-L14">View on GitHub ↗</a></div>
+<pre aria-label="toronto/PowerQuery.txt · Lines 8–14"><code><span class="line" data-n="8"><span class="indent">    </span>Map = [</span>
+<span class="line" data-n="9"><span class="indent">    </span>    #<span class="literal">"Fire Services"</span> = <span class="literal">"Toronto Fire Services"</span>,</span>
+<span class="line" data-n="10"><span class="indent">    </span>    #<span class="literal">"Financial Operations &amp; Control"</span> = <span class="literal">"Financial Operations and Control"</span>,</span>
+<span class="line" data-n="11"><span class="indent">    </span>    #<span class="literal">"Office of the CFO and Treasurer"</span> = <span class="literal">"Office of the Chief Financial Officer and Treasurer"</span></span>
+<span class="line" data-n="12"><span class="indent">    </span>],</span>
+<span class="line" data-n="13"><span class="indent">    </span>Normalized = <span class="call">Table.AddColumn</span>(September, <span class="literal">"Program"</span>,</span>
+<span class="line" data-n="14"><span class="indent">    </span>    <span class="word">each</span> <span class="call">Record.FieldOrDefault</span>(Map, [September label], [September label]), <span class="word">type</span> text),</span></code></pre>
+</div></div>
+<div class="example" id="toronto-join" data-fragment="toronto-join">
+<div class="finding">
+<div class="interpretation"><h3>An unknown name stops the report</h3><p>I check for 38 distinct program names in each report. A full outer join then keeps every unmatched name in view. One unexpected rename would produce 39 rows and stop the calculation.</p></div>
+<table><thead><tr><th scope="col">Input or join</th><th scope="col">Rows</th><th scope="col">Decision</th></tr></thead><tbody><tr><th scope="row">All matched</th><td>38</td><td>Pass</td></tr><tr><th scope="row">Duplicate key</th><td>38</td><td>Stop</td></tr><tr><th scope="row">One new name</th><td>39</td><td>Stop</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>toronto/PowerQuery.txt · Lines 34–37</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/toronto/PowerQuery.txt#L34-L37">View on GitHub ↗</a></div>
+<pre aria-label="toronto/PowerQuery.txt · Lines 34–37"><code><span class="line" data-n="34"><span class="indent">    </span>Joined = <span class="call">Table.NestedJoin</span>(<span class="word">Left</span>, {<span class="literal">"Program"</span>}, Right, {<span class="literal">"Program"</span>}, <span class="literal">"Year end"</span>, JoinKind.FullOuter),</span>
+<span class="line" data-n="35"><span class="indent">    </span>Matched = <span class="word">if</span> <span class="call">Table.RowCount</span>(Joined) &lt;&gt; <span class="number">38</span> <span class="word">or</span> <span class="call">List.Contains</span>(Joined[Program], <span class="word">null</span>)</span>
+<span class="line" data-n="36"><span class="indent">    </span>    <span class="word">then</span> <span class="word">error</span> <span class="literal">"Unmatched label. Review the mapping before reporting a variance."</span></span>
+<span class="line" data-n="37"><span class="indent">    </span>    <span class="word">else</span> <span class="call">Table.ExpandTableColumn</span>(Joined, <span class="literal">"Year end"</span>, {<span class="literal">"Final budget"</span>, <span class="literal">"Actual"</span>, <span class="literal">"Dec page"</span>}),</span></code></pre>
+</div></div>
+<div class="example" id="toronto-bridge" data-fragment="toronto-bridge">
+<div class="finding">
+<div class="interpretation"><h3>Spending rose faster than the budget</h3><p>Transportation Services spent $160.6 million more than forecast. The budget rose by only $106.7 million, so unspent funds fell by $53.9 million relative to the September estimate.</p></div>
+<table><thead><tr><th scope="col">Transportation Services</th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">Budget</th><td>+$106,739,542</td></tr><tr><th scope="row">Unspent funds</th><td>−$53,875,476</td></tr><tr><th scope="row">Spending</th><td>+$160,615,018</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>toronto/PowerQuery.txt · Lines 41–45</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/toronto/PowerQuery.txt#L41-L45">View on GitHub ↗</a></div>
+<pre aria-label="toronto/PowerQuery.txt · Lines 41–45"><code><span class="line" data-n="41"><span class="indent">    </span>Delta = <span class="call">Table.AddColumn</span>(Gap1, <span class="literal">"Change in unspent"</span>, <span class="word">each</span> [Final unspent] - [Expected unspent], Int64.Type),</span>
+<span class="line" data-n="42"><span class="indent">    </span>Compared = <span class="call">Table.AddColumn</span>(Delta, <span class="literal">"Actual less forecast"</span>, <span class="word">each</span> [Actual] - [Forecast], Int64.Type),</span>
+<span class="line" data-n="43"><span class="indent">    </span>Checked = <span class="word">if</span> <span class="call">Table.IsEmpty</span>(<span class="call">Table.SelectRows</span>(Compared,</span>
+<span class="line" data-n="44"><span class="indent">    </span>    <span class="word">each</span> [Actual less forecast] &lt;&gt; [Budget change] - [Change <span class="word">in</span> unspent]))</span>
+<span class="line" data-n="45"><span class="indent">    </span>    <span class="word">then</span> Compared <span class="word">else</span> <span class="word">error</span> <span class="literal">"Bridge does not balance."</span>,</span></code></pre>
+</div></div>
+<div class="actions">
+<a class="project" href="../toronto/#checks">Open the project →</a>
+<a href="../toronto/PowerQuery.txt" download>Download Power Query ↓</a>
+</div></section>
+<section class="study" id="variance" aria-label="Budget variances">
+<div class="eyebrow">DAX &nbsp; / &nbsp; Toronto · Power BI · 2025 · CAD</div>
+<h2 tabindex="-1">How much did a $2.6 million gap hide?</h2>
+<nav aria-label="Budget variances examples" class="choices"><a href="#variance" data-choice="variance">Net vs. gross</a><a href="#variance-rank" data-choice="variance-rank">Five reviews</a><a href="#variance-control" data-choice="variance-control">Cross-check</a></nav>
+<div class="example" data-fragment="variance">
+<div class="finding">
+<div class="interpretation"><h3>The differences totalled $325.6 million</h3><p>I separated Transportation Services from the other 37 programs. Spending above forecast in some programs nearly cancelled out the amounts below forecast in others.</p></div>
+<table><thead><tr><th scope="col">Other 37 programs</th><th scope="col">Amount</th></tr></thead><tbody><tr><th scope="row">Above forecast</th><td>+$161,497,424</td></tr><tr><th scope="row">Below forecast</th><td>−$164,074,119</td></tr><tr><th scope="row">Net difference</th><td>−$2,576,695</td></tr><tr><th scope="row">Absolute differences</th><td>$325,571,543</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>variance/Review.dax.txt · Lines 6–11</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/variance/Review.dax.txt#L6-L11">View on GitHub ↗</a></div>
+<pre aria-label="variance/Review.dax.txt · Lines 6–11"><code><span class="line" data-n="6"><span class="indent">    </span><span class="word">MEASURE</span> <span class="literal">'Capital'</span>[Above CAD] =</span>
+<span class="line" data-n="7"><span class="indent">    </span>    <span class="call">SUMX</span> ( <span class="literal">'Capital'</span>, <span class="call">MAX</span> ( <span class="number">0</span>, <span class="literal">'Capital'</span>[Actual] - <span class="literal">'Capital'</span>[Forecast] ) )</span>
+<span class="line" data-n="8"><span class="indent">    </span><span class="word">MEASURE</span> <span class="literal">'Capital'</span>[Below CAD] =</span>
+<span class="line" data-n="9"><span class="indent">    </span>    <span class="call">SUMX</span> ( <span class="literal">'Capital'</span>, <span class="call">MAX</span> ( <span class="number">0</span>, <span class="literal">'Capital'</span>[Forecast] - <span class="literal">'Capital'</span>[Actual] ) )</span>
+<span class="line" data-n="10"><span class="indent">    </span><span class="word">MEASURE</span> <span class="literal">'Capital'</span>[Net CAD] = [Above CAD] - [Below CAD]</span>
+<span class="line" data-n="11"><span class="indent">    </span><span class="word">MEASURE</span> <span class="literal">'Capital'</span>[Gross CAD] = [Above CAD] + [Below CAD]</span></code></pre>
+</div></div>
+<div class="example" id="variance-rank" data-fragment="variance-rank">
+<div class="finding">
+<div class="interpretation"><h3>Five programs account for 59.8%</h3><p>Excluding Transportation Services, 37 programs differed from forecast by $325.6 million in absolute terms. Ranking by the size of the gap covers $13 million more than ranking by budget.</p></div>
+<table><thead><tr><th scope="col">Rank by</th><th scope="col">Covered</th><th scope="col">Share</th></tr></thead><tbody><tr><th scope="row">Unspent change</th><td>$169.7m</td><td>52.1%</td></tr><tr><th scope="row">Budget</th><td>$181.7m</td><td>55.8%</td></tr><tr><th scope="row">Absolute gap</th><td>$194.6m</td><td>59.8%</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>variance/Review.dax.txt · Lines 34–40</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/variance/Review.dax.txt#L34-L40">View on GitHub ↗</a></div>
+<pre aria-label="variance/Review.dax.txt · Lines 34–40"><code><span class="line" data-n="34"><span class="indent">                </span><span class="word">VAR</span> N = [Reviews]</span>
+<span class="line" data-n="35"><span class="indent">                </span><span class="word">VAR</span> ByGap =</span>
+<span class="line" data-n="36"><span class="indent">                </span>    <span class="call">TOPN</span> ( N, Eligible, <span class="call">ABS</span> ( <span class="literal">'Capital'</span>[Actual less forecast] ), <span class="word">DESC</span>, <span class="literal">'Capital'</span>[Program], <span class="word">ASC</span> )</span>
+<span class="line" data-n="37"><span class="indent">                </span><span class="word">VAR</span> ByBudget =</span>
+<span class="line" data-n="38"><span class="indent">                </span>    <span class="call">TOPN</span> ( N, Eligible, <span class="literal">'Capital'</span>[September budget], <span class="word">DESC</span>, <span class="literal">'Capital'</span>[Program], <span class="word">ASC</span> )</span>
+<span class="line" data-n="39"><span class="indent">                </span><span class="word">VAR</span> ByUnspent =</span>
+<span class="line" data-n="40"><span class="indent">                </span>    <span class="call">TOPN</span> ( N, Eligible, <span class="call">ABS</span> ( <span class="literal">'Capital'</span>[Change <span class="word">in</span> unspent] ), <span class="word">DESC</span>, <span class="literal">'Capital'</span>[Program], <span class="word">ASC</span> )</span></code></pre>
+</div></div>
+<div class="example" id="variance-control" data-fragment="variance-control">
+<div class="finding">
+<div class="interpretation"><h3>Every program balances on its own</h3><p>For each program I subtract the change in unspent funds from the budget revision and compare that with the spending variance. I add up the absolute errors so a discrepancy in one program can’t cancel out another.</p></div>
+<table><thead><tr><th scope="col">All 38 programs</th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">Budget</th><td>+$266,300,458</td></tr><tr><th scope="row">Unspent funds</th><td>+$108,262,135</td></tr><tr><th scope="row">Spending</th><td>+$158,038,323</td></tr><tr><th scope="row">Unexplained</th><td>$0</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>variance/Review.dax.txt · Lines 10–15</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/variance/Review.dax.txt#L10-L15">View on GitHub ↗</a></div>
+<pre aria-label="variance/Review.dax.txt · Lines 10–15"><code><span class="line" data-n="10"><span class="indent">    </span><span class="word">MEASURE</span> <span class="literal">'Capital'</span>[Net CAD] = [Above CAD] - [Below CAD]</span>
+<span class="line" data-n="11"><span class="indent">    </span><span class="word">MEASURE</span> <span class="literal">'Capital'</span>[Gross CAD] = [Above CAD] + [Below CAD]</span>
+<span class="line" data-n="12"><span class="indent">    </span><span class="word">MEASURE</span> <span class="literal">'Capital'</span>[Unspent movement CAD] =</span>
+<span class="line" data-n="13"><span class="indent">    </span>    <span class="call">SUM</span> ( <span class="literal">'Capital'</span>[Final unspent] ) - <span class="call">SUM</span> ( <span class="literal">'Capital'</span>[Expected unspent] )</span>
+<span class="line" data-n="14"><span class="indent">    </span><span class="word">MEASURE</span> <span class="literal">'Capital'</span>[Reconciliation CAD] =</span>
+<span class="line" data-n="15"><span class="indent">    </span>    [Net CAD] - <span class="call">SUM</span> ( <span class="literal">'Capital'</span>[Budget change] ) + [Unspent movement CAD]</span></code></pre>
+</div></div>
+<div class="actions">
+<a class="project" href="../variance/">Open the project →</a>
+<a href="../variance/Review.dax.txt" download>Download DAX ↓</a>
+</div></section>
+<section class="study" id="cash" aria-label="Payment timing">
+<div class="eyebrow">Python &nbsp; / &nbsp; Fictional invoices · CAD</div>
+<h2 tabindex="-1">Which invoices should be paid early?</h2>
+<nav aria-label="Payment timing examples" class="choices"><a href="#cash" data-choice="cash">Cash limit</a><a href="#cash-discount" data-choice="cash-discount">Discounts</a><a href="#cash-receipts" data-choice="cash-receipts">Late receipt</a></nav>
+<div class="example" data-fragment="cash">
+<div class="finding">
+<div class="interpretation"><h3>Only 534 schedules keep $50,000 on hand</h3><p>Each of 12 invoices has two payment dates. I tested all 4,096 combinations with a $40,000 customer payment in week four and checked the lowest weekly balance on each schedule.</p></div>
+<table><thead><tr><th scope="col">Cash reserve</th><th scope="col">Schedules</th></tr></thead><tbody><tr><th scope="row">Below $50,000</th><td>3,562</td></tr><tr><th scope="row">At least $50,000</th><td>534</td></tr><tr><th scope="row">Total tested</th><td>4,096</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>treasury/verify.py · Lines 40–44</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py#L40-L44">View on GitHub ↗</a></div>
+<pre aria-label="treasury/verify.py · Lines 40–44"><code><span class="line" data-n="40"><span class="indent">    </span>    path = <span class="call">list</span>(<span class="call">itertools.accumulate</span>(cashflows, initial=opening))</span>
+<span class="line" data-n="41"><span class="indent">    </span>    <span class="call">require</span>(path[-<span class="number">1</span>] == baseline + saved, <span class="literal">"cash flow identity"</span>)</span>
+<span class="line" data-n="42"><span class="indent">    </span>    plans[mask] = (saved, <span class="call">min</span>(path), path)</span>
+<span class="line" data-n="43"><span class="indent">    </span><span class="call">require</span>(<span class="call">len</span>(plans) == <span class="number">4096</span>, <span class="literal">"incomplete enumeration"</span>)</span>
+<span class="line" data-n="44"><span class="indent">    </span><span class="word">return</span> plans</span></code></pre>
+</div></div>
+<div class="example" id="cash-discount" data-fragment="cash-discount">
+<div class="finding">
+<div class="interpretation"><h3>Two payment dates are worth $423</h3><p>I paid Cable early for a $576 discount and gave up the $153 discount on Inspection. The lowest balance still clears the $50,000 reserve.</p></div>
+<table><thead><tr><th scope="col">Payment plan</th><th scope="col">Low cash</th><th scope="col">Saved</th></tr></thead><tbody><tr><th scope="row">By return</th><td>$55,137</td><td>$2,058</td></tr><tr><th scope="row">Best feasible</th><td>$54,481</td><td>$2,481</td></tr><tr><th scope="row">Extra savings</th><td></td><td>$423</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>treasury/verify.py · Lines 47–55</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py#L47-L55">View on GitHub ↗</a></div>
+<pre aria-label="treasury/verify.py · Lines 47–55"><code><span class="line" data-n="47"><span class="word">def</span> <span class="call">score</span>(plans, floor=<span class="number">50000</span>):</span>
+<span class="line" data-n="48">    feasible = {key <span class="word">for</span> key, (_, low, _) <span class="word">in</span> <span class="call">plans.items</span>() <span class="word">if</span> low &gt;= floor}</span>
+<span class="line" data-n="49">    best = <span class="call">max</span>(feasible <span class="word">or</span> plans, key=lambda k: (</span>
+<span class="line" data-n="50">        (plans[k][<span class="number">0</span>],plans[k][<span class="number">1</span>],-k) <span class="word">if</span> feasible <span class="word">else</span> (plans[k][<span class="number">1</span>],plans[k][<span class="number">0</span>],-k)))</span>
+<span class="line" data-n="51">    rank = <span class="call">sorted</span>(<span class="word">range</span>(<span class="number">12</span>),key=lambda i:-<span class="call">Fraction</span>(rates[i], (<span class="number">1000</span>-rates[i])*(due[i]-early[i])))</span>
+<span class="line" data-n="52">    chosen = <span class="number">0</span></span>
+<span class="line" data-n="53">    <span class="word">for</span> i <span class="word">in</span> rank:</span>
+<span class="line" data-n="54">        <span class="word">if</span> (chosen | (<span class="number">1</span> &lt;&lt; i)) <span class="word">in</span> feasible:</span>
+<span class="line" data-n="55">            chosen |= <span class="number">1</span> &lt;&lt; i</span></code></pre>
+</div></div>
+<div class="example" id="cash-receipts" data-fragment="cash-receipts">
+<div class="finding">
+<div class="interpretation"><h3>A late payment puts cash below $50,000</h3><p>Suppose the $40,000 payment arrives in week five instead of week four. Keeping the old schedule takes cash below the reserve. Replanning restores the reserve and costs $171 in discounts.</p></div>
+<table><thead><tr><th scope="col">Receipt</th><th scope="col">Lowest cash</th><th scope="col">Saved</th></tr></thead><tbody><tr><th scope="row">Week 4</th><td>$54,481</td><td>$2,481</td></tr><tr><th scope="row">Week 5</th><td>$33,555</td><td>$2,481</td></tr><tr><th scope="row">Week 5, revised</th><td>$53,966</td><td>$2,310</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>treasury/verify.py · Lines 24–30</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/treasury/verify.py#L24-L30">View on GitHub ↗</a></div>
+<pre aria-label="treasury/verify.py · Lines 24–30"><code><span class="line" data-n="24"><span class="word">def</span> <span class="call">enumerate_plans</span>(customer_week, opening=<span class="number">110000</span>):</span>
+<span class="line" data-n="25">    net = [(inflow - costs - wages) * <span class="number">1000</span> <span class="word">for</span> inflow, costs, wages <span class="word">in</span> <span class="call">zip</span>(receipts,expenses,payroll)]</span>
+<span class="line" data-n="26">    net[customer_week - <span class="number">1</span>] += <span class="number">40000</span></span>
+<span class="line" data-n="27">    baseline = opening + <span class="call">sum</span>(net) - <span class="number">1000</span> * <span class="call">sum</span>(amounts)</span>
+<span class="line" data-n="28">    plans = {}</span>
+<span class="line" data-n="29">    <span class="word">for</span> selection <span class="word">in</span> <span class="call">itertools.product</span>([<span class="word">False</span>, <span class="word">True</span>], repeat=<span class="number">12</span>):</span>
+<span class="line" data-n="30">        cashflows = <span class="call">net.copy</span>()</span></code></pre>
+</div></div>
+<div class="actions">
+<a class="project" href="../treasury/">Open the project →</a>
+<a href="../treasury/verify.py" download>Download Python ↓</a>
+</div></section>
+<section class="study" id="buybacks" aria-label="Cash and buybacks">
+<div class="eyebrow">SQL &nbsp; / &nbsp; SEC filings · Six fiscal years · US dollars</div>
+<h2 tabindex="-1">What disappears in a six-year total?</h2>
+<nav aria-label="Cash and buybacks examples" class="choices"><a href="#buybacks" data-choice="buybacks">Meta</a><a href="#buybacks-oracle" data-choice="buybacks-oracle">Oracle</a><a href="#buybacks-panel" data-choice="buybacks-panel">Eligibility</a></nav>
+<div class="example" data-fragment="buybacks">
+<div class="finding">
+<div class="interpretation"><h3>Two shortfalls inside a $70.9 billion surplus</h3><p>I deducted asset purchases and share buybacks from operating cash flow one year at a time. Meta fell short in two of the six years through 2025. Adding the years first hides those shortfalls.</p></div>
+<table><thead><tr><th scope="col">Meta · 2020–2025</th><th scope="col">US$ billions</th></tr></thead><tbody><tr><th scope="row">Four surplus years</th><td>+85.241</td></tr><tr><th scope="row">Two shortfall years</th><td>−14.333</td></tr><tr><th scope="row">Six years combined</th><td>+70.908</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>buybacks/periods.sql · Lines 18–21</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/buybacks/periods.sql#L18-L21">View on GitHub ↗</a></div>
+<pre aria-label="buybacks/periods.sql · Lines 18–21"><code><span class="line" data-n="18"><span class="indent">       </span><span class="call">SUM</span>(balance &lt; <span class="number">0</span>) <span class="word">AS</span> shortfall_years,</span>
+<span class="line" data-n="19"><span class="indent">       </span><span class="call">SUM</span>(<span class="call">MAX</span>(-balance, <span class="number">0</span>)) <span class="word">AS</span> shortfalls,</span>
+<span class="line" data-n="20"><span class="indent">       </span><span class="call">SUM</span>(<span class="call">MAX</span>(balance, <span class="number">0</span>)) <span class="word">AS</span> surpluses,</span>
+<span class="line" data-n="21"><span class="indent">       </span><span class="call">SUM</span>(balance) <span class="word">AS</span> net,</span></code></pre>
+</div></div>
+<div class="example" id="buybacks-oracle" data-fragment="buybacks-oracle">
+<div class="finding">
+<div class="interpretation"><h3>Four shortfalls totalled $43.2 billion</h3><p>Oracle generated more operating cash than it spent on assets and buybacks in two years. Those surpluses offset $17.8 billion of the shortfalls in the other four.</p></div>
+<table><thead><tr><th scope="col">Oracle · FY 2021–2026</th><th scope="col">US$ billions</th></tr></thead><tbody><tr><th scope="row">Two surplus years</th><td>+17.775</td></tr><tr><th scope="row">Four shortfall years</th><td>−43.177</td></tr><tr><th scope="row">Six years combined</th><td>−25.402</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>buybacks/periods.sql · Lines 10–15</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/buybacks/periods.sql#L10-L15">View on GitHub ↗</a></div>
+<pre aria-label="buybacks/periods.sql · Lines 10–15"><code><span class="line" data-n="10">years <span class="word">AS</span> (</span>
+<span class="line" data-n="11">    <span class="word">SELECT</span> *, operating - purchases - buybacks <span class="word">AS</span> balance,</span>
+<span class="line" data-n="12">           <span class="call">LAG</span>(<span class="literal">"end"</span>) <span class="word">OVER</span> (<span class="word">PARTITION</span> <span class="word">BY</span> symbol <span class="word">ORDER</span> <span class="word">BY</span> start) <span class="word">AS</span> prior_end</span>
+<span class="line" data-n="13">    <span class="word">FROM</span> inputs</span>
+<span class="line" data-n="14">    <span class="word">WHERE</span> operating <span class="word">IS</span> <span class="word">NOT</span> <span class="word">NULL</span> <span class="word">AND</span> purchases <span class="word">IS</span> <span class="word">NOT</span> <span class="word">NULL</span> <span class="word">AND</span> buybacks &gt; <span class="number">0</span></span>
+<span class="line" data-n="15">)</span></code></pre>
+</div></div>
+<div class="example" id="buybacks-panel" data-fragment="buybacks-panel">
+<div class="finding">
+<div class="interpretation"><h3>Six reports can still leave a gap</h3><p>I required six distinct filings from the same issuer, each year starting the day after the last one ended. Of the 64 companies that qualified, 31 had a positive combined balance and at least one shortfall.</p></div>
+<table><thead><tr><th scope="col">Selection test</th><th scope="col">Required</th></tr></thead><tbody><tr><th scope="row">Distinct filings</th><td>6</td></tr><tr><th scope="row">Distinct issuer IDs</th><td>1</td></tr><tr><th scope="row">Consecutive boundaries</th><td>5</td></tr><tr><th scope="row">Companies retained</th><td>64</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>buybacks/periods.sql · Lines 25–30</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/buybacks/periods.sql#L25-L30">View on GitHub ↗</a></div>
+<pre aria-label="buybacks/periods.sql · Lines 25–30"><code><span class="line" data-n="25"><span class="word">FROM</span> years</span>
+<span class="line" data-n="26"><span class="word">GROUP</span> <span class="word">BY</span> symbol</span>
+<span class="line" data-n="27"><span class="word">HAVING</span> <span class="call">COUNT</span>(*) = <span class="number">6</span> <span class="word">AND</span> <span class="call">COUNT</span>(<span class="word">DISTINCT</span> accession) = <span class="number">6</span></span>
+<span class="line" data-n="28">   <span class="word">AND</span> <span class="call">COUNT</span>(<span class="word">DISTINCT</span> cik) = <span class="number">1</span> <span class="word">AND</span> <span class="call">COUNT</span>(<span class="word">DISTINCT</span> name) = <span class="number">1</span></span>
+<span class="line" data-n="29">   <span class="word">AND</span> <span class="call">SUM</span>(start = <span class="call">DATE</span>(prior_end, <span class="literal">'+1 day'</span>)) = <span class="number">5</span></span>
+<span class="line" data-n="30"><span class="word">ORDER</span> <span class="word">BY</span> net, symbol;</span></code></pre>
+</div></div>
+<div class="actions">
+<a class="project" href="../buybacks/">Open the project →</a>
+<a href="../buybacks/periods.sql" download>Download SQL ↓</a>
+</div></section>
+<section class="study" id="sales" aria-label="Sales forecasts">
+<div class="eyebrow">SQL &nbsp; / &nbsp; Historical test · Nine companies · US dollars</div>
+<h2 tabindex="-1">Can past sales improve a forecast?</h2>
+<nav aria-label="Sales forecasts examples" class="choices"><a href="#sales" data-choice="sales">Accuracy</a><a href="#sales-history" data-choice="sales-history">Cutoff</a><a href="#sales-median" data-choice="sales-median">Adjustment</a></nav>
+<div class="example" data-fragment="sales">
+<div class="finding">
+<div class="interpretation"><h3>Closer in 104 of 135 quarters</h3><p>I adjusted each midpoint using the company’s previous four results. Across the nine companies outside the original NVIDIA study, mean absolute percentage error (MAPE) fell from 2.81% to 1.68%. A win means a closer estimate than the midpoint.</p></div>
+<table><thead><tr><th scope="col">Forecast</th><th scope="col">MAPE</th><th scope="col">Wins</th></tr></thead><tbody><tr><th scope="row">Midpoint</th><td>2.81%</td><td>—</td></tr><tr><th scope="row">High end</th><td>2.19%</td><td>98</td></tr><tr><th scope="row">Adjusted</th><td>1.68%</td><td>104</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>forecasts/study.sql · Lines 45–48</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/forecasts/study.sql#L45-L48">View on GitHub ↗</a></div>
+<pre aria-label="forecasts/study.sql · Lines 45–48"><code><span class="line" data-n="45"><span class="word">CREATE</span> <span class="word">VIEW</span> peer_tests <span class="word">AS</span></span>
+<span class="line" data-n="46"><span class="word">SELECT</span> method,<span class="call">count</span>(*) <span class="word">AS</span> n,<span class="call">avg</span>(ape) <span class="word">AS</span> mape,<span class="number">100</span>*<span class="call">sum</span>(abs_error)/<span class="call">sum</span>(actual) <span class="word">AS</span> wape,</span>
+<span class="line" data-n="47">       <span class="call">avg</span>(bias) <span class="word">AS</span> mpe,<span class="call">sum</span>(win_vs_mid) <span class="word">AS</span> wins</span>
+<span class="line" data-n="48"><span class="word">FROM</span> score_rows <span class="word">WHERE</span> symbol!=<span class="literal">'NVDA'</span> <span class="word">GROUP</span> <span class="word">BY</span> method;</span></code></pre>
+</div></div>
+<div class="example" id="sales-history" data-fragment="sales-history">
+<div class="finding">
+<div class="interpretation"><h3>The release date determines what counts</h3><p>On July 29, 2026, Meta reported sales and issued its next forecast. For that forecast I used the four results available that day, including the one just announced.</p></div>
+<table><thead><tr><th scope="col">Meta · Report date</th><th scope="col">Sales vs. midpoint</th></tr></thead><tbody><tr><th scope="row">Oct 29, 2025</th><td>+4.58%</td></tr><tr><th scope="row">Jan 28, 2026</th><td>+4.16%</td></tr><tr><th scope="row">Apr 29, 2026</th><td>+2.38%</td></tr><tr><th scope="row">Jul 29, 2026</th><td>+2.19%</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>forecasts/study.sql · Lines 11–16</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/forecasts/study.sql#L11-L16">View on GitHub ↗</a></div>
+<pre aria-label="forecasts/study.sql · Lines 11–16"><code><span class="line" data-n="11"><span class="word">CREATE</span> <span class="word">VIEW</span> history <span class="word">AS</span></span>
+<span class="line" data-n="12"><span class="word">SELECT</span> o.symbol, o.pos, h.ratio, h.pos <span class="word">AS</span> lag_pos,</span>
+<span class="line" data-n="13">       <span class="call">ROW_NUMBER</span>() <span class="word">OVER</span> (<span class="word">PARTITION</span> <span class="word">BY</span> o.symbol,o.pos <span class="word">ORDER</span> <span class="word">BY</span> h.ratio,h.pos) <span class="word">AS</span> rn</span>
+<span class="line" data-n="14"><span class="word">FROM</span> origins o <span class="word">JOIN</span> origins h</span>
+<span class="line" data-n="15"> <span class="word">ON</span> o.symbol=h.symbol <span class="word">AND</span> h.pos <span class="word">BETWEEN</span> o.pos-<span class="number">4</span> <span class="word">AND</span> o.pos-<span class="number">1</span></span>
+<span class="line" data-n="16"> <span class="word">AND</span> h.released&lt;=o.issued;</span></code></pre>
+</div></div>
+<div class="example" id="sales-median" data-fragment="sales-median">
+<div class="finding">
+<div class="interpretation"><h3>A $2.1 billion miss falls to $56 million</h3><p>I divided actual sales by the forecast midpoint for each of the four preceding quarters. The middle two ratios averaged 1.0327. I multiplied Meta’s next midpoint by the unrounded average.</p></div>
+<table><thead><tr><th scope="col">Meta · Q3 2026</th><th scope="col">US$ millions</th></tr></thead><tbody><tr><th scope="row">Midpoint</th><td>62,500</td></tr><tr><th scope="row">Adjusted forecast</th><td>64,545</td></tr><tr><th scope="row">Reported sales</th><td>64,601</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>forecasts/study.sql · Lines 19–24</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/forecasts/study.sql#L19-L24">View on GitHub ↗</a></div>
+<pre aria-label="forecasts/study.sql · Lines 19–24"><code><span class="line" data-n="19"><span class="word">WITH</span> adjustments <span class="word">AS</span> (</span>
+<span class="line" data-n="20"> <span class="word">SELECT</span> symbol,pos,<span class="call">AVG</span>(<span class="word">CASE</span> <span class="word">WHEN</span> rn <span class="word">IN</span> (<span class="number">2</span>,<span class="number">3</span>) <span class="word">THEN</span> ratio <span class="word">END</span>) <span class="word">AS</span> factor,</span>
+<span class="line" data-n="21">        <span class="call">MAX</span>(<span class="word">CASE</span> <span class="word">WHEN</span> lag_pos=pos-<span class="number">1</span> <span class="word">THEN</span> ratio <span class="word">END</span>) <span class="word">AS</span> last_ratio</span>
+<span class="line" data-n="22"> <span class="word">FROM</span> history <span class="word">GROUP</span> <span class="word">BY</span> symbol,pos <span class="word">HAVING</span> <span class="call">COUNT</span>(*)=<span class="number">4</span></span>
+<span class="line" data-n="23">)</span>
+<span class="line" data-n="24"><span class="word">SELECT</span> o.*, mid*a.factor <span class="word">AS</span> rolling, mid*a.last_ratio <span class="word">AS</span> latest, mid*<span class="number">1.02</span> <span class="word">AS</span> bump,</span></code></pre>
+</div></div>
+<div class="actions">
+<a class="project" href="../forecasts/">Open the project →</a>
+<a href="../forecasts/study.sql" download>Download SQL ↓</a>
+</div></section>
+<section class="study" id="freight" aria-label="Freight revenue">
+<div class="eyebrow">DAX &nbsp; / &nbsp; CN · Power BI · 2024 vs. 2023 · CAD</div>
+<h2 tabindex="-1">Why did revenue rise on fewer carloads?</h2>
+<nav aria-label="Freight revenue examples" class="choices"><a href="#freight" data-choice="freight">All freight</a><a href="#freight-intermodal" data-choice="freight-intermodal">Intermodal</a><a href="#freight-total" data-choice="freight-total">Roll-up</a></nav>
+<div class="example" data-fragment="freight">
+<div class="finding">
+<div class="interpretation"><h3>More ton-miles per carload added $351 million</h3><p>CN carried fewer carloads and earned less per ton-mile. Heavier loads, longer hauls or both more than offset those declines. I measured each effect in the order shown.</p></div>
+<table><thead><tr><th scope="col">Freight revenue</th><th scope="col">CAD millions</th></tr></thead><tbody><tr><th scope="row">Carloads</th><td>−137.4</td></tr><tr><th scope="row">Commodity mix</th><td>+46.1</td></tr><tr><th scope="row">Ton-miles per carload</th><td>+351.4</td></tr><tr><th scope="row">Revenue per ton-mile</th><td>−101.1</td></tr><tr><th scope="row">Change</th><td>+159.0</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>freight/Freight.dax.txt · Lines 70–75</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/freight/Freight.dax.txt#L70-L75">View on GitHub ↗</a></div>
+<pre aria-label="freight/Freight.dax.txt · Lines 70–75"><code><span class="line" data-n="70"><span class="indent">        </span><span class="literal">"Year"</span>, [FY], <span class="literal">"Group"</span>, [Commodity], <span class="literal">"Start"</span>, [R0],</span>
+<span class="line" data-n="71"><span class="indent">        </span><span class="literal">"Carloads"</span>, [AfterCount] - [R0],</span>
+<span class="line" data-n="72"><span class="indent">        </span><span class="literal">"Mix"</span>, [AfterMix] - [AfterCount],</span>
+<span class="line" data-n="73"><span class="indent">        </span><span class="literal">"RTM per carload"</span>, [AfterMiles] - [AfterMix],</span>
+<span class="line" data-n="74"><span class="indent">        </span><span class="literal">"Revenue per RTM"</span>, [R1] - [AfterMiles],</span>
+<span class="line" data-n="75"><span class="indent">        </span><span class="literal">"End"</span>, [R1], <span class="literal">"Change"</span>, [R1] - [R0]</span></code></pre>
+</div></div>
+<div class="example" id="freight-intermodal" data-fragment="freight-intermodal">
+<div class="finding">
+<div class="interpretation"><h3>More traffic, $66 million less revenue</h3><p>Intermodal traffic rose from 47.9 to 50.2 billion revenue ton-miles. At the prior year’s rate it would have generated $184 million more than in 2023. The lower rate more than erased that gain.</p></div>
+<table><thead><tr><th scope="col">Intermodal revenue</th><th scope="col">CAD millions</th></tr></thead><tbody><tr><th scope="row">2023</th><td>3,823</td></tr><tr><th scope="row">2024 at 2023 rate</th><td>4,007</td></tr><tr><th scope="row">2024 actual</th><td>3,757</td></tr><tr><th scope="row">Change from 2023</th><td>−66</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>freight/Freight.dax.txt · Lines 60–66</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/freight/Freight.dax.txt#L60-L66">View on GitHub ↗</a></div>
+<pre aria-label="freight/Freight.dax.txt · Lines 60–66"><code><span class="line" data-n="60"><span class="word">VAR</span> Steps =</span>
+<span class="line" data-n="61">    <span class="call">ADDCOLUMNS</span> (</span>
+<span class="line" data-n="62">        Pairs,</span>
+<span class="line" data-n="63">        <span class="literal">"AfterCount"</span>, [R0] * <span class="call">DIVIDE</span> ( [N1], [N0] ),</span>
+<span class="line" data-n="64">        <span class="literal">"AfterMix"</span>,   [R0] * <span class="call">DIVIDE</span> ( [Q1], [Q0] ),</span>
+<span class="line" data-n="65">        <span class="literal">"AfterMiles"</span>, [R0] * <span class="call">DIVIDE</span> ( [M1], [M0] )</span>
+<span class="line" data-n="66">    )</span></code></pre>
+</div></div>
+<div class="example" id="freight-total" data-fragment="freight-total">
+<div class="finding">
+<div class="interpretation"><h3>Round after adding the seven groups</h3><p>I calculate each effect separately by commodity and add the unrounded amounts. The four effects together must explain the change in freight revenue. Other revenue stays outside the comparison.</p></div>
+<table><thead><tr><th scope="col">All freight</th><th scope="col">CAD millions</th></tr></thead><tbody><tr><th scope="row">2023</th><td>16,236</td></tr><tr><th scope="row">2024</th><td>16,395</td></tr><tr><th scope="row">Four effects combined</th><td>+159</td></tr><tr><th scope="row">Unexplained</th><td>0</td></tr></tbody></table>
+</div>
+<div class="listing">
+<div class="file"><span>freight/Freight.dax.txt · Lines 78–87</span><a class="source-line" href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/freight/Freight.dax.txt#L78-L87">View on GitHub ↗</a></div>
+<pre aria-label="freight/Freight.dax.txt · Lines 78–87"><code><span class="line" data-n="78"><span class="word">VAR</span> RollupTable =</span>
+<span class="line" data-n="79">    <span class="call">GROUPBY</span> (</span>
+<span class="line" data-n="80">        Detail, [Year],</span>
+<span class="line" data-n="81">        <span class="literal">"BaseM"</span>, <span class="call">SUMX</span> ( <span class="call">CURRENTGROUP</span> (), [Start] ),</span>
+<span class="line" data-n="82">        <span class="literal">"CountM"</span>, <span class="call">SUMX</span> ( <span class="call">CURRENTGROUP</span> (), [Carloads] ),</span>
+<span class="line" data-n="83">        <span class="literal">"MixM"</span>, <span class="call">SUMX</span> ( <span class="call">CURRENTGROUP</span> (), [Mix] ),</span>
+<span class="line" data-n="84">        <span class="literal">"TrafficM"</span>, <span class="call">SUMX</span> ( <span class="call">CURRENTGROUP</span> (), [RTM per carload] ),</span>
+<span class="line" data-n="85">        <span class="literal">"YieldM"</span>, <span class="call">SUMX</span> ( <span class="call">CURRENTGROUP</span> (), [Revenue per RTM] ),</span>
+<span class="line" data-n="86">        <span class="literal">"FinalM"</span>, <span class="call">SUMX</span> ( <span class="call">CURRENTGROUP</span> (), [<span class="word">End</span>] )</span>
+<span class="line" data-n="87">    )</span></code></pre>
+</div></div>
+<div class="actions">
+<a class="project" href="../freight/">Open the project →</a>
+<a href="../freight/Freight.dax.txt" download>Download DAX ↓</a>
+</div></section>
+<details id="reproduce"><summary>How I checked the results</summary>
+<p>These tables show saved results. I ran the SQL queries in SQLite and the payment model in Python. I checked the Power Query and DAX figures independently in Python against the source rows. Figures are rounded for display.</p>
+<p>Each excerpt links to the same lines in the complete file. To reproduce the checks, extract the <a href="https://github.com/JaysonHoran/jaysonhoran.github.io/archive/refs/heads/main.zip">source ZIP</a> and run <code>python -B code/build.py</code> from the repository folder with Python 3.10 or later. No additional packages are needed.</p>
+</details>
+</div>
+</main>
+<footer><span>Jayson M.S. Horan · Independent work</span><a href="../Jayson-Horan-Selected-Work.pdf">One-page portfolio (PDF)</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

@@ -28,18 +28,19 @@
 <header id="top" class="masthead">
 <div class="identity"><a class="brand" href="../"><img src="../mark.svg" width="37" height="37" alt="">Jayson M.S. Horan</a>
 <a class="profile" href="https://www.linkedin.com/in/jayson-horan" rel="me noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
-<nav aria-label="Portfolio">
-<a href="../#work">Companies</a><a href="../#cities">Cities</a><a href="../#exercises">Controls</a><a href="../forecasts/">Forecasts</a><a href="../about/">About</a>
-</nav></header>
+<nav aria-label="Selected work"><a href="../accounting/">Accounting</a><a href="../systems/" aria-current="page">Business systems</a><a href="../planning/">FP&amp;A</a><a href="../about/">About</a></nav></header>
 <main id="main" class="selected">
 <div class="byfield"><div><h1>Business systems and controls</h1>
-<p class="credentials">UBC Sauder · BCom 2026 · Accounting and Business Technology Management · Dean’s List</p></div><a class="btn" href="Jayson-Horan-Business-Systems.pdf">One-page overview (PDF)</a></div>
+<div class="education">
+<div><strong>UBC Sauder</strong><span>BCom 2026</span><span>Dean’s List</span></div>
+<p>Accounting and Business Technology Management</p>
+</div></div><div class="field-actions"><a class="btn" href="Jayson-Horan-Business-Systems.pdf">One-page PDF</a><a href="../code/#toronto">Code and results →</a></div></div>
 <section class="focus-case" aria-labelledby="question">
 <div>
 <div class="eyebrow">Toronto · Power Query</div>
 <h2 id="question">Three name changes, a $6.4 million difference</h2>
 <p>Toronto spent $158.0 million more than its 2025 capital forecast. An inner join on program names puts that figure at $164.4 million. It drops three programs, including Fire Services, which became Toronto Fire Services.</p><p>The missing programs came in <b>$6,407,278 below forecast</b>. I mapped all three names and set the query to stop if a program appears twice or has no match.</p>
-<div class="links"><a href="../toronto/#checks">Test the controls →</a><a data-model="toronto" data-print="../previews/excel-toronto.png" href="../toronto/Toronto.xlsx" download>Excel workbook</a><a href="../toronto/PowerQuery.txt">Power Query</a><a href="../variance/">Review the variances</a></div>
+<div class="links"><a href="../toronto/#checks">Test the controls →</a><a data-model="toronto" data-print="../previews/excel-toronto.png" href="../toronto/Toronto.xlsx" download>Excel workbook</a><a href="../toronto/PowerQuery.txt" download>Power Query ↓</a><a href="../variance/">Review the variances</a></div>
 <details class="calculation"><summary>Check the three matches</summary>
 <table aria-label="Programs with different names and their actual spending less forecast in Canadian dollars">
 <thead><tr><th scope="col">September</th><th scope="col">Year end</th><th scope="col">Variance</th></tr></thead>
@@ -58,12 +59,12 @@
 <h2><a href="../close/#tests">When to release a $3,600 accrual</a></h2>
 <p>In this fictional case, releasing the accrual when the invoice matches would leave a $3,600 liability off the books. I wrote 12 acceptance tests to check when the accrual should change.</p>
 <table class="case-table tests"><caption>Three tests of the posting cutoff</caption><thead><tr><th scope="col">Test</th><th scope="col">Invoice status</th><th scope="col">Accrual</th></tr></thead><tbody><tr><th scope="row">T01</th><td>On hold</td><td>$3,600</td></tr><tr><th scope="row">T02</th><td>Matched, unposted</td><td>$3,600</td></tr><tr><th scope="row">T03</th><td>Posted</td><td>$0</td></tr></tbody></table>
-<div class="links"><a href="../close/#tests">Test a rule change</a><a href="../close/Requirements.pdf">Specification</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/close/Match.sql">SQL query</a></div></article>
+<div class="links"><a href="../close/#tests">Test a rule change</a><a href="../close/Requirements.pdf">Specification</a><a href="../code/#invoice-posting">View SQL</a></div></article>
 <article class="exhibit"><div class="eyebrow">Reconciliation · SQL</div>
 <h2><a href="../controls/#history">The latest message was out of date</a></h2>
 <p>My query found six differences between two fictional trade ledgers. Trade 106 would have added a seventh if I’d taken the last message to arrive. Using the highest version at the cutoff prevented a false $500 difference.</p>
 <table class="case-table sum"><caption>Trade 106 at the trading desk</caption><thead><tr><th scope="col">Received</th><th scope="col">Version</th><th scope="col">Units</th></tr></thead><tbody><tr><th scope="row">14:10 UTC</th><td>2</td><td>170</td></tr><tr><th scope="row">14:45 UTC</th><td>1</td><td>160</td></tr><tr><th scope="row">At cutoff</th><td>2</td><td>170</td></tr></tbody></table>
-<div class="links"><a href="../controls/#history">Trace the trade</a><a href="https://github.com/JaysonHoran/jaysonhoran.github.io/blob/main/controls/Reconcile.sql">SQL query</a><a href="../controls/compare/">Compare files</a></div></article>
+<div class="links"><a href="../controls/#history">Trace the trade</a><a href="../code/#trades-version">View SQL</a><a href="../controls/compare/">Compare files</a></div></article>
 </div>
 <article class="ledger-case related-case"><div><div class="eyebrow">Data integration · SQL</div>
 <h2><a href="https://jaysonhoran.github.io/bc-capital-ledger/">Matching projects across two provincial datasets</a></h2></div>

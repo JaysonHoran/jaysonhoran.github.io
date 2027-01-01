@@ -76,7 +76,7 @@ def check_nine_month_files():
 def run():
     require(__debug__, "run without -O")
     subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT / "selections.py")], check=True)
-    additional = ("offsets/workpaper.py", "variance/verify.py")
+    additional = ("offsets/workpaper.py", "variance/verify.py", "code/build.py")
     for script in additional:
         subprocess.run([sys.executable, "-B", "-X", "utf8", str(ROOT / script)], check=True)
     check_record()

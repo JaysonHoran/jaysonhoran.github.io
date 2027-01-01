@@ -1,0 +1,114 @@
+/* Results first. Keep the original line numbers visible when a long expression wraps. */
+.codebook main{display:grid;grid-template-columns:248px minmax(0,1fr);gap:clamp(32px,4vw,64px);padding:37px 0 43px}
+.switcher{display:none}
+#examples .study{display:block}
+.codebook [hidden],#examples [hidden]{display:none}
+.rail h1{font-size:31px;line-height:1.1;letter-spacing:-.035em}
+.catalogue{display:block}
+.catalogue>div{margin-top:24px}
+.group,.switcher span{font-size:11px;text-transform:uppercase;letter-spacing:.105em;font-weight:700;color:#496461;margin:0 0 7px}
+.catalogue a{display:flex;align-items:center;justify-content:space-between;color:var(--ink);font-size:15px;font-weight:600;line-height:1.25;min-height:47px;gap:5px;padding:9px 11px;border-top:1px solid var(--rule)}
+.catalogue a span{color:var(--muted);font:600 12px/1.2 var(--sans);white-space:nowrap}
+.catalogue a:hover,.choices a:hover{background:var(--light);text-decoration:none}
+.catalogue a[aria-current]{background:#103e38;color:#fff;border-color:#103e38;border-radius:4px;text-decoration:none}
+.catalogue a[aria-current] span{color:#bbe4d9}
+.codebook #examples{min-width:0}
+.codebook #examples:focus,.study h2:focus{outline:0}
+.study+.study{margin-top:38px}
+.codebook.enhanced .study{margin:0}
+.enhanced :is(.study,.example){scroll-margin-top:1200px}
+.indent{font-size:0}
+.study .eyebrow{text-wrap:balance;color:var(--green);letter-spacing:.085em}
+.study h2{font-size:clamp(32px,3.06vw,43px);margin:10px 0 13px;line-height:1.1;letter-spacing:-.036em;max-width:none}
+.choices{border-bottom:1px solid var(--rule);gap:0 26px}
+.choices a{font-size:16px;line-height:1.2;padding:13px 1px 11px;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--muted);text-align:center}
+.choices a[aria-current]{color:var(--green);border-color:var(--green);text-decoration:none}
+.choices a:hover{color:var(--green)}
+.finding{display:grid;grid-template-columns:1.13fr 1fr;gap:4%;padding:25px 0;align-items:center}
+.interpretation h3{font-size:clamp(23px,2vw,28px);letter-spacing:-.027em;line-height:1.13;margin:0 0 9px}
+.interpretation p{font-size:16.5px;line-height:1.51}
+.finding table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.25}
+.finding th,.finding td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--rule);font-weight:450;vertical-align:baseline}
+.finding th:first-child{text-align:left;padding-left:0}
+.finding tr>:last-child{padding-right:0}
+.finding td{white-space:nowrap}
+.finding thead th{font-size:14px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--ink)}
+.finding tbody tr:last-child>*{font-weight:650;color:var(--green);border-bottom:1px solid var(--ink)}
+.listing{background:#103a36;color:#f5f8f4;border-radius:5px;overflow:hidden}
+.file{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px 14px;font-size:14px;line-height:1.45;padding:11px 19px;background:#0c302d;border-bottom:1px solid #385c55}
+.file span{color:#f4f8f2;font-weight:550}
+.file a{color:#bde6df;text-decoration-color:#739f97}
+.file a:hover{color:#ffe0aa}
+.listing pre{padding:14px 18px 17px 0;margin:0;white-space:normal;font-size:0}
+.listing code{font:14px/1.57 Consolas,'Liberation Mono',monospace;font-variant-ligatures:none}
+.line{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:0 0 0 4.5ch;position:relative;tab-size:4}
+.line:before{content:attr(data-n);position:absolute;left:.4ch;width:2.6ch;text-align:right;color:#92b9ad;font-size:.95em;user-select:none}
+.word{color:#98e1d1;font-weight:700}
+.literal,.number{color:#ffda9d}
+.call{color:#b5dcff}
+.comment{color:#b0cfc5;font-style:italic}
+.actions{display:flex;gap:10px 26px;align-items:center;flex-wrap:wrap;font-size:15px;padding:20px 0 21px}
+.actions a{font-weight:600;text-decoration-color:#a2b9b5}
+.actions .project{font-weight:700}
+#reproduce{border-top:1px solid var(--rule);padding-top:13px;font-size:15px}
+#reproduce summary{color:var(--green);font-weight:600}
+#reproduce p{margin:10px 0 0;max-width:86ch}
+#reproduce code{overflow-wrap:anywhere}
+@media(max-width:1110px){
+ .codebook main{grid-template-columns:230px minmax(0,1fr);gap:3.5vw}
+ .catalogue a{padding-inline:8px;font-size:14px}
+ .finding{gap:3%;grid-template-columns:1fr 1fr}
+ .finding table{font-size:14px}
+ .finding thead th,.file{font-size:13px}
+ .finding th,.finding td{padding:8px 4px}
+ .interpretation p{font-size:16px}
+ .listing code{font-size:13px}
+}
+@media(max-width:960px){
+ .codebook main{display:block;padding-top:21px}
+ .enhanced .rail{display:flex;gap:12px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+ .rail h1{font-size:26px}
+ .enhanced .catalogue{display:none}
+ .switcher{display:flex;gap:12px;align-items:center;min-width:0}
+ .switcher select{min-width:0;max-width:100%;font-weight:600;font-size:16px;padding:8px}
+ .switcher span{margin:0}
+ .codebook #examples{margin-top:24px}
+ .study h2{font-size:clamp(28px,4.45vw,38px)}
+ .study .eyebrow{font-size:11px}
+ .choices a{font-size:15px}
+}
+@media(max-width:700px){
+ .codebook main{padding-top:16px}
+ .rail h1{font-size:23px}
+ .switcher{width:100%}
+ .switcher select{width:100%;height:43px}
+ .switcher span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .codebook #examples{margin-top:22px}
+ .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:stretch}
+ .choices a{display:flex;align-items:center;justify-content:center;min-height:43px;padding:6px 0 8px;font-size:14px}
+ .study h2{margin:7px 0 10px}
+ .finding{display:block;padding:19px 0}
+ .finding table{margin-top:13px;font-size:15px}
+ .finding th,.finding td{padding-block:7px}
+ .interpretation h3{font-size:22px}
+ .listing code{font-size:13px;line-height:1.47}
+ .listing pre{padding:12px 9px 14px 0}
+ .line{padding-left:3.75ch}
+ .line:before{left:0}
+ .file{padding:10px 12px;gap:4px 14px}
+ .actions{gap:12px 17px}
+}
+@media(max-width:390px){
+ .finding table{font-size:14px}
+ .choices a{font-size:13.5px}
+ .actions{font-size:14px}
+}
+@media print{
+ .codebook main{display:block}
+ .catalogue,.switcher,.choices,.actions,#reproduce,.file a{display:none}
+ .codebook .rail{margin-bottom:20px}
+ .listing,.file{background:white;border:1px solid #ccc}
+ .listing span,.line:before{color:black}
+ .listing code{font-size:10pt}
+ .study,.example,.listing{break-inside:avoid}
+}

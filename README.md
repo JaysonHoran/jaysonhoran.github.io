@@ -12,7 +12,9 @@ I graduated from UBC Sauder in 2026 with a Bachelor of Commerce in Accounting an
 | [Business systems](https://jaysonhoran.github.io/systems/) | [Testing a Power Query comparison of 38 Toronto programs](https://jaysonhoran.github.io/toronto/#checks) | [Systems](https://jaysonhoran.github.io/systems/Jayson-Horan-Business-Systems.pdf) |
 | [Financial planning and analysis](https://jaysonhoran.github.io/planning/) | Comparing six forecasting rules on 135 sales forecasts | [FP&A](https://jaysonhoran.github.io/planning/Jayson-Horan-Financial-Planning.pdf) |
 
-[Browse by skill](https://jaysonhoran.github.io/#skills) · [Preview six Excel worksheets](https://jaysonhoran.github.io/#skill=excel)
+[Code and results](https://jaysonhoran.github.io/code/) · [Browse by skill](https://jaysonhoran.github.io/#skills) · [Preview six Excel worksheets](https://jaysonhoran.github.io/#skill=excel)
+
+[Trace a posting decision in SQL](https://jaysonhoran.github.io/code/#invoice-posting), [check a Power Query join](https://jaysonhoran.github.io/code/#toronto-join) or [compare two ways to measure a variance in DAX](https://jaysonhoran.github.io/code/#variance). Run `python -B code/build.py` from this folder to verify all nine examples and compare the excerpts with the source files.
 
 - **[B.C. Capital Ledger](https://jaysonhoran.github.io/bc-capital-ledger/)**. Search 3,760 entries in 85 B.C. financial reports and 76 Major Projects Inventory workbooks. Trace estimates to the original tables and see how I reconciled changes in project costs between Budget 2016 and Budget 2026. [Excel model](https://jaysonhoran.github.io/BC-Capital-Reconciliation.xlsx) · [Research paper](https://jaysonhoran.github.io/bc-capital-ledger/Capital-Ledger.pdf) · [Database and code](https://github.com/JaysonHoran/bc-capital-ledger).
 - **[Choosing which flagged payments to review](https://jaysonhoran.github.io/shortlists/)**. Two rules each pick 50 of 500 possible duplicates. A comparison of the 30 cases where they disagree shows how a rule can catch more duplicates worth less money. [Use the offline kit](shortlists/shortlists.zip) or [check the exact bounds](shortlists/Method.md).

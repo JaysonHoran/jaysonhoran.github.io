@@ -839,3 +839,56 @@ html:has(#skills[open]){overflow:hidden}
 @media(max-width:500px){
   .site-end>div{font-size:14px;gap:6px 16px}
 }
+
+/* Results and source material for readers arriving at a particular field. */
+#code-link{font-weight:600;text-decoration-color:#86a99e}
+#skills:focus-visible{outline:none}
+.selected .byfield{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:15px 30px}
+.selected .byfield h1{font-size:clamp(34px,4.15vw,56px);text-wrap:balance}
+.selected .education{margin-top:16px;line-height:1.4}
+.selected .field-actions{display:flex;flex-direction:column;align-items:center;gap:9px}
+.selected .byfield .btn{display:inline-flex;align-items:center;justify-content:center;margin:0;min-height:43px;padding:10px 24px}
+.field-actions a:not(.btn){font-size:15px;font-weight:600;text-underline-offset:4px;text-decoration-color:#89a69e}
+.home #exercises .practice .result-pair{display:grid;grid-template-columns:.95fr 1.05fr;gap:11px;margin:5px 0 14px;border-top:1px solid var(--rule);padding:12px 0 0}
+.result-pair div{display:flex;flex-direction:column;gap:4px}
+.result-pair div+div{border-left:1px solid var(--rule);padding-left:16px}
+.result-pair dt{color:var(--muted);font-size:14px;line-height:1.28;text-wrap:balance}
+.result-pair dd{font:normal 29px/1.15 var(--serif);letter-spacing:-.025em;color:var(--green);margin:auto 0 0}
+:is(#shortlists,#controls) .result-pair div+div dd{color:#934222}
+@media(min-width:856px) and (max-width:1170px){
+ .result-pair dt{font-size:13px}
+ .result-pair dd{font-size:25px}
+ .result-pair div+div{padding-left:11px}
+ #exercises .practice h3{font-size:clamp(22px,2.46vw,26px)}
+}
+@media(min-width:856px) and (max-width:1024px){
+ #exercises .practice h3{min-height:3.36em}
+ .result-pair dt{min-height:2.56em}
+}
+@media(max-width:960px){
+ .selected .byfield h1{font-size:clamp(30px,4.1vw,39px)}
+ .selected .education{font-size:15px}
+}
+@media(max-width:780px){
+ .selected .byfield{display:block}
+ .selected .byfield h1{font-size:clamp(31px,7.3vw,43px)}
+ .selected .field-actions{flex-direction:row;gap:17px;margin-top:16px}
+ .selected .byfield .btn{padding:9px 15px}
+ .field-actions a:not(.btn){font-size:14px}
+ .selected .education{margin-top:13px}
+ .selected .focus-case{margin-top:0;padding-top:24px}
+ .about .further{column-gap:17px}
+}
+@media(max-width:470px){
+ .home #exercises .practice .result-pair{grid-template-columns:1fr 1fr}
+ .result-pair dd{font-size:26px}
+ .result-pair dt{font-size:13px}
+ .result-pair div+div{padding-left:13px}
+}
+@media(max-width:365px){
+ .selected .byfield .btn{font-size:14px;padding-inline:10px}
+ .selected .education{font-size:14px}
+ .selected .field-actions{gap:14px}
+ .selected .field-actions a:not(.btn){font-size:13px}
+}
+@media print{.selected .field-actions{display:none}}
